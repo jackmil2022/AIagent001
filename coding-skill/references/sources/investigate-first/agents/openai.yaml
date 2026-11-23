@@ -1,0 +1,4 @@
+interface:
+  display_name: "调查优先"
+  short_description: "编辑代码前查明可信的故障原因"
+  default_prompt: "使用 $investigate-first 诊断本次故障，再提出改动建议。"

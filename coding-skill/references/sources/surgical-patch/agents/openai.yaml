@@ -1,0 +1,4 @@
+interface:
+  display_name: "精准修补"
+  short_description: "在负责问题的最小层级完成修复并验证"
+  default_prompt: "使用 $surgical-patch 对此问题做最小改动并验证修复。"

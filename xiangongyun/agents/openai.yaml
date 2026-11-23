@@ -1,0 +1,5 @@
+interface:
+  display_name: "仙宫云与 ComfyUI 操作指南"
+  short_description: "仙宫云或 ComfyUI 相关操作前读取，提供模型下载与环境排查指引"
+policy:
+  allow_implicit_invocation: true
