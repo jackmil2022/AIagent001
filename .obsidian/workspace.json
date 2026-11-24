@@ -202,6 +202,9 @@
   },
   "active": "64add68d834b7f41",
   "lastOpenFiles": [
+    "coding-skill/references/sources/api-design/source.md",
+    "coding-skill/references/coverage-and-conflicts.md",
+    "coding-skill/SKILL.md",
     "xiangongyun/SKILL.md",
     "comfyui-workflow-deployer/SKILL.md",
     "frontend-workflow/references/interface-design.md",
@@ -235,9 +238,6 @@
     "frontend-workflow/assets/taste/references/copy.md",
     "frontend-workflow/assets/taste/references/colour.md",
     "frontend-workflow/assets/taste/references/app-screens.md",
-    "frontend-workflow/assets/taste/workflow.md",
-    "ultracave/SKILL.md",
-    "ultracave/README.md",
     "coding-skill/references/sources/openai-docs/assets/openai.png",
     "coding-skill/references/sources/openai-docs/assets/openai-small.svg"
   ]
