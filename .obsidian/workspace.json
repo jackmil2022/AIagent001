@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "frontend-workflow/references/interface-design.md",
+                "file": "coding-skill/SKILL.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "interface-design"
+              "title": "SKILL"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "frontend-workflow/references/interface-design.md",
+                "file": "coding-skill/SKILL.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -202,11 +202,13 @@
   },
   "active": "64add68d834b7f41",
   "lastOpenFiles": [
+    "xiangongyun/SKILL.md",
+    "comfyui-workflow-deployer/SKILL.md",
+    "frontend-workflow/references/interface-design.md",
     "frontend-workflow/SKILL.md",
     "wechat-sticker-workflow/SKILL.md",
     "frontend-workflow/references/taste.md",
     "frontend-workflow/references/merge-notes.md",
-    "frontend-workflow/references/interface-design.md",
     "frontend-workflow/references/implementation.md",
     "frontend-workflow/references/html-slides.md",
     "frontend-workflow/references/browser-testing.md",
@@ -236,8 +238,6 @@
     "frontend-workflow/assets/taste/workflow.md",
     "ultracave/SKILL.md",
     "ultracave/README.md",
-    "coding-skill/SKILL.md",
-    "xiangongyun/references/huggingface-downloads.md",
     "coding-skill/references/sources/openai-docs/assets/openai.png",
     "coding-skill/references/sources/openai-docs/assets/openai-small.svg"
   ]
