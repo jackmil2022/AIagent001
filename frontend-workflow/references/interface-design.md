@@ -11,7 +11,7 @@
 
 ## 按需检索 UI/UX Pro Max
 
-`<skill>` 代表本技能目录。`search.py` 从同一组本地数据中读取设计系统、规则和技术栈建议。使用项目可用的 Python 3 启动方式。
+`<skill>` 代表本技能目录。统一使用 `assets/ui-ux/scripts/search.py --design-system` 及其配套数据生成设计系统；单项规则和技术栈查询使用同一个脚本。`design_system.py` 是配套实现模块，不作为独立检索入口。使用项目可用的 Python 3 启动方式。
 
 ```bash
 python "<skill>/assets/ui-ux/scripts/search.py" "B2B inventory dashboard" --design-system -p "Inventory"
