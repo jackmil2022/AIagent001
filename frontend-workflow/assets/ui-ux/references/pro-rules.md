@@ -1,117 +1,118 @@
-# Common Rules for Professional UI + Pre-Delivery Checklist
+# 专业 UI 通用规则与交付前检查清单
 
-Load this file before final delivery of native/mobile app UI (iOS/Android/React Native/Flutter), or when the user reports the UI "doesn't look professional" and the cause isn't obvious from the priority table in SKILL.md.
+交付原生/移动应用 UI（iOS/Android/React Native/Flutter）前，或用户反馈 UI“看起来不专业”且无法从 SKILL.md 的优先级表中明确原因时，先加载本文件。
 
-**Scope notice:** everything below targets native/mobile app UI. For web/desktop interaction patterns, use `references/quick-reference.md` (stack-agnostic) instead — these tables assume touch targets, safe areas, and platform gesture conventions that don't apply 1:1 to desktop web.
+**范围说明：**以下内容均针对原生/移动应用 UI。网页/桌面端交互模式请改用 `references/quick-reference.md`（与技术栈无关）；本文件的表格基于触控目标、安全区域和平台手势规范，这些规则不能直接一比一套用于桌面网页。
 
-These are frequently overlooked issues that make UI look unprofessional.
+以下是经常被忽略、却会让 UI 显得不专业的问题。
 
-## Icons & Visual Elements
+## 图标与视觉元素
 
-| Rule | Standard | Avoid | Why It Matters |
+| 规则 | 标准 | 避免 | 原因 |
 |------|----------|--------|----------------|
-| **No Emoji as Structural Icons** | Use vector-based icons (e.g., Lucide, react-native-vector-icons, @expo/vector-icons). | Using emojis (🎨 🚀 ⚙️) for navigation, settings, or system controls. | Emojis are font-dependent, inconsistent across platforms, and cannot be controlled via design tokens. |
-| **Vector-Only Assets** | Use SVG or platform vector icons that scale cleanly and support theming. | Raster PNG icons that blur or pixelate. | Ensures scalability, crisp rendering, and dark/light mode adaptability. |
-| **Contextual Semantics** | Choose semantics from use, not glyph: hide decorative icons beside visible text from the accessibility tree; give meaningful standalone icons a text alternative; give icon controls an accessible name and expose selected/pressed/expanded state when applicable. | Treating one icon name as permanently decorative, meaningful, or interactive. | The same glyph can serve different purposes in different components. |
-| **Stable Interaction States** | Use color, opacity, or elevation transitions for press states without changing layout bounds. | Layout-shifting transforms that move surrounding content or trigger visual jitter. | Prevents unstable interactions and preserves smooth motion/perceived quality on mobile. |
-| **Correct Brand Logos** | Use official brand assets and follow their usage guidelines (spacing, color, clear space). | Guessing logo paths, recoloring unofficially, or modifying proportions. | Prevents brand misuse and ensures legal/platform compliance. |
-| **Consistent Icon Sizing** | Define icon sizes as design tokens (e.g., icon-sm, icon-md = 24pt, icon-lg). | Mixing arbitrary values like 20pt / 24pt / 28pt randomly. | Maintains rhythm and visual hierarchy across the interface. |
-| **Stroke Consistency** | Use a consistent stroke width within the same visual layer (e.g., 1.5px or 2px). | Mixing thick and thin stroke styles arbitrarily. | Inconsistent strokes reduce perceived polish and cohesion. |
-| **Filled vs Outline Discipline** | Use one icon style per hierarchy level. | Mixing filled and outline icons at the same hierarchy level. | Maintains semantic clarity and stylistic coherence. |
-| **Touch Target Minimum** | Use at least 44pt on iOS and 48dp on Android; expand the hit area when the visual icon is smaller. | Small icons without expanded tap area, or one unit reused across platforms. | Matches platform-specific target guidance. |
-| **Icon Alignment** | Align icons to text baseline and maintain consistent padding. | Misaligned icons or inconsistent spacing around them. | Prevents subtle visual imbalance that reduces perceived quality. |
-| **Icon Contrast** | Meaningful icons and control boundaries need at least 3:1 against adjacent colors; decorative icons must not carry information. | Low-contrast icons that carry meaning or state. | Applies the non-text contrast role instead of a text-size rule. |
+| 规则 | 标准 | 避免 | 原因 |
+| **Emoji 不可用作结构性图标** | 使用矢量图标（如 Lucide、react-native-vector-icons、@expo/vector-icons）。 | 用 Emoji（🎨 🚀 ⚙️）表示导航、设置或系统控件。 | Emoji 依赖字体，跨平台表现不一致，也无法通过设计令牌控制。 |
+| **素材仅用矢量图** | 使用可平滑缩放且支持主题的 SVG 或平台矢量图标。 | 使用会模糊或像素化的光栅 PNG 图标。 | 保证可缩放、清晰渲染，并适配深色/浅色模式。 |
+| **语义取决于上下文** | 根据用途而非图形选择语义：将可见文字旁的装饰图标从无障碍树中隐藏；为有意义的独立图标提供文本替代；为图标控件提供无障碍名称，并在适用时暴露已选/已按下/已展开状态。 | 永久将某个图标名称定义为装饰性、有意义或可交互。 | 同一图形在不同组件中可能具有不同作用。 |
+| **交互状态保持稳定** | 按下状态使用颜色、不透明度或高度变化，不改变布局边界。 | 使用会移动周边内容或造成视觉抖动的布局变换。 | 避免交互不稳定，保持移动端动画和感知质量流畅。 |
+| **使用正确的品牌 Logo** | 使用官方品牌素材，并遵循其使用指南（间距、颜色、安全空间）。 | 猜测 Logo 路径、擅自改色或改变比例。 | 避免误用品牌，并确保符合法律及平台要求。 |
+| **图标尺寸一致** | 将图标尺寸定义为设计令牌（如 icon-sm、icon-md = 24pt、icon-lg）。 | 随意混用 20pt、24pt、28pt 等尺寸。 | 保持界面节奏和视觉层级。 |
+| **描边一致** | 同一视觉层中使用一致的描边宽度（如 1.5px 或 2px）。 | 随意混搭粗细不同的描边。 | 描边不一致会降低精致度和整体协调性。 |
+| **统一实心/线框风格** | 每个层级只使用一种图标风格。 | 在同一层级混用实心和线框图标。 | 保持语义清晰和风格一致。 |
+| **触控目标最小尺寸** | iOS 至少 44pt，Android 至少 48dp；可见图标较小时应扩大可点击区域。 | 不扩大点击区域的小图标，或跨平台共用同一尺寸单位。 | 符合各平台的触控目标指南。 |
+| **图标对齐** | 图标与文字基线对齐，并保持内边距一致。 | 图标错位或周围间距不一致。 | 避免降低视觉质量的细微失衡。 |
+| **图标对比度** | 有意义的图标和控件边界与相邻颜色的对比度至少为 3:1；装饰图标不得承载信息。 | 用低对比度图标表达含义或状态。 | 应遵循非文本对比度要求，而非文字字号规则。 |
 
-## Interaction (App)
+## 交互（应用）
 
-| Rule | Do | Don't |
+| 规则 | 应做 | 不应做 |
 |------|----|----- |
-| **Tap feedback** | Provide clear pressed feedback (ripple/opacity/elevation) within 80-150ms | No visual response on tap |
-| **Animation timing** | Use shared tokens chosen for distance, complexity, platform, and user context | One duration/easing copied to every transition |
-| **Accessibility focus** | Ensure screen reader focus order matches visual order and labels are descriptive | Unlabeled controls or confusing focus traversal |
-| **Disabled state clarity** | Use disabled semantics (`disabled`/native disabled props), reduced emphasis, and no tap action | Controls that look tappable but do nothing |
-| **Touch target minimum** | Keep tap areas >=44x44pt (iOS) or >=48x48dp (Android), expand hit area when icon is smaller | Tiny tap targets or icon-only hit areas without padding |
-| **Gesture conflict prevention** | Keep one primary gesture per region and avoid nested tap/drag conflicts | Overlapping gestures causing accidental actions |
-| **Semantic native controls** | Prefer native interactive primitives (`Button`, `Pressable`, platform equivalents) with proper accessibility roles | Generic containers used as primary controls without semantics |
+| **点击反馈** | 在 80-150ms 内提供清晰的按下反馈（波纹/不透明度/高度变化）。 | 点击后没有视觉响应。 |
+| **动画时序** | 使用共享令牌，并根据距离、复杂度、平台和用户场景选择。 | 所有过渡都复制相同的时长/缓动。 |
+| **无障碍焦点** | 确保屏幕阅读器焦点顺序与视觉顺序一致，标签有明确描述。 | 控件没有标签，或焦点遍历顺序混乱。 |
+| **禁用状态清晰** | 使用禁用语义（`disabled`/平台原生禁用属性）、降低视觉强调，并移除点击操作。 | 控件看起来可点击，实际却没有反应。 |
+| **触控目标最小尺寸** | 点击区域保持至少 >=44x44pt（iOS）或 >=48x48dp（Android）；图标较小时扩大点击范围。 | 点击目标过小，或图标点击区没有额外内边距。 |
+| **避免手势冲突** | 每个区域只设置一个主要手势，避免嵌套点击/拖动冲突。 | 手势重叠并引发意外操作。 |
+| **使用原生语义控件** | 优先使用原生交互组件（`Button`、`Pressable`、平台等效组件），并提供正确的无障碍角色。 | 使用没有语义的通用容器作为主要控件。 |
 
-## Light/Dark Mode Contrast
+## 浅色/深色模式对比度
 
-| Rule | Do | Don't |
+| 规则 | 应做 | 不应做 |
 |------|----|----- |
-| **Surface readability (light)** | Keep cards/surfaces clearly separated from background with sufficient opacity/elevation | Overly transparent surfaces that blur hierarchy |
-| **Text contrast (light)** | Maintain body text contrast >=4.5:1 against light surfaces | Low-contrast gray body text |
-| **Text contrast (dark)** | Maintain normal text contrast >=4.5:1 on dark surfaces; 3:1 is only for large text or non-text UI | Muted normal text that falls below the text threshold |
-| **Border and divider visibility** | Ensure separators are visible in both themes (not just light mode) | Theme-specific borders disappearing in one mode |
-| **State contrast parity** | Keep pressed/focused/disabled states equally distinguishable in light and dark themes | Defining interaction states for one theme only |
-| **Token-driven theming** | Use semantic color tokens mapped per theme across app surfaces/text/icons | Hardcoded per-screen hex values |
-| **Scrim and modal legibility** | Measure the composed result and use a scrim strong enough to isolate foreground content | Reusing one opacity without checking the actual background |
+| **表面可读性（浅色）** | 使用足够的不透明度/高度，让卡片和表面与背景清楚区分。 | 表面过度透明，导致层级模糊。 |
+| **文字对比度（浅色）** | 正文与浅色表面的对比度至少为 >=4.5:1。 | 使用低对比度灰色正文。 |
+| **文字对比度（深色）** | 深色表面上的普通文字对比度至少为 >=4.5:1；3:1 仅适用于大号文字或非文本 UI。 | 普通文字颜色过淡，低于文字对比度阈值。 |
+| **边框和分隔线可见性** | 确保分隔线在两种主题中均可见，而非只在浅色模式可见。 | 边框只适用于某一种主题，在另一种模式中消失。 |
+| **状态对比度一致** | 按下/聚焦/禁用状态在浅色和深色主题中同样清晰可辨。 | 只为一种主题定义交互状态。 |
+| **通过令牌驱动主题** | 在应用的表面/文字/图标中使用按主题映射的语义化颜色令牌。 | 每个屏幕硬编码十六进制色值。 |
+| **遮罩与弹窗可读性** | 测量合成后的效果，并使用足够强的遮罩隔离前景内容。 | 未检查实际背景就重复使用同一不透明度。 |
 
-## Layout & Spacing
+## 布局与间距
 
-| Rule | Do | Don't |
+| 规则 | 应做 | 不应做 |
 |------|----|----- |
-| **Safe-area compliance** | Respect top/bottom safe areas for all fixed headers, tab bars, and CTA bars | Placing fixed UI under notch, status bar, or gesture area |
-| **System bar clearance** | Add spacing for status/navigation bars and gesture home indicator | Let tappable content collide with OS chrome |
-| **Consistent content width** | Keep predictable content width per device class (phone/tablet) | Mixing arbitrary widths between screens |
-| **8dp spacing rhythm** | Use a consistent 4/8dp spacing system for padding/gaps/section spacing | Random spacing increments with no rhythm |
-| **Readable text measure** | Keep long-form text readable on large devices (avoid edge-to-edge paragraphs on tablets) | Full-width long text that hurts readability |
-| **Section spacing hierarchy** | Define clear vertical rhythm tiers (e.g., 16/24/32/48) by hierarchy | Similar UI levels with inconsistent spacing |
-| **Adaptive gutters by breakpoint** | Increase horizontal insets on larger widths and in landscape | Same narrow gutter on all device sizes/orientations |
-| **Scroll and fixed element coexistence** | Add bottom/top content insets so lists are not hidden behind fixed bars | Scroll content obscured by sticky headers/footers |
+| **遵守安全区域** | 所有固定页眉、标签栏和 CTA 栏都避开顶部/底部安全区域。 | 将固定 UI 放在刘海、状态栏或手势区域下方。 |
+| **避开系统栏** | 为状态栏/导航栏及手势主页指示条留出间距。 | 让可点击内容与操作系统界面重叠。 |
+| **内容宽度一致** | 按设备类别（手机/平板）保持可预测的内容宽度。 | 不同屏幕随意改变宽度。 |
+| **8dp 间距节奏** | 内边距、间隔和分区间距统一使用 4/8dp 间距系统。 | 随意设置间距数值，毫无节奏。 |
+| **正文行宽可读** | 在大屏设备上保持长文可读（避免平板上的文字段落铺满全宽）。 | 长文全宽显示，影响阅读。 |
+| **分区间距层级** | 按层级定义清楚的垂直节奏（如 16/24/32/48）。 | 相似 UI 层级使用不一致的间距。 |
+| **按断点调整页边距** | 在更大宽度和横屏时增加水平内缩。 | 所有设备尺寸/方向都使用相同的窄边距。 |
+| **协调滚动内容与固定元素** | 添加顶部/底部内容内边距，避免列表被固定栏遮住。 | 粘性页眉/页脚遮挡滚动内容。 |
 
 ---
 
-## Pre-Delivery Checklist (canonical — the only one)
+## 交付前检查清单（唯一权威版本）
 
-Before delivering app UI code, verify every item below. Start with the process steps, then the per-area checkboxes.
+交付应用 UI 代码前，核对以下所有项目。先完成流程步骤，再检查各领域的复选项。
 
-### Process
-- [ ] Ran only searches relevant to the interface, such as `"keyboard focus modal" --domain ux` for modal keyboard behavior
-- [ ] Reviewed `quick-reference.md` §1–§3 (CRITICAL + HIGH) as a final pass
-- [ ] Tested on 375px (small phone) and in landscape orientation
-- [ ] Verified behavior with **reduced-motion** enabled and **Dynamic Type**/largest system text size
-- [ ] Checked dark mode contrast independently (never assume light-mode values carry over)
-- [ ] Confirmed all touch targets ≥44pt and no content hidden behind safe areas
+### 流程
+- [ ] 只搜索与界面相关的主题，例如查询弹窗键盘行为时使用 `"keyboard focus modal" --domain ux`。
+- [ ] 最后复查 `quick-reference.md` §1–§3（CRITICAL + HIGH）。
+- [ ] 在 375px（小屏手机）和横屏方向下测试。
+- [ ] 开启 **reduced-motion** 并使用 **Dynamic Type**/系统最大字号检查行为。
+- [ ] 单独检查深色模式对比度（绝不要假设浅色模式的数值可以直接套用）。
+- [ ] 确认所有触控目标 ≥44pt，且没有内容被安全区域遮挡。
 
-### Visual Quality
-- [ ] No emojis used as icons (use SVG instead)
-- [ ] All icons come from a consistent icon family and style
-- [ ] Official brand assets are used with correct proportions and clear space
-- [ ] Pressed-state visuals do not shift layout bounds or cause jitter
-- [ ] Semantic theme tokens are used consistently (no ad-hoc per-screen hardcoded colors)
+### 视觉质量
+- [ ] 不用 Emoji 作为图标（改用 SVG）。
+- [ ] 所有图标来自一致的图标系列和风格。
+- [ ] 使用官方品牌素材，比例和安全空间正确。
+- [ ] 按下状态的视觉效果不会改变布局边界或造成抖动。
+- [ ] 一致使用语义化主题令牌（不为单个屏幕临时硬编码颜色）。
 
-### Interaction
-- [ ] All tappable elements provide clear pressed feedback (ripple/opacity/elevation)
-- [ ] Touch targets meet minimum size (>=44x44pt iOS, >=48x48dp Android)
-- [ ] Micro-interaction timing uses shared, platform-appropriate tokens and remains responsive in context
-- [ ] Disabled states are visually clear and non-interactive
-- [ ] Screen reader focus order matches visual order, and interactive labels are descriptive
-- [ ] Gesture regions avoid nested/conflicting interactions (tap/drag/back-swipe conflicts)
+### 交互
+- [ ] 所有可点击元素都有清晰的按下反馈（波纹/不透明度/高度变化）。
+- [ ] 触控目标达到最小尺寸（iOS >=44x44pt，Android >=48x48dp）。
+- [ ] 微交互时序使用共享且适配平台的令牌，并符合当前操作场景的响应需求。
+- [ ] 禁用状态在视觉上清晰且不可交互。
+- [ ] 屏幕阅读器焦点顺序与视觉顺序一致，交互标签描述明确。
+- [ ] 手势区域不存在嵌套/冲突交互（点击/拖动/返回滑动冲突）。
 
-### Light/Dark Mode
-- [ ] Primary text contrast >=4.5:1 in both light and dark mode
-- [ ] Normal primary and secondary text contrast >=4.5:1 in both light and dark mode
-- [ ] Dividers/borders and interaction states are distinguishable in both modes
-- [ ] Modal/drawer scrim is measured against the real background and preserves foreground legibility
-- [ ] Both themes are tested before delivery (not inferred from a single theme)
+### 浅色/深色模式
+- [ ] 浅色和深色模式下，主要文字对比度均 >=4.5:1。
+- [ ] 浅色和深色模式下，普通正文及次要文字对比度均 >=4.5:1。
+- [ ] 两种模式下的分隔线/边框和交互状态都清晰可辨。
+- [ ] 根据真实背景测量弹窗/抽屉遮罩的效果，并确保前景内容可读。
+- [ ] 交付前实际测试两种主题（不能只根据单一主题推断）。
 
-### Layout
-- [ ] Safe areas are respected for headers, tab bars, and bottom CTA bars
-- [ ] Scroll content is not hidden behind fixed/sticky bars
-- [ ] Verified on small phone, large phone, and tablet (portrait + landscape)
-- [ ] Horizontal insets/gutters adapt correctly by device size and orientation
-- [ ] 4/8dp spacing rhythm is maintained across component, section, and page levels
-- [ ] Long-form text measure remains readable on larger devices (no edge-to-edge paragraphs)
+### 布局
+- [ ] 页眉、标签栏和底部 CTA 栏均遵守安全区域。
+- [ ] 滚动内容不会被固定/粘性栏遮挡。
+- [ ] 已在小屏手机、大屏手机和平板上验证（竖屏和横屏）。
+- [ ] 水平内缩/边距能根据设备尺寸和方向正确调整。
+- [ ] 组件、分区和页面各层级均保持 4/8dp 间距节奏。
+- [ ] 长文在大屏设备上保持可读行宽（段落不铺满全宽）。
 
-### Accessibility
-- [ ] Decorative icons beside visible text are hidden from the accessibility tree (`aria-hidden="true"` on web or the native equivalent)
-- [ ] Meaningful images/icons without equivalent visible text have a text alternative
-- [ ] Icon controls have an accessible name and announce applicable selected/pressed/expanded state
-- [ ] Form fields have labels, hints, and clear error messages
-- [ ] Color is not the only indicator
-- [ ] Reduced motion and dynamic text size are supported without layout breakage
-- [ ] Sticky UI and overlays do not obscure keyboard focus
-- [ ] Dragging and swipe-only interactions have button/keyboard alternatives
-- [ ] Authentication allows password managers and paste, with a non-cognitive alternative
-- [ ] Auto-rotating content has pause/stop controls and stops on focus or reduced motion
-- [ ] Failed forms retain inline field errors; multi-error forms also focus a linked error summary after submit
+### 无障碍
+- [ ] 将可见文字旁的装饰图标从无障碍树中隐藏（网页使用 `aria-hidden="true"`，原生端使用等效属性）。
+- [ ] 对没有对应可见文字的有意义图片/图标提供文本替代。
+- [ ] 图标控件有无障碍名称，并在适用时播报已选/已按下/已展开状态。
+- [ ] 表单字段有标签、提示和清晰的错误信息。
+- [ ] 颜色不是唯一的状态标识。
+- [ ] 支持减少动态效果和动态文字大小，且布局不会损坏。
+- [ ] 粘性 UI 和遮罩层不会遮挡键盘焦点。
+- [ ] 拖动和仅支持滑动的交互都提供按钮/键盘替代方式。
+- [ ] 身份验证支持密码管理器和粘贴，并提供无需认知负担的替代方式。
+- [ ] 自动轮播内容有暂停/停止控件，并在获得焦点或启用减少动态效果时停止。
+- [ ] 表单提交失败时保留字段内联错误；多个错误时，提交后还应聚焦关联的错误摘要。

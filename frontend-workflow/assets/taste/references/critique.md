@@ -1,182 +1,125 @@
-# Critique — judging the render
+# 评审：判断页面效果
 
-`inspect.mjs` passing means nothing banned or broken was measured. It says nothing about whether the
-page is good. This file is how you find out. Use it on the screenshots, never on the code: you wrote
-the code, so you will read your intentions into it. The pictures only show what is there.
+`inspect.mjs` 通过，只说明它检测到的禁用项和故障项均未触发，并不能说明页面是否优秀。本文用于判断页面质量。只评审截图，不评审代码：代码是你写的，你会不自觉地把自己的意图投射进去；截图只呈现实际结果。
 
-## Contents
+## 目录
 
-1. How to look (fourteen passes, a few minutes)
-2. The score
-3. Caps
-4. Writing the critique
-5. What to fix first
-6. When to stop
+1. 如何观察（14 项检查，几分钟完成）
+2. 评分
+3. 分数上限
+4. 撰写评审
+5. 优先修复什么
+6. 何时停止
 
-## 1. How to look
+## 1. 如何观察
 
-Open `desktop-fold.jpg`, then the `desktop-page-*.jpg` sheets, then `mobile-fold.jpg` and the mobile
-sheets. Make each pass on its own; do not blend them.
+依次打开 `desktop-fold.jpg`、`desktop-page-*.jpg` 拼图、`mobile-fold.jpg` 和手机端拼图。每项检查单独进行，不要混在一起。
 
-1. **One second, then five.** Glance and look away. What did you see? There should be exactly one
-   answer: a word, an image, an object. If the answer is "a website", there is no focal point. Then
-   give the first screen five seconds as a stranger: can you say what this is, who it is for and
-   what to do next? If the title only makes sense after scrolling, it is not a title.
-2. **Squint.** Blur your attention until text becomes grey bars. The page should reduce to two or
-   three large masses with clear size differences. Many small similar masses means everything is
-   medium and nothing leads.
-3. **Cover the logo.** Could this first screen belong to a competitor, or to a different industry?
-   If swapping the name and the noun in the headline would produce an equally valid page, the page has
-   no idea. Go back to the direction sheet; the idea is written there. Then scroll: does the idea reach
-   the pricing, the FAQ and the footer, or does the page turn into stock blocks after the first screen?
-4. **Edges.** Follow the left edge of every text block down the page. Count the distinct x positions.
-   A composed page has two or three, reused on purpose. Six means things were placed one at a time.
-5. **Space and frame.** Are related things close and unrelated things far? Is the gap between sections
-   clearly larger than any gap inside a section? Is any region empty by accident (a hole) rather than
-   by decision (a rest)? A hole usually sits beside a short column or under a removed decoration.
-   Then look at the frame: are the left and right margins of the page the same? Does any section keep
-   its text in one half and leave the other half empty? Is there a stretch of nothing taller than half
-   a screen? Readers name these first ("it is pushed to the left", "random empty space"), before any
-   detail; in the study of 100 Sites of the Day about 1 section in 100 left half the width empty.
-6. **Type.** Is the jump from body text to headline decisive (three times or more)? Do you see more
-   than five sizes? Any headline with one orphan word on its last line? Any paragraph wider than about
-   75 characters or centred over more than three lines?
-7. **Colour.** Name the proportions: which colour holds most of the surface, which supports, where is
-   the accent? An accent that appears in ten places means nothing. One that appears on the single
-   action and one detail means "here".
-8. **Images.** Count the real pictures: are there at least four, and is there a moving one? A page of
-   drawings only, or of type only, looks unfinished next to one with real photographs and footage.
-   Is every image doing a job (showing the thing, setting the place, proving the claim)?
-   Do the crops share ratios? Is anything a grey box, a stretched photo, a fake screen made of bars?
-   Does the photography share one light and one grade, or is it a stock mix?
-9. **Sameness.** Write one word for each section's layout (split, list, full-bleed, grid, statement,
-   index …). The same word twice in a row, or three times on the page, is the template showing.
-10. **Phone.** Is the mobile screen a composition of its own, with its own crop and its own line
-    breaks, or the desktop page squeezed? Is the first screen still one clear thing?
-11. **Fullness.** Go through the desktop sheets screen by screen. Is each screen a composed poster, or
-    is it a narrow column of small text with dead ground either side? Is any statement held on screen
-    for three screens? An austere page is not a restrained one: if the page could be mistaken for an
-    unfinished wireframe (grey shapes, grey text, one small column), it is underbuilt. A single motif or
-    drawing blown up to fill a whole screen with nothing to read is a hole too, however bold it looks.
-12. **Substance.** Does every section the brief asked for deliver its information completely and at a
-    readable size (the full menu, each room, every speaker, the price and what it includes)? Would the
-    visitor leave knowing what they came to find out? Is the primary action a real button on the first
-    screen?
-13. **Collisions.** Is anything lying on top of a headline, a statement or a button at any scroll
-    position? Does any element run off the edge of the phone screen? A row that scrolls sideways on
-    the phone reads as cut off in a screenshot and to most visitors; wrap it unless the cut is
-    plainly deliberate (a partial card showing at the edge).
-14. **The competitor and the live thing.** Put the nearest competitor's name on the page: does the
-    idea still work? Then name the one live thing (what the visitor can do or what differs each visit).
-    If either answer is weak, that is the first problem of the round, ahead of any detail.
+1. **先看一秒，再看五秒。** 看一眼后移开视线。你看到了什么？答案应当只有一个：一个词、一张图或一个对象。如果答案是“一个网站”，说明页面没有视觉焦点。接着以陌生访客的视角看首屏五秒：能否说出这是什么、面向谁、下一步做什么？如果标题只有滚动后才看得懂，那它就不是有效标题。
+2. **眯眼观察。** 模糊注意力，直到文字变成灰色条块。页面应简化为两到三个大小差异明确的大块。大量相似的小块说明所有内容都处于中等层级，没有主次。
+3. **遮住 Logo。** 这个首屏是否也能属于竞争对手或其他行业？如果替换名称和标题中的名词后，页面仍然成立，就说明页面没有创意。回看设计方向表，创意应写在那里。再向下滚动：创意是否延续到定价、FAQ 和页脚，还是首屏之后就变成套版区块？
+4. **边缘。** 沿着每个文本块的左边缘向下查看，数一数有多少种不同的横坐标。经过构图的页面通常只有两到三种，并且会有意重复使用。出现六种，说明元素是逐个随意摆放的。
+5. **空间与框架。** 相关内容是否靠近、无关内容是否分开？分区之间的间距是否明显大于分区内部的间距？有没有意外留空的区域（空洞），而非刻意设计的留白？空洞通常出现在短栏旁边，或被移除的装饰下方。然后检查框架：页面左右边距是否相等？有没有分区只在一半放文字，另一半空着？有没有高度超过半屏的空白区域？读者会先注意这些问题（“页面偏左”“这里怎么空了一块”），而不是细节；对 100 个每日精选网站的研究中，大约每 100 个分区就有 1 个空出半幅宽度。
+6. **字体。** 正文到标题的字号跳跃是否明确（至少三倍）？字号是否超过五种？有没有标题的最后一行只剩一个孤词？段落是否宽于约 75 个字符，或居中且超过三行？
+7. **色彩。** 说出各色占比：哪种颜色覆盖最大面积，哪种用于辅助，强调色在哪里？强调色出现十处就失去意义；只用于一个操作和一个细节时，才表达出“这里”。
+8. **图片。** 数一数真实图片：是否至少有四张？是否包含动态图片？与真实照片和视频相比，只用插画或纯文字的页面会显得未完成。每张图是否都发挥作用（展示产品、呈现场所、证明主张）？裁切比例是否统一？有没有灰色方框、拉伸变形的照片或用横条拼成的假界面？照片的光线和调色是否统一，还是混用了图库素材？
+9. **重复感。** 为每个分区的布局写一个词（分栏、列表、全幅、网格、陈述、索引等）。同一布局连续出现两次，或全页出现三次，就说明模板痕迹很明显。
+10. **手机。** 手机页面是否有自己的构图、裁切和换行，还是只把桌面页面挤窄？首屏是否仍然只有一个明确焦点？
+11. **充实度。** 逐屏检查桌面端拼图。每个屏幕是否像完整构图的海报，还是两侧留空、中间挤着一窄列小字？有没有陈述句连续停留三屏？极简不等于克制：若页面像未完成的线框图（灰色形状、灰色文字、一列小字），说明内容不足。单个图案或插画放大占满整屏，却没有可读内容，也是一种空洞，无论它看起来多大胆。
+12. **内容实质。** 设计需求要求的每个分区，是否都完整提供信息且字号可读（完整菜单、每间房、每位演讲者、价格和所含项目）？访客离开时是否能获得想知道的信息？首屏上是否有真实可点击的主操作按钮？
+13. **碰撞与溢出。** 滚动到任何位置时，有没有元素压在标题、陈述或按钮上？有没有元素超出手机屏幕边缘？手机端横向滚动的内容在截图和访客看来都会像被裁切；除非明确有意让部分卡片露在边缘，否则应改为换行。
+14. **竞争对手与可交互内容。** 将最接近的竞争对手名称放到页面上，创意是否仍成立？再指出一个可交互内容（访客能做什么，或每次访问会有什么不同）。只要其中一个答案不够有力，它就是本轮首要问题，优先级高于所有细节。
 
-A note from testing: in blind comparisons a richer page full of template devices beat a cleaner page
-that was thin, every time. The house rules remove the devices; passes 11–13 are where you make sure the
-page did not lose its substance with them.
+测试备注：在盲测比较中，内容丰富但堆满模板元素的页面，每次都胜过更干净却单薄的页面。项目规则会移除模板元素；第 11–13 项检查用于确认页面没有因此失去实质内容。
 
-## 2. The score
+## 2. 评分
 
-Score like an Awwwards juror: four criteria, 1–10 each, weighted **design 40%, usability 30%,
-creativity 20%, content 10%**.
+仿照 Awwwards 评审方式评分：四项指标各 1–10 分，权重为**设计 40%、可用性 30%、创意 20%、内容 10%**。
 
-**Design (40%)** — composition, typography, colour, imagery, craft.
-- 9–10: every screen holds as a poster. Nothing could be removed or moved.
-- 8: confident and coherent; one or two soft spots a designer would notice.
-- 7: clean and professional, a clear system, little tension.
-- 6: tidy but anonymous. Reads as a kit.
-- 5 or less: weak hierarchy, accidental spacing, default type, mismatched images.
+**设计（40%）**：构图、排版、色彩、图像和制作质量。
+- 9–10：每个屏幕都像完整海报，无可删减或移动之处。
+- 8：有信心且协调统一，只有一两处设计师会注意到的弱点。
+- 7：整洁、专业、系统明确，但张力不足。
+- 6：整齐却毫无特色，看起来像套件。
+- 5 或更低：层级薄弱、间距随意、字体默认、图片不协调。
 
-**Usability (30%)** — orientation in three seconds, readable text, obvious actions, honest mobile.
-- 9–10: you know what it is, who it is for and what to do without scrolling; flawless on a phone.
-- 8: clear and comfortable; minor friction (a long section, a small target).
-- 7: works, with one real problem (weak contrast somewhere, a cramped phone layout).
-- 6 or less: you have to hunt, or something breaks.
+**可用性（30%）**：三秒内理解页面、文字可读、操作明确、手机端体验可靠。
+- 9–10：无需滚动就能理解产品、目标用户和下一步操作；手机端也无瑕疵。
+- 8：清楚、舒适，仅有轻微阻碍（分区过长、点击目标偏小）。
+- 7：基本可用，但有一个实际问题（某处对比度弱、手机布局拥挤）。
+- 6 或更低：访客需要四处寻找，或功能发生故障。
 
-**Creativity (20%)** — an idea you can state in a sentence, carried through.
-- 9–10: a concept specific to this subject that you have not seen applied this way.
-- 8: a clear idea with one memorable move.
-- 7: a tasteful execution of a known approach.
-- 6 or less: the category default.
+**创意（20%）**：能用一句话概括并贯穿全页的创意。
+- 9–10：创意专属于该主题，且未见过以这种方式呈现。
+- 8：创意清晰，并有一个令人印象深刻的设计手法。
+- 7：以得体的方式执行已知设计思路。
+- 6 或更低：套用类别默认方案。
 
-**Content (10%)** — words and pictures that are specific, true-sounding and edited.
-- 9–10: every line could only be about this subject; imagery is the subject.
-- 7–8: clear and concrete, some generic lines.
-- 6 or less: slogans, filler, stock.
+**内容（10%）**：文案与图片具体、可信，并经过精简编辑。
+- 9–10：每句话都只适用于该主题；图片本身就是主题内容。
+- 7–8：清楚具体，但有些句子比较通用。
+- 6 或更低：口号、填充文字、图库素材。
 
 `overall = 0.4·design + 0.3·usability + 0.2·creativity + 0.1·content`
 
-For calibration: real Sites of the Day land around 7.5–8.0 overall from the jury. An honest 8.5 is
-rare. If your first score for your own work is 9, score it again as the juror who did not build it.
+评分校准：真实的每日精选网站，评审综合评分通常在 7.5–8.0 左右。诚实地给出 8.5 分并不常见。如果你第一次给自己的作品打 9 分，请换成未参与构建的评审视角重新评分。
 
-## 3. Caps
+## 3. 分数上限
 
-These override the arithmetic.
+以下规则优先于加权计算。
 
-- Any `FAIL` still reported by `inspect.mjs`: overall cannot exceed **6.0**.
-- A headline of three or more lines at any viewport, an eyebrow label, monospace labels, 01/02/03
-  numbering, a decorative gradient, a shadow on a resting element, or a decorative hairline visible in
-  a screenshot: overall cannot exceed **6.5**, whatever else is true.
-- Pass 3 fails (the page could belong to anyone): creativity cannot exceed **6**.
-- The idea passes for the nearest competitor (pass 14): creativity cannot exceed **7**.
-- Fewer than four real pictures (photographs, archival images, footage; drawings do not count):
-  design cannot exceed **6.5**.
-- A page that barely moves (the inspector's `still-page`), or motion that is one identical fade on
-  every block: design cannot exceed **7**.
-- No live thing (pass 14): creativity cannot exceed **7.5**.
-- Any placeholder (grey box, lorem, "Image here"): content cannot exceed **5**.
-- Two or more desktop screens that are mostly empty ground, or a page whose running text is small and
-  grey: design cannot exceed **6.5**.
-- A section the brief asked for that is missing or reduced to a few words: content cannot exceed **6**.
-- No real button for the primary action on the first screen: usability cannot exceed **7**.
-- The five-second pass fails (no clear title saying what this is on the first screen): usability
-  cannot exceed **6**.
-- Unequal page margins, a section huddled on one side with the other half empty, or a blank stretch
-  taller than half a screen: design cannot exceed **6.5**.
-- A section of running text with no heading naming it: usability cannot exceed **7**.
-- Anything covering a headline at any scroll position: usability cannot exceed **6**.
-- A blank band where a reveal did not fire, or content clipped off-screen: usability cannot exceed **5**.
+- `inspect.mjs` 仍报告任何 `FAIL`：综合分数不得超过 **6.0**。
+- 任一视口下的标题达到三行或更多、使用眉题标签或等宽标签、使用 01/02/03 编号、装饰性渐变、静止元素上的阴影，或截图中可见的装饰细线：无论其他表现如何，综合分数不得超过 **6.5**。
+- 第 3 项检查失败（页面可被误认为属于任何人）：创意分数不得超过 **6**。
+- 创意也适用于最接近的竞争对手（第 14 项）：创意分数不得超过 **7**。
+- 真实图片少于四张（照片、档案图像、视频；插画不计入）：设计分数不得超过 **6.5**。
+- 页面几乎没有动态效果（检查器报告 `still-page`），或每个内容块都只使用相同的淡入动效：设计分数不得超过 **7**。
+- 没有可交互内容（第 14 项）：创意分数不得超过 **7.5**。
+- 出现任何占位内容（灰色方框、lorem、"Image here"）：内容分数不得超过 **5**。
+- 桌面端有两个或更多屏幕大部分为空，或页面正文小且灰：设计分数不得超过 **6.5**。
+- 设计需求要求的分区缺失，或被缩减为几个词：内容分数不得超过 **6**。
+- 首屏没有用于主操作的真实按钮：可用性分数不得超过 **7**。
+- 五秒检查失败（首屏没有清楚说明产品是什么的标题）：可用性分数不得超过 **6**。
+- 页面左右边距不等、分区挤在一侧而另一侧空着，或空白区域高度超过半屏：设计分数不得超过 **6.5**。
+- 正文分区没有标题说明其内容：可用性分数不得超过 **7**。
+- 任意滚动位置上有内容遮挡标题：可用性分数不得超过 **6**。
+- 显现动效未触发而留下空白区域，或内容被裁切出屏幕：可用性分数不得超过 **5**。
 
-## 4. Writing the critique
+## 4. 撰写评审
 
-Write it down; do not just think it. Use exactly this shape so rounds can be compared:
+写下评审结果，不要只在心里判断。严格使用以下格式，便于比较各轮结果：
 
 ```
-ROUND n
-Seen in one second: …
-Idea (one sentence): …
-Live thing: …
-Layout words by section: hero=… / …=… / …
-Scores: design _ · usability _ · creativity _ · content _ → overall _._
-Caps applied: …
-Top three problems (most visible first), each with the screenshot it shows in and the fix:
+第 n 轮
+一秒内看到的内容：…
+创意（一句话）：…
+可交互内容：…
+各分区的布局类型：主视觉=… / …=… / …
+评分：设计 _ · 可用性 _ · 创意 _ · 内容 _ → 综合 _._
+适用的分数上限：…
+最主要的三个问题（按可见度排序），标明对应截图及修复方式：
 1. …
 2. …
 3. …
 ```
 
-Name problems the way a designer would to a colleague: "the supporting paragraph starts 40px left of
-the headline's edge", "the testimonial section is the third split layout in a row", "the phone hero
-crops the bottle out of frame". "Could be more polished" is not a finding.
+像设计师向同事反馈那样描述问题："补充段落的起点比标题左边缘偏左 40px"、"推荐语分区已经是连续第三个分栏布局"、"手机主视觉把瓶子裁出了画面"。"还可以更精致"不算具体发现。
 
-## 5. What to fix first
+## 5. 优先修复什么
 
-Fix in this order; later items cannot rescue earlier ones.
+按以下顺序修复；后面的项目无法弥补前面的问题。
 
-1. **The idea.** If pass 3 fails, change the hero concept, not the details.
-2. **Hierarchy.** One dominant element per screen. Make the big thing bigger and the small things
-   fewer before touching anything else.
-3. **Composition.** Shared edges, section spacing, variety of layout between sections, holes.
-4. **Typography.** Scale contrast, line breaks, measure, leading.
-5. **Imagery.** Replace weak pictures, unify crops and grade.
-6. **Colour.** Proportion and accent discipline.
-7. **Detail.** States, focus, small alignments, mobile refinements.
-8. **Motion.** Last.
+1. **创意。** 若第 3 项失败，应更换主视觉创意，而非微调细节。
+2. **层级。** 每个屏幕只突出一个主元素。先放大重点并减少次要元素，再处理其他内容。
+3. **构图。** 统一边缘、分区间距、布局变化和留白。
+4. **排版。** 字号对比、换行、行宽和行高。
+5. **图像。** 替换弱图，统一裁切和调色。
+6. **色彩。** 占比与强调色控制。
+7. **细节。** 状态、焦点、小范围对齐和手机端优化。
+8. **动效。** 最后处理。
 
-When removing something leaves a gap, do not refill it with an ornament. Close the gap, enlarge what
-remains, or let a picture or a colour field take the space.
+移除元素后留下空隙时，不要用装饰填补。应收紧空隙、放大剩余内容，或用图片/色块填充空间。
 
-## 6. When to stop
+## 6. 何时停止
 
-Run at most three rounds: critique → fix the top three → re-inspect → critique. Stop early when a round
-finds no problem a stranger would notice. If round three still scores under 7.5, say so plainly in
-your report, with the remaining problems listed; do not round up.
+最多进行三轮：评审 → 修复最主要的三个问题 → 重新检查 → 再评审。如果某一轮没有发现陌生访客也会注意到的问题，就提前停止。第三轮结束后若评分仍低于 7.5，应在报告中如实说明并列出剩余问题，不要向上取整。

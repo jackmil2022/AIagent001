@@ -1,16 +1,16 @@
-# Dynamic multi-speaker TTS reference
+# 多说话人动态 TTS 参考
 
-Use this reference when a ComfyUI TTS workflow accepts several speakers, dialogue lines, or reference audio clips.
+当 ComfyUI TTS 工作流接受多个说话人、对话台词或参考音频片段时，使用本参考。
 
-## Graph shape
+## 工作流结构
 
-Keep one graph and put the changing data in a JSON or structured input accepted by the installed TTS custom node. A request can contain an array of speakers and lines; the caller sends a different JSON value for every script. Do not build eight reference-audio sockets or reconnect the graph for each script.
+保留一张工作流图，将变化数据放入已安装 TTS 自定义节点所接受的 JSON 或结构化输入中。请求可包含说话人与台词数组；调用方为每个脚本发送不同的 JSON 值。不要为每个脚本创建八个参考音频接口或重新连接工作流图。
 
-Before wiring anything, query `GET /object_info/{custom_node_type}` and read the installed node's exact input names. A class name shown in `nodes.py` is not a shell command and cannot be executed in a terminal. Use the node through the ComfyUI graph or API prompt format.
+连接节点前，先查询 `GET /object_info/{custom_node_type}`，读取已安装节点的准确输入名称。`nodes.py` 中显示的类名不是 shell 命令，不能在终端中执行。请通过 ComfyUI 工作流图或 API 提示格式使用该节点。
 
-## Reference audio contract
+## 参考音频约定
 
-Use an explicit per-speaker structure, for example:
+为每位说话人使用明确的数据结构，例如：
 
 ```json
 {
@@ -22,14 +22,14 @@ Use an explicit per-speaker structure, for example:
 }
 ```
 
-Require at least one reference clip for any speaker whose voice must be cloned. A request with zero clips cannot reliably invent that speaker's identity; reject it or route it to a voice-design mode only when the selected model supports that mode.
+凡需克隆声音的说话人，至少提供一个参考音频片段。没有音频片段的请求无法可靠地生成该说话人的声音身份；应拒绝请求，或仅在所选模型支持时将其转交声音设计模式。
 
-Upload or place reference files where the installed node expects them, then pass the exact ComfyUI-visible filename. Do not pass a browser-local path or an unverified remote URL as if it were an audio input.
+将参考文件上传或放置到已安装节点要求的位置，再传入 ComfyUI 可见的准确文件名。不要把浏览器本地路径或未经验证的远程 URL 当作音频输入传入。
 
-## Emotion and spoken text
+## 情绪与朗读文本
 
-Keep the spoken `text` separate from `emotion` or `style` fields. Do not prepend `(angry)` or a translated emotion label to the text unless the selected node explicitly documents prosody tags; otherwise the model may speak the label. If the node has no emotion control, use a natural-language style instruction in the supported prompt field or document that the model cannot guarantee emotion.
+将朗读用的 `text` 与 `emotion` 或 `style` 字段分开。除非所选节点明确说明支持韵律标签，否则不要在文本前添加 `(angry)` 或翻译后的情绪标签；模型可能会把标签读出来。如果节点没有情绪控制，请在支持的提示字段中使用自然语言风格指令，或注明模型无法保证情绪表现。
 
-## Verification
+## 验证
 
-Test one speaker and one line first, then two speakers with alternating lines. Confirm the node's output audio and inspect the transcript/playback for labels that were accidentally spoken. For batch scripts, submit the same graph repeatedly and correlate each `prompt_id` with its output filename.
+先测试一位说话人和一行台词，再测试两位说话人交替发言。确认节点输出音频，并检查转写文本或回放，确认没有误读标签。批量处理脚本时，重复提交同一工作流图，并将每个 `prompt_id` 与输出文件名对应起来。

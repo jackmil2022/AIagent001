@@ -1,34 +1,34 @@
 ---
 name: eval-harness
-description: Formal evaluation framework for Claude Code sessions implementing eval-driven development (EDD) principles
+description: 面向 Claude Code 会话的正式评测框架，用于实践评测驱动开发（EDD）原则。
 origin: ECC
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
-# Eval Harness Skill
+# 评测框架技能
 
-A formal evaluation framework for Claude Code sessions, implementing eval-driven development (EDD) principles.
+用于 Claude Code 会话的正式评测框架，实践评测驱动开发（EDD）原则。
 
-## When to Activate
+## 适用场景
 
-- Setting up eval-driven development (EDD) for AI-assisted workflows
-- Defining pass/fail criteria for Claude Code task completion
-- Measuring agent reliability with pass@k metrics
-- Creating regression test suites for prompt or agent changes
-- Benchmarking agent performance across model versions
+- 为 AI 辅助工作流建立评测驱动开发（EDD）。
+- 定义 Claude Code 任务完成的通过/失败标准。
+- 使用 pass@k 指标测量 Agent 可靠性。
+- 为提示或 Agent 变更创建回归测试套件。
+- 对比不同模型版本下的 Agent 表现。
 
-## Philosophy
+## 理念
 
-Eval-Driven Development treats evals as the "unit tests of AI development":
-- Define expected behavior BEFORE implementation
-- Run evals continuously during development
-- Track regressions with each change
-- Use pass@k metrics for reliability measurement
+评测驱动开发将评测视为“AI 开发中的单元测试”：
+- 在实现前定义预期行为。
+- 开发过程中持续运行评测。
+- 跟踪每次变更引入的回归。
+- 使用 pass@k 指标测量可靠性。
 
-## Eval Types
+## 评测类型
 
-### Capability Evals
-Test if Claude can do something it couldn't before:
+### 能力评测
+测试 Claude 是否已具备此前不具备的能力：
 ```markdown
 [CAPABILITY EVAL: feature-name]
 Task: Description of what Claude should accomplish
@@ -39,8 +39,8 @@ Success Criteria:
 Expected Output: Description of expected result
 ```
 
-### Regression Evals
-Ensure changes don't break existing functionality:
+### 回归评测
+确保变更不会破坏现有功能：
 ```markdown
 [REGRESSION EVAL: feature-name]
 Baseline: SHA or checkpoint name
@@ -51,10 +51,10 @@ Tests:
 Result: X/Y passed (previously Y/Y)
 ```
 
-## Grader Types
+## 评分器类型
 
-### 1. Code-Based Grader
-Deterministic checks using code:
+### 1. 基于代码的评分器
+使用代码进行确定性检查：
 ```bash
 # Check if file contains expected pattern
 grep -q "export function handleAuth" src/auth.ts && echo "PASS" || echo "FAIL"
@@ -66,8 +66,8 @@ npm test -- --testPathPattern="auth" && echo "PASS" || echo "FAIL"
 npm run build && echo "PASS" || echo "FAIL"
 ```
 
-### 2. Model-Based Grader
-Use Claude to evaluate open-ended outputs:
+### 2. 基于模型的评分器
+使用 Claude 评估开放式输出：
 ```markdown
 [MODEL GRADER PROMPT]
 Evaluate the following code change:
@@ -80,8 +80,8 @@ Score: 1-5 (1=poor, 5=excellent)
 Reasoning: [explanation]
 ```
 
-### 3. Human Grader
-Flag for manual review:
+### 3. 人工评分器
+标记为需要人工评审：
 ```markdown
 [HUMAN REVIEW REQUIRED]
 Change: Description of what changed
@@ -89,23 +89,23 @@ Reason: Why human review is needed
 Risk Level: LOW/MEDIUM/HIGH
 ```
 
-## Metrics
+## 指标
 
 ### pass@k
-"At least one success in k attempts"
-- pass@1: First attempt success rate
-- pass@3: Success within 3 attempts
-- Typical target: pass@3 > 90%
+“尝试 k 次至少成功一次”。
+- pass@1：首次尝试成功率。
+- pass@3：三次内成功。
+- 常见目标：pass@3 > 90%。
 
 ### pass^k
-"All k trials succeed"
-- Higher bar for reliability
-- pass^3: 3 consecutive successes
-- Use for critical paths
+“k 次尝试全部成功”。
+- 可靠性要求更高。
+- pass^3：连续成功 3 次。
+- 用于关键路径。
 
-## Eval Workflow
+## 评测工作流
 
-### 1. Define (Before Coding)
+### 1. 定义（编码前）
 ```markdown
 ## EVAL DEFINITION: feature-xyz
 
@@ -124,10 +124,10 @@ Risk Level: LOW/MEDIUM/HIGH
 - pass^3 = 100% for regression evals
 ```
 
-### 2. Implement
-Write code to pass the defined evals.
+### 2. 实现
+编写代码，使其通过已定义的评测。
 
-### 3. Evaluate
+### 3. 评估
 ```bash
 # Run capability evals
 [Run each capability eval, record PASS/FAIL]
@@ -138,7 +138,7 @@ npm test -- --testPathPattern="existing"
 # Generate report
 ```
 
-### 4. Report
+### 4. 报告
 ```markdown
 EVAL REPORT: feature-xyz
 ========================
@@ -162,29 +162,29 @@ Metrics:
 Status: READY FOR REVIEW
 ```
 
-## Integration Patterns
+## 集成模式
 
-### Pre-Implementation
+### 实现前
 ```
 /eval define feature-name
 ```
-Creates eval definition file at `.claude/evals/feature-name.md`
+在 `.claude/evals/feature-name.md` 创建评测定义文件。
 
-### During Implementation
+### 实现期间
 ```
 /eval check feature-name
 ```
-Runs current evals and reports status
+运行当前评测并报告状态。
 
-### Post-Implementation
+### 实现后
 ```
 /eval report feature-name
 ```
-Generates full eval report
+生成完整评测报告。
 
-## Eval Storage
+## 评测文件存放
 
-Store evals in project:
+在项目中存放评测文件：
 ```
 .claude/
   evals/
@@ -193,22 +193,22 @@ Store evals in project:
     baseline.json       # Regression baselines
 ```
 
-## Best Practices
+## 最佳实践
 
-1. **Define evals BEFORE coding** - Forces clear thinking about success criteria
-2. **Run evals frequently** - Catch regressions early
-3. **Track pass@k over time** - Monitor reliability trends
-4. **Use code graders when possible** - Deterministic > probabilistic
-5. **Human review for security** - Never fully automate security checks
-6. **Keep evals fast** - Slow evals don't get run
-7. **Version evals with code** - Evals are first-class artifacts
+1. **编码前定义评测**：迫使团队明确成功标准。
+2. **频繁运行评测**：尽早发现回归。
+3. **持续跟踪 pass@k**：监测可靠性趋势。
+4. **尽可能使用代码评分器**：确定性优于概率性。
+5. **安全问题需人工评审**：绝不要完全自动化安全检查。
+6. **保持评测快速**：运行缓慢的评测往往不会执行。
+7. **让评测与代码一同版本管理**：评测是一等产物。
 
-## Example: Adding Authentication
+## 示例：添加身份验证
 
 ```markdown
 ## EVAL: add-authentication
 
-### Phase 1: Define (10 min)
+### 阶段 1：定义（10 分钟）
 Capability Evals:
 - [ ] User can register with email/password
 - [ ] User can login with valid credentials
@@ -221,13 +221,13 @@ Regression Evals:
 - [ ] API responses unchanged
 - [ ] Database schema compatible
 
-### Phase 2: Implement (varies)
+### 阶段 2：实现（时间不定）
 [Write code]
 
-### Phase 3: Evaluate
-Run: /eval check add-authentication
+### 阶段 3：评估
+运行：/eval check add-authentication
 
-### Phase 4: Report
+### 阶段 4：报告
 EVAL REPORT: add-authentication
 ==============================
 Capability: 5/5 passed (pass@3: 100%)

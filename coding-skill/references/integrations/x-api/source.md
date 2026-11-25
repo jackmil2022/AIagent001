@@ -1,27 +1,27 @@
 ---
 name: x-api
-description: X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics. Covers OAuth auth patterns, rate limits, and platform-native content posting. Use when the user wants to interact with X programmatically.
+description: X/Twitter API 集成，用于发布推文和串文、读取时间线、搜索及分析。涵盖 OAuth 身份验证模式、速率限制和平台原生内容发布。用户希望通过程序与 X 交互时使用。
 origin: ECC
 ---
 
 # X API
 
-Programmatic interaction with X (Twitter) for posting, reading, searching, and analytics.
+通过程序与 X（Twitter）交互，用于发布、读取、搜索和分析。
 
-## When to Activate
+## 适用场景
 
-- User wants to post tweets or threads programmatically
-- Reading timeline, mentions, or user data from X
-- Searching X for content, trends, or conversations
-- Building X integrations or bots
-- Analytics and engagement tracking
-- User says "post to X", "tweet", "X API", or "Twitter API"
+- 用户想通过程序发布推文或串文。
+- 从 X 读取时间线、提及或用户数据。
+- 在 X 上搜索内容、趋势或讨论。
+- 构建 X 集成或机器人。
+- 分析和跟踪互动情况。
+- 用户提到“发布到 X”“发推”“X API”或“Twitter API”。
 
-## Authentication
+## 身份验证
 
-### OAuth 2.0 (App-Only / User Context)
+### OAuth 2.0（仅应用/用户上下文）
 
-Best for: read-heavy operations, search, public data.
+适用于：以读取为主的操作、搜索和公开数据。
 
 ```bash
 # Environment setup
@@ -44,9 +44,9 @@ resp = requests.get(
 tweets = resp.json()
 ```
 
-### OAuth 1.0a (User Context)
+### OAuth 1.0a（用户上下文）
 
-Required for: posting tweets, managing account, DMs.
+适用于：发布推文、管理账户和私信。
 
 ```bash
 # Environment setup — source before use
@@ -68,9 +68,9 @@ oauth = OAuth1Session(
 )
 ```
 
-## Core Operations
+## 核心操作
 
-### Post a Tweet
+### 发布推文
 
 ```python
 resp = oauth.post(
@@ -81,7 +81,7 @@ resp.raise_for_status()
 tweet_id = resp.json()["data"]["id"]
 ```
 
-### Post a Thread
+### 发布串文
 
 ```python
 def post_thread(oauth, tweets: list[str]) -> list[str]:
@@ -99,7 +99,7 @@ def post_thread(oauth, tweets: list[str]) -> list[str]:
     return ids
 ```
 
-### Read User Timeline
+### 读取用户时间线
 
 ```python
 resp = requests.get(
@@ -112,7 +112,7 @@ resp = requests.get(
 )
 ```
 
-### Search Tweets
+### 搜索推文
 
 ```python
 resp = requests.get(
@@ -126,7 +126,7 @@ resp = requests.get(
 )
 ```
 
-### Get User by Username
+### 按用户名获取用户
 
 ```python
 resp = requests.get(
@@ -136,7 +136,7 @@ resp = requests.get(
 )
 ```
 
-### Upload Media and Post
+### 上传媒体并发布
 
 ```python
 # Media upload uses v1.1 endpoint
@@ -155,7 +155,7 @@ resp = oauth.post(
 )
 ```
 
-## Rate Limits Reference
+## 速率限制参考
 
 | Endpoint | Limit | Window |
 |----------|-------|--------|
@@ -165,7 +165,7 @@ resp = oauth.post(
 | GET /2/users/by/username | 300 | 15 min |
 | POST media/upload | 415 | 15 min |
 
-Always check `x-rate-limit-remaining` and `x-rate-limit-reset` headers.
+始终检查 `x-rate-limit-remaining` 和 `x-rate-limit-reset` 请求头。
 
 ```python
 import time
@@ -177,7 +177,7 @@ if remaining < 5:
     print(f"Rate limit approaching. Resets in {wait}s")
 ```
 
-## Error Handling
+## 错误处理
 
 ```python
 resp = oauth.post("https://api.x.com/2/tweets", json={"text": content})
@@ -192,23 +192,23 @@ else:
     raise Exception(f"X API error {resp.status_code}: {resp.text}")
 ```
 
-## Security
+## 安全
 
-- **Never hardcode tokens.** Use environment variables or `.env` files.
-- **Never commit `.env` files.** Add to `.gitignore`.
-- **Rotate tokens** if exposed. Regenerate at developer.x.com.
-- **Use read-only tokens** when write access is not needed.
-- **Store OAuth secrets securely** — not in source code or logs.
+- **绝不硬编码 Token。**使用环境变量或 `.env` 文件。
+- **绝不提交 `.env` 文件。**将其加入 `.gitignore`。
+- Token 泄露时应**轮换 Token**。在 developer.x.com 上重新生成。
+- 不需要写入权限时，**使用只读 Token**。
+- **安全存储 OAuth 密钥**，不要写入源代码或日志。
 
-## Integration with Content Engine
+## 与 Content Engine 集成
 
-Use `content-engine` skill to generate platform-native content, then post via X API:
-1. Generate content with content-engine (X platform format)
-2. Validate length (280 chars for single tweet)
-3. Post via X API using patterns above
-4. Track engagement via public_metrics
+使用 `content-engine` 技能生成适用于平台的内容，再通过 X API 发布：
+1. 使用 content-engine 生成内容（X 平台格式）。
+2. 校验长度（单条推文 280 个字符）。
+3. 使用上述模式通过 X API 发布。
+4. 使用 public_metrics 跟踪互动情况。
 
-## Related Skills
+## 相关技能
 
-- `content-engine` — Generate platform-native content for X
-- `crosspost` — Distribute content across X, LinkedIn, and other platforms
+- `content-engine`：生成适用于 X 平台的内容。
+- `crosspost`：将内容分发到 X、LinkedIn 等平台。

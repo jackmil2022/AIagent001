@@ -1,26 +1,26 @@
 ---
 name: backend-patterns
-description: Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes.
+description: 后端架构模式、API 设计、数据库优化，以及 Node.js、Express 和 Next.js API 路由的服务端最佳实践。
 origin: ECC
 ---
 
-# Backend Development Patterns
+# 后端开发模式
 
-Backend architecture patterns and best practices for scalable server-side applications.
+可扩展服务端应用的后端架构模式和最佳实践。
 
-## When to Activate
+## 适用场景
 
-- Designing REST or GraphQL API endpoints
-- Implementing repository, service, or controller layers
-- Optimizing database queries (N+1, indexing, connection pooling)
-- Adding caching (Redis, in-memory, HTTP cache headers)
-- Setting up background jobs or async processing
-- Structuring error handling and validation for APIs
-- Building middleware (auth, logging, rate limiting)
+- 设计 REST 或 GraphQL API 端点。
+- 实现 repository、service 或 controller 分层。
+- 优化数据库查询（N+1、索引、连接池）。
+- 添加缓存（Redis、内存缓存、HTTP 缓存头）。
+- 配置后台任务或异步处理。
+- 设计 API 错误处理和校验结构。
+- 构建中间件（身份验证、日志、速率限制）。
 
-## API Design Patterns
+## API 设计模式
 
-### RESTful API Structure
+### RESTful API 结构
 
 ```typescript
 // ✅ Resource-based URLs
@@ -35,7 +35,7 @@ DELETE /api/markets/:id             # Delete resource
 GET /api/markets?status=active&sort=volume&limit=20&offset=0
 ```
 
-### Repository Pattern
+### Repository 模式
 
 ```typescript
 // Abstract data access logic
@@ -69,7 +69,7 @@ class SupabaseMarketRepository implements MarketRepository {
 }
 ```
 
-### Service Layer Pattern
+### Service 层模式
 
 ```typescript
 // Business logic separated from data access
@@ -98,7 +98,7 @@ class MarketService {
 }
 ```
 
-### Middleware Pattern
+### 中间件模式
 
 ```typescript
 // Request/response processing pipeline
@@ -126,9 +126,9 @@ export default withAuth(async (req, res) => {
 })
 ```
 
-## Database Patterns
+## 数据库模式
 
-### Query Optimization
+### 查询优化
 
 ```typescript
 // ✅ GOOD: Select only needed columns
@@ -145,7 +145,7 @@ const { data } = await supabase
   .select('*')
 ```
 
-### N+1 Query Prevention
+### 避免 N+1 查询
 
 ```typescript
 // ❌ BAD: N+1 query problem
@@ -165,7 +165,7 @@ markets.forEach(market => {
 })
 ```
 
-### Transaction Pattern
+### 事务模式
 
 ```typescript
 async function createMarketWithPosition(
@@ -203,9 +203,9 @@ END;
 $$;
 ```
 
-## Caching Strategies
+## 缓存策略
 
-### Redis Caching Layer
+### Redis 缓存层
 
 ```typescript
 class CachedMarketRepository implements MarketRepository {
@@ -239,7 +239,7 @@ class CachedMarketRepository implements MarketRepository {
 }
 ```
 
-### Cache-Aside Pattern
+### Cache-Aside 模式
 
 ```typescript
 async function getMarketWithCache(id: string): Promise<Market> {
@@ -261,9 +261,9 @@ async function getMarketWithCache(id: string): Promise<Market> {
 }
 ```
 
-## Error Handling Patterns
+## 错误处理模式
 
-### Centralized Error Handler
+### 集中式错误处理器
 
 ```typescript
 class ApiError extends Error {
@@ -313,7 +313,7 @@ export async function GET(request: Request) {
 }
 ```
 
-### Retry with Exponential Backoff
+### 指数退避重试
 
 ```typescript
 async function fetchWithRetry<T>(
@@ -343,9 +343,9 @@ async function fetchWithRetry<T>(
 const data = await fetchWithRetry(() => fetchFromAPI())
 ```
 
-## Authentication & Authorization
+## 身份验证与授权
 
-### JWT Token Validation
+### JWT Token 校验
 
 ```typescript
 import jwt from 'jsonwebtoken'
@@ -385,7 +385,7 @@ export async function GET(request: Request) {
 }
 ```
 
-### Role-Based Access Control
+### 基于角色的访问控制
 
 ```typescript
 type Permission = 'read' | 'write' | 'delete' | 'admin'
@@ -428,9 +428,9 @@ export const DELETE = requirePermission('delete')(
 )
 ```
 
-## Rate Limiting
+## 速率限制
 
-### Simple In-Memory Rate Limiter
+### 简单内存速率限制器
 
 ```typescript
 class RateLimiter {
@@ -476,9 +476,9 @@ export async function GET(request: Request) {
 }
 ```
 
-## Background Jobs & Queues
+## 后台任务与队列
 
-### Simple Queue Pattern
+### 简单队列模式
 
 ```typescript
 class JobQueue<T> {
@@ -531,9 +531,9 @@ export async function POST(request: Request) {
 }
 ```
 
-## Logging & Monitoring
+## 日志与监控
 
-### Structured Logging
+### 结构化日志
 
 ```typescript
 interface LogContext {
@@ -595,4 +595,4 @@ export async function GET(request: Request) {
 }
 ```
 
-**Remember**: Backend patterns enable scalable, maintainable server-side applications. Choose patterns that fit your complexity level.
+**注意：**后端模式有助于构建可扩展且易维护的服务端应用。应根据实际复杂度选择合适模式。

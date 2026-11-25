@@ -1,37 +1,29 @@
-# Colour
+# 色彩
 
-The direction sheet deals a palette with named roles. This file is how to apply it so the page looks
-decided rather than tinted.
+设计方向表会提供一套带有明确角色命名的色板。本文说明如何应用色板，让页面显得经过审慎设计，而不是随意染色。
 
-## Contents
+## 目录
 
-1. What the study measured
-2. The roles
-3. Proportion
-4. Surfaces without lines or shadows
-5. Colour fields
-6. Dark pages
-7. Colour and photographs
-8. Contrast
-9. Banned families, and what "warm" means here
+1. 研究测量了什么
+2. 色彩角色
+3. 比例
+4. 不使用线条或阴影的表面
+5. 色彩区块
+6. 深色页面
+7. 色彩与照片
+8. 对比度
+9. 禁用的色系，以及本文所说的“暖色”
 
-## 1. What the study measured
+## 1. 研究测量了什么
 
-- 41% of the studied pages are dark, 59% light. A quarter sit on pure white; 12% on pure black.
-- Schemes, as the panel classed them: monochrome plus one accent 23%, light neutral 22%, dark neutral
-  14%, several flat colours 13%, strictly two-tone 12%, colour carried by photographs 9%, one saturated
-  field 6%.
-- Buttons are neutral (black, white, grey) on 52% of sites. A coloured button is a choice, not a
-  requirement.
-- Gradient fills appear on 22% of the top-scored sites and 52% of the weak ones; gradient text on 2%
-  against 13%.
-- One site in 246 has a terracotta primary button and none has a violet one. Those are colours of
-  generated pages, not of the gallery. Warm off-white grounds do occur (32 sites), nearly always with
-  a dark or green ink rather than an orange accent.
-- Top-scored sites change the page's field colour between sections more often (a median of two section
-  grounds against one).
+- 受研究页面中，41% 为深色，59% 为浅色。四分之一使用纯白背景；12% 使用纯黑背景。
+- 评审组划分的配色方案：单色加一种强调色占 23%，浅色中性色占 22%，深色中性色占 14%，多种纯色占 13%，严格双色占 12%，由照片承载色彩占 9%，单一高饱和色块占 6%。
+- 52% 的网站使用中性色（黑、白、灰）按钮。按钮使用彩色是可选项，并非必需。
+- 高分网站中有 22% 使用渐变填充，低分网站中则有 52%；渐变文字分别占 2% 和 13%。
+- 246 个网站中只有 1 个使用陶土色主按钮，没有网站使用紫罗兰色主按钮。这些是生成式页面常见的颜色，而非作品展中的常见配色。暖白背景确实出现过（32 个网站），但几乎总是搭配深色或绿色文字，而非橙色强调色。
+- 高分网站更常在不同分区之间改变页面色块颜色（分区背景色中位数为两种，低分网站为一种）。
 
-## 2. The roles
+## 2. 色彩角色
 
 ```css
 :root {
@@ -45,28 +37,24 @@ decided rather than tinted.
 }
 ```
 
-Use the tokens for every colour in the build. A raw hex in a component is a second palette starting.
-Do not add greys between the roles: if you need a quieter text, it is `--muted`; if you need a quieter
-surface, it is `--surface`.
+构建时，所有颜色都必须使用这些令牌。在组件中直接写十六进制色值，就等于另起一套色板。
+不要在既有角色之间额外添加灰色：需要更柔和的文字时使用 `--muted`；需要更柔和的表面时使用 `--surface`。
 
-## 3. Proportion
+## 3. 比例
 
-Decide the shares before colouring anything and check them in the screenshot:
+上色前先确定色彩占比，并在截图中检查：
 
-- **Ground:** 70–90% of the page.
-- **Ink:** text and perhaps one inverted section (ink as ground, ground as ink).
-- **Accent:** under 5% of any screen. It marks the action and at most one other recurring thing. The
-  moment it appears in five places it stops meaning "here".
+- **底色：**占页面的 70–90%。
+- **文字色：**用于文字，也可用于一个反转色块（文字色作底色，底色作文字色）。
+- **强调色：**每个屏幕占比低于 5%。用于标示操作，最多再用于一种重复出现的元素。一旦出现在五处，它就不再表示“这里”。
 
-Palettes with fields (flat-loud, pastel) work differently: each section is one field at full strength
-and the proportion rule applies inside each section (field, its ink, nothing else).
+带有色块的色板（鲜明纯色、粉彩）遵循不同规则：每个分区使用一块饱和度完整的色块，比例规则在各分区内单独应用（色块及其文字色，不再添加其他颜色）。
 
-The accent is not for headings, icons, bullets, borders or underlines unless the direction sheet says
-so. A headline is ink.
+除非设计方向表另有说明，强调色不用于标题、图标、项目符号、边框或下划线。标题使用文字色。
 
-## 4. Surfaces without lines or shadows
+## 4. 不使用线条或阴影的表面
 
-With rules and shadows banned, a surface is told apart from the ground by tone alone:
+禁止使用分隔线和阴影时，只通过色调区分表面与底色：
 
 ```css
 .panel { background: var(--surface); }          /* 2–6 lightness points from --bg */
@@ -74,68 +62,50 @@ With rules and shadows banned, a surface is told apart from the ground by tone a
 .field:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ```
 
-- One step is enough. If a panel does not read, increase padding or separate with space before
-  reaching for a second tone.
-- Do not nest a panel inside a panel.
-- Images do not need a frame. If a light photograph melts into a light ground, change the crop or set
-  it on `--surface`, do not outline it.
-- A thick bar (4px or more) in ink or accent is a graphic element, allowed where the direction uses
-  it. A 1px line is not.
+- 一个色阶差就够了。如果面板不够醒目，应先增加内边距或留出间距，再考虑使用第二种色调。
+- 不要在面板内再嵌套面板。
+- 图片不需要边框。如果浅色照片与浅色底色融在一起，应调整裁切，或将图片放在 `--surface` 上，而不是添加描边。
+- 设计方向允许时，可使用文字色或强调色的粗条（4px 或更粗）作为图形元素；1px 细线则不允许。
 
-## 5. Colour fields
+## 5. 色彩区块
 
-A section that changes the whole ground colour is the strongest colour move available, and it replaces
-dividers, cards and background decoration at once.
+更改整个分区底色是最有力的色彩手法，可以同时取代分隔线、卡片和背景装饰。
 
-- Fields meet edge to edge with a hard line. Nothing fades.
-- Every field has its own assigned ink from the palette. Never put `--muted` on a coloured field; use
-  the field's ink at full strength, or at 70% opacity for secondary text if it still passes contrast.
-- Neighbouring fields should differ in lightness, not only in hue, or the page vibrates.
-- Order them like chapters: open strong, rest, surprise, close dark or very light.
-- The page's meta theme colour and the navigation follow the first field.
+- 色块边缘直接相接，分界清晰，不使用渐隐。
+- 每块色板区域都使用色板中专门指定的文字色。彩色背景上绝不能使用 `--muted`；应使用该色块对应的文字色。若对比度仍达标，次要文字可将不透明度设为 70%。
+- 相邻色块的明度应有所区别，不能只改变色相，否则页面会产生视觉震颤。
+- 像安排章节一样安排色块：有力开场，留出舒缓，制造惊喜，以深色或很浅的颜色收尾。
+- 页面的 meta 主题色和导航应遵循第一个色块。
 
-## 6. Dark pages
+## 6. 深色页面
 
-- Put `color-scheme: dark` on the root so form controls and scrollbars follow.
-- The ground is a deep tone with a slight tint from the palette, and the ink is a soft light, not
-  `#fff` on `#000`, unless the palette deals exactly that for a stark two-tone direction.
-- Secondary text is where dark pages fail: check `--muted` against the ground (4.5:1).
-- Depth on dark comes from a lighter surface step, never from glows or coloured light.
-- Use lighter font weights than you would on a light page.
+- 在根节点设置 `color-scheme: dark`，让表单控件和滚动条适配深色模式。
+- 底色采用带轻微色调的深色，文字色使用柔和浅色；除非色板明确规定强烈双色风格，否则不要使用黑底配纯白字（`#fff` on `#000`）。
+- 次要文字是深色页面的常见薄弱点：检查 `--muted` 与底色的对比度，确保达到 4.5:1。
+- 深色页面的层次感应来自更浅一级的表面色，绝不能依赖发光或彩色光晕。
+- 使用比浅色页面更细的字重。
 
-## 7. Colour and photographs
+## 7. 色彩与照片
 
-- When photographs carry the colour, the interface stays neutral and takes its ink from the darkest
-  tone in the imagery.
-- Do not wash a photograph with the brand colour. Either leave it alone, or commit to a real treatment
-  for every image on the page (all greyscale, or all untouched).
-- Text over a photograph needs a calm region. If there is none, move the text off the image. A neutral
-  scrim (black or the ink colour, 30–55% opacity, flat or fading over the text area only) is the one
-  gradient the inspector allows.
-- A flat field sampled from a photograph (its sky, its shadow) makes a section sit with that image.
+- 当照片承担色彩表现时，界面应保持中性，并从照片中最深的色调选取文字色。
+- 不要用品牌色覆盖照片。要么保持原图，要么对页面中的所有图片统一应用真正的处理（全部转为灰度，或全部保持原样）。
+- 照片上的文字需要平静、清晰的区域。若没有这样的区域，就将文字移出图片。检查器唯一允许的渐变，是中性色遮罩（黑色或文字色，不透明度 30–55%，只在文字区域内使用纯色或渐隐效果）。
+- 从照片中取样得到的纯色色块（如天空或阴影的颜色）可以让分区与图片协调。
 
-## 8. Contrast
+## 8. 对比度
 
-- Body text 4.5:1 or better; display type and large numerals 3:1 or better; the dealt palettes meet
-  7:1 for ink on ground.
-- `inspect.mjs` computes contrast for text on flat grounds and fails anything under 2.6:1. It cannot
-  see text over photographs: check those in the screenshots yourself.
-- Do not lower opacity on text to make it "soft" unless you have checked the resulting ratio.
-- Focus states and hover states increase contrast, never reduce it.
+- 正文对比度至少为 4.5:1；展示文字和大号数字至少为 3:1；提供的色板中，文字色与底色的对比度达到 7:1。
+- `inspect.mjs` 会计算纯色背景上的文字对比度，并将低于 2.6:1 的结果判为失败。它无法检查照片上的文字，请自行在截图中核验。
+- 不要仅为了让文字显得“柔和”而降低不透明度，除非已检查调整后的对比度。
+- 焦点状态和悬停状态应提高对比度，不能降低对比度。
 
-## 9. Banned families, and what "warm" means here
+## 9. 禁用的色系，以及本文所说的“暖色”
 
-The inspector fails these:
+检查器会将以下配色判为失败：
 
-- **Cream with terracotta.** A yellow-cream ground (roughly hue 22–62, light and noticeably
-  saturated) with a rust, clay or burnt-orange accent is the house look of AI assistants and of the
-  pages they generate. Either half alone is suspect; together they are unmistakable.
-- **Violet and indigo.** The first wave of generated pages was purple; it still reads that way.
+- **奶油色搭配陶土色。** 黄色调奶油底色（色相约 22–62，明亮且饱和度明显）搭配铁锈色、陶土色或焦橙色强调色，是 AI 助手及其生成页面的惯用风格。单独使用其中一种就值得警惕；两者同时出现则特征明显。
+- **紫罗兰色和靛蓝色。** 第一波生成式页面多为紫色风格，至今仍有这种观感。
 
-If the brief wants warmth, get it from a low-chroma stone, bone or putty ground (saturation under
-about 15%), from a deep green, brown or oxblood ink, from photographs, or from a full warm field
-(mustard, tomato red, pink) used flat and with conviction. Warmth is not beige.
+如果设计需求需要温暖感，可使用低彩度的石色、骨白色或腻子色底色（饱和度低于约 15%），深绿、棕色或牛血红文字色，照片，或大面积、明确使用的暖色色块（芥末黄、番茄红、粉色）。暖色感不等于米色。
 
-If the brand itself owns one of the banned colours, it is the brand's and you keep it: use
-`--keep palette`, pass `--allow palette-purple` (or the relevant rule) to the inspector, and note it in
-the report.
+如果品牌本身就采用某种禁用色，该颜色属于品牌，应予保留：使用 `--keep palette`，向检查器传入 `--allow palette-purple`（或相关规则），并在报告中注明。

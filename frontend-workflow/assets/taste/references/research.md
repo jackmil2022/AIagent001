@@ -1,290 +1,213 @@
-# The study
+# 研究报告
 
-Everything numeric in this skill comes from here. Cite these figures; do not round them up or invent
-others.
+本技能中所有数字均来源于此。引用时保留原始数值；不要向上取整或编造其他数据。
 
-## Contents
+## 目录
 
-1. Method and its limits
-2. Scores
-3. Where the idea comes from
-4. Headlines
-5. Type
-6. Devices: what separates strong from weak, and what does not
-7. Colour and shape
-8. Imagery and page structure
-9. What the inspector says about the gallery itself
-10. The 25 highest-scored sites and their ideas
-11. How the skill was tested
-12. The October 2026 study: 100 Sites of the Day
-13. The app-screen study
+1. 方法与局限
+2. 评分
+3. 创意来源
+4. 标题
+5. 排版
+6. 设计手法：强弱页面的区别与共性
+7. 色彩与形状
+8. 图像与页面结构
+9. 检查器对作品展网站本身的检查结果
+10. 得分最高的 25 个网站及其创意
+11. 技能测试方法
+12. 2026 年 10 月研究：100 个每日精选网站
+13. 应用屏幕研究
 
-## 1. Method and its limits
+## 1. 方法与局限
 
-- **Sample.** 248 sites collected on 5 October 2026: 156 from One Page Love (the latest gallery pages
-  and the category listings) and 92 Awwwards Sites of the Day (the three most recent listing pages).
-  247 loaded; 246 were re-measured with the final probe.
-- **Capture.** Headless Chrome at 1440×900 and 390×844. For each site: the first viewport, five more
-  frames while scrolling with real wheel input, the mobile first viewport, and a measurement pass in
-  the page (computed styles, text geometry, colours, fonts actually loaded).
-- **Panel.** 21 model reviewers each studied about 12 sites from the screenshots and the measurements,
-  described them (idea, hero, type, colour, imagery, layout, sections) and scored them the Awwwards
-  way: design 40%, usability 30%, creativity 20%, content 10%. These are model judgements from still
-  frames, not human jurors and not the real Awwwards scores. Batches mixed both sources so each
-  reviewer saw a spread.
-- **Usable sets.** 235 sites were usable for the panel (12 showed only a preloader, an entry gate or a
-  bot wall). 202 were measurable for typography (a page with at least 25 words and a detectable
-  headline). "Top" below means panel score 7.5 or higher (82 measurable sites); "weak" means under 6.5
-  (23 measurable sites).
-- **Limits.** One capture per site on one day. Some heroes were caught mid-animation or behind a cookie
-  notice. WebGL-heavy sites are under-described by text measurements. The eyebrow detector counts any
-  small short label directly above a large heading, so it over-counts against the panel's stricter
-  reading (60% measured against 35% observed). Motion was inferred from frames, not watched. The sample
-  is whatever the two galleries had recently featured; it is fashion as much as quality.
+- **样本。**2026 年 10 月 5 日采集 248 个网站：One Page Love 156 个（最新作品展示页及分类列表），Awwwards 每日精选 92 个（最新的三个列表页）。其中 247 个成功加载；最终探测器重新测量了 246 个。
+- **采集。**使用无头 Chrome，视口为 1440×900 和 390×844。每个网站采集：首个视口、通过真实滚轮滚动时的五个额外画面、手机首屏，以及页面内测量数据（计算样式、文字几何信息、颜色和实际加载字体）。
+- **评审组。**21 位模型评审各自根据截图和测量数据研究约 12 个网站，描述其创意、主视觉、排版、色彩、图像、布局和分区，并按 Awwwards 方式评分：设计 40%、可用性 30%、创意 20%、内容 10%。这些是模型根据静帧作出的判断，不是人类评审，也不是 Awwwards 实际分数。每批混合两个来源，以便评审接触不同类型的网站。
+- **可用样本。**235 个网站可供评审组使用（12 个只显示预加载器、入口门槛或机器人拦截页）。其中 202 个网站可用于排版测量（页面至少有 25 个词，且能检测到标题）。下文“高分”指评审分数达到 7.5（82 个可测网站）；“低分”指低于 6.5（23 个可测网站）。
+- **局限。**每个网站只在一天采集一次。部分主视觉截图截在动画中途，或被 Cookie 通知遮挡。文字测量无法充分描述大量使用 WebGL 的网站。眉题检测器会将大标题上方的任何短小标签都计入，因此测量结果高于评审组的严格判断（检测为 60%，评审观察为 35%）。动效是根据画面推断的，并非实际观看。样本仅反映两个作品展近期收录的网站，因此其中既有质量因素，也有流行趋势。
 
-## 2. Scores
+## 2. 评分
 
-| | All 235 | One Page Love (151) | Awwwards (84) |
+| 指标 | 全部 235 个 | One Page Love（151 个） | Awwwards（84 个） |
 | --- | --- | --- | --- |
-| Median overall | 7.2 | 7.1 | 7.5 |
-| Middle half | 6.8–7.6 | | |
-| 8.0 or higher | 25 sites (11%) | | |
-| 7.5 or higher | 90 sites (38%) | | |
-| Under 6.5 | 29 sites | | |
+| 综合评分中位数 | 7.2 | 7.1 | 7.5 |
+| 中间 50% | 6.8–7.6 | | |
+| 8.0 或以上 | 25 个网站（11%） | | |
+| 7.5 或以上 | 90 个网站（38%） | | |
+| 低于 6.5 | 29 个网站 | | |
 
-Median by criterion: design 8, usability 7, creativity 7, content 7. Among the top 25: design 9,
-usability 7, creativity 8, content 8. Usability is the one line that does not rise with the rest: the
-best sites are no easier to use than the average one. Do not copy their gates, preloaders, tiny text
-or hidden navigation.
+各项中位数：设计 8、可用性 7、创意 7、内容 7。得分最高的 25 个网站中，设计 9、可用性 7、创意 8、内容 8。可用性是唯一没有随其他项目一同提升的指标：优秀网站并不比普通网站更容易使用。不要照搬它们的入口门槛、预加载器、微小文字或隐藏导航。
 
-## 3. Where the idea comes from
+## 3. 创意来源
 
-The clearest pattern in the panel's notes: high scores go with a concept taken from the subject, and
-low scores go with its absence. The weakest entries' ideas were recorded in words like "none beyond the
-standard dark SaaS launch formula", "no visual idea beyond clarity", "no strong idea". The strongest
-were sentences only that subject could own (section 10).
+评审记录中最明显的规律是：从主题本身提炼出创意的网站得分较高，缺乏此类创意的网站得分较低。最弱网站的创意被描述为“除了常见深色 SaaS 发布模板之外别无创意”“除清晰之外没有视觉创意”“没有强有力的创意”。最强的网站则有只属于该主题的一句话创意（见第 10 节）。
 
-Recurring engines among the 7.3+ sites, each the basis of a direction in the library:
+评分达到 7.3 或以上的网站中反复出现以下创意引擎，素材库中的每个设计方向都以其中一种为基础：
 
-- **The product demonstrates itself.** A colour picker's loupe reads the page's own background; a list
-  tool is sold with tiny working lists; a photo app's page is a wall of its own output.
-- **The page is an artefact from the subject's world.** A wedding site that is the invitation; an
-  archive as tabbed folders; a coupon with a cut line; a portfolio as a contact sheet.
-- **The name is the hero.** Wordmarks as wide as the screen, a photograph set inside the name like a
-  letter, a name split to opposite corners with the page between.
-- **One motif from the subject drives everything.** A tool's octagonal section as button, mask and
-  loader; two circles for two accounts; a café's stripes.
-- **Dressed as another category.** A money app as a streetwear drop; an industrial roaster as a design
-  object; a parcel service as a fairground.
-- **The place carries it.** One full-bleed view and a name along the bottom edge.
-- **A fixed stage.** A title or object stays put while content swaps beneath it.
-- **One section, one colour.** Flat fields as chapters.
-- **Radical understatement.** A 27px headline and tiny live demonstrations, carried through completely.
+- **产品自我演示。**取色器的放大镜读取页面自身背景；列表工具用可实际操作的小列表展示；照片应用的页面铺满其自身输出作品。
+- **页面成为主题世界中的实物。**婚礼网站做成邀请函；档案做成带索引标签的文件夹；优惠券带有裁切线；作品集做成照片联系表。
+- **名称就是主视觉。**字标横跨屏幕；照片嵌入名称中，像一个字母；名称拆开放在页面对角，页面内容置于两者之间。
+- **以主题中的一个母题贯穿全页。**工具的八边形区域同时成为按钮、遮罩和加载器；两个圆圈代表两个账户；咖啡馆条纹贯穿页面。
+- **套用另一种类别形式。**将理财应用设计成街头服饰上新；把工业烘焙机表现为设计物件；将快递服务包装成游乐场。
+- **由地点承载创意。**一张全幅景观图，底边配名称。
+- **固定舞台。**标题或物件保持不动，内容在其下方切换。
+- **每个分区一种颜色。**用纯色色块表现章节。
+- **极简克制。**使用 27px 标题和小型实时演示，并将这种风格完整贯彻全页。
 
-Hero types, by the panel's classification (top sites against weak sites): full-bleed media with type
-over it 16% / 10%; giant wordmark 14% / 0%; typographic poster 13% / 7%; text beside media 10% / 3%;
-**centred statement with media below 7% / 24%**. The centred headline over a screenshot is the weak
-sites' signature layout.
+按评审组分类的主视觉类型（高分网站对比低分网站）：全幅媒体上叠文字 16% / 10%；巨型字标 14% / 0%；文字海报 13% / 7%；文字与媒体并列 10% / 3%；**居中陈述，下方放媒体 7% / 24%**。截图上方叠加居中标题，是低分网站的标志性布局。
 
-## 4. Headlines
+## 4. 标题
 
-| Hero headline | All | Top | Weak |
+| 主视觉标题 | 全部 | 高分 | 低分 |
 | --- | --- | --- | --- |
-| Words, median | 5 | 5 | 5 |
-| Words, middle half | 3–9 | 2–8 | 3–8 |
-| Characters, median | 32 | | |
-| One line at 1440 | 47% | | |
-| Two lines or fewer at 1440 | 70% | 71% | 83% |
-| Two lines or fewer at 390 | 57% | | |
-| Three lines or fewer at 390 | 82% | | |
+| 词数中位数 | 5 | 5 | 5 |
+| 词数中间 50% | 3–9 | 2–8 | 3–8 |
+| 字符数中位数 | 32 | | |
+| 1440 宽度下一行标题 | 47% | | |
+| 1440 宽度下不超过两行 | 70% | 71% | 83% |
+| 390 宽度下不超过两行 | 57% | | |
+| 390 宽度下不超过三行 | 82% | | |
 
-Awwwards heroes are shorter (median 4 words, 76% within two lines) than One Page Love's (6 words, 66%).
-Section headings have a median of 3 words. Length does not separate strong from weak; nearly everyone
-in the gallery writes short headlines. The two-line limit in this skill is a house rule that most of
-the gallery already meets on desktop and that takes care to meet on a phone.
+Awwwards 主视觉标题比 One Page Love 的更短（中位数 4 个词，76% 不超过两行；后者为 6 个词，66% 不超过两行）。分区标题的中位数为 3 个词。标题长度无法区分强弱网站；作品展中几乎所有网站都采用短标题。本技能的两行限制属于内部规则：多数作品在桌面端已符合，但手机端需要特别注意。
 
-## 5. Type
+## 5. 排版
 
-| | All | Top | Weak |
+| 指标 | 全部 | 高分 | 低分 |
 | --- | --- | --- | --- |
-| Hero size, median | 72px (5.0vw) | 6.0vw | 4.7vw |
-| Hero size, middle half | 3.0–7.6vw | 2.5–9.7vw | 2.7–6.1vw |
-| Largest text on the page, median | 6.4vw | 8.4vw | 5.0vw |
-| Largest text, upper quarter starts at | 10.4vw | 12.5vw | 6.7vw |
-| Hero on a phone, median | 40px | | |
-| Hero tracking, median (middle half) | -0.01em (-0.03 to 0) | | |
-| Hero leading, median (middle half) | 1.0 (0.95–1.1) | | |
-| Body size, median (middle half) | 16px (14–18) | | |
-| Headline ÷ body, median | 4.3 | 4.7 | 4.0 |
-| Typefaces carrying 3%+ of text | one 31%, two 45%, three 22% | | |
-| Distinct font sizes, median | 8 | | |
+| 主视觉字号中位数 | 72px (5.0vw) | 6.0vw | 4.7vw |
+| 主视觉字号中间 50% | 3.0–7.6vw | 2.5–9.7vw | 2.7–6.1vw |
+| 页面最大字号中位数 | 6.4vw | 8.4vw | 5.0vw |
+| 最大字号上四分位起点 | 10.4vw | 12.5vw | 6.7vw |
+| 手机端主视觉字号中位数 | 40px | | |
+| 主视觉字距中位数（中间 50%） | -0.01em (-0.03 至 0) | | |
+| 主视觉行高，中位数（中间 50%） | 1.0 (0.95–1.1) | | |
+| 正文字号中位数（中间 50%） | 16px (14–18) | | |
+| 标题字号 ÷ 正文字号，中位数 | 4.3 | 4.7 | 4.0 |
+| 承载至少 3% 文字的字体数量 | 一种 31%，两种 45%，三种 22% | | |
+| 不同字号数量中位数 | 8 | | |
 
-Hero weight: regular 48%, medium 18%, semibold 6%, bold or heavier 22%, light 6%. Capitals 24%.
-Centred 39% overall, 52% on weak sites. Display classes by the panel: neo-grotesk 48%, transitional
-serif 11%, geometric sans 10%, condensed 6%, extended 6%, old-style serif 4%, custom lettering 4%.
+主视觉字重：常规 48%、中等 18%、半粗 6%、粗体或更粗 22%、细体 6%。全大写占 24%。总体有 39% 居中排版，低分网站中为 52%。评审组分类的展示字体：新式无衬线 48%、过渡衬线 11%、几何无衬线 10%、窄体 6%、宽体 6%、旧式衬线 4%、定制字形 4%。
 
-Strong sites push the extremes: their biggest type is bigger and their range is wider. Weak sites
-cluster in the middle.
+优秀网站会强化字号对比：最大字号更大，字号范围更广。弱势网站的字号则集中在中间区间。
 
-## 6. Devices: what separates strong from weak, and what does not
+## 6. 设计手法：强弱页面的区别与共性
 
-Measured in the page unless marked (panel).
+除特别标记为“评审观察”外，其余均为页面测量数据。
 
-**More common on weak sites (the data supports avoiding them):**
+**低分网站更常见（数据支持避免使用）：**
 
-| Device | Top | Weak |
+| 手法 | 高分 | 低分 |
 | --- | --- | --- |
-| Icon-topped feature cards (panel) | 1% | 28% |
-| Rows of identical cards with a small icon (measured) | 7% | 26% |
-| Pill badges (panel) | 14% | 34% |
-| Pill-shaped label above a heading (measured) | 5% | 26% |
-| Tiny uppercase letter-spaced labels, any | 16% | 57% |
-| Tiny uppercase letter-spaced labels, three or more | 6% | 43% |
-| Gradient fills (not counting scrims) | 22% | 52% |
-| Gradient text | 2% | 13% |
-| Shadows on resting elements, any | 24% | 48% |
-| Shadows, five or more | 10% | 30% |
-| Emoji in the page | 10% | 26% |
-| Eyebrow labels (panel) | 32% | 45% |
+| 带图标的功能卡片（评审观察） | 1% | 28% |
+| 带小图标的重复卡片行（页面测量） | 7% | 26% |
+| 药丸徽章（评审观察） | 14% | 34% |
+| 标题上方的药丸形标签（页面测量） | 5% | 26% |
+| 任意小号全大写加字距标签 | 16% | 57% |
+| 三个及以上小号全大写加字距标签 | 6% | 43% |
+| 渐变填充（不含遮罩） | 22% | 52% |
+| 渐变文字 | 2% | 13% |
+| 静止元素上的任意阴影 | 24% | 48% |
+| 五个及以上阴影 | 10% | 30% |
+| 页面中的 Emoji | 10% | 26% |
+| 眉题标签（评审观察） | 32% | 45% |
 
-**No real difference:**
+**差异不明显：**
 
-| Device | Top | Weak |
+| 手法 | 高分 | 低分 |
 | --- | --- | --- |
-| Backdrop blur anywhere | 32% | 39% |
-| Italic-serif accent word (panel) | 4% | 7% |
-| Thin rules, any | 61% | 52% |
+| 任意位置使用背景模糊 | 32% | 39% |
+| 斜体衬线强调词（评审观察） | 4% | 7% |
+| 任意细线 | 61% | 52% |
 
-**More common on strong sites (banned here anyway, as house style):**
+**高分网站更常见（但仍因内部风格规范而禁用）：**
 
-| Device | Top | Weak |
+| 手法 | 高分 | 低分 |
 | --- | --- | --- |
-| Monospace labels (panel) | 44% | 24% |
-| Monospace anywhere outside code (measured) | 45% | 26% |
-| Index numbering (panel) | 38% | 21% |
+| 等宽标签（评审观察） | 44% | 24% |
+| 代码区以外任意位置使用等宽字体（页面测量） | 45% | 26% |
+| 索引编号（评审观察） | 38% | 21% |
 
-Monospace captions, index numbers and ruled grids are the present fashion of award sites. They are
-excluded from this skill by the owner's choice, not by the data: they are the devices generators copy
-first, and a page that cannot lean on them has to find structure in space, tone and scale.
+等宽说明、索引编号和线框网格是当前获奖网站的流行风格。本技能将它们列为禁用项，是所有者的选择，并非数据本身要求：生成器最先照搬的就是这些手法；页面不能依赖它们时，就必须通过空间、色调和字号建立结构。
 
-## 7. Colour and shape
+## 7. 色彩与形状
 
-- Dark page ground 41%; pure white 25%; pure black 12%; a warm off-white 13%.
-- Scheme (panel): monochrome plus one accent 23%, light neutral 22%, dark neutral 14%, several flat
-  colours 13%, two-tone 12%, photographic 9%, one colour field 6%.
-- Primary buttons are neutral (black, white, grey) on 52% of sites. One site in 246 has a terracotta
-  button; none has a violet one.
-- Median number of distinct section grounds: 2 on top sites, 1 on weak sites.
-- Button shape: top sites square (0–2px) 52%, fully round 23%, small radius 19%, medium (9–16px) 6%.
-  Weak sites fully round 59%, medium 24%, square 18%.
-- Media corners are square on 73% of sites; where rounded, the median radius is 12px.
-- Buttons in the first viewport: none on 55% of top sites and 39% of weak ones.
+ - 页面底色：深色 41%；纯白 25%；纯黑 12%；暖白 13%。
+- 配色方案（评审分类）：单色加一种强调色 23%；浅色中性色 22%；深色中性色 14%；多种纯色 13%；双色 12%；照片主导 9%；单色块 6%。
+- 52% 的网站使用中性色（黑、白、灰）主按钮。246 个网站中只有 1 个使用陶土色按钮，没有网站使用紫罗兰色按钮。
+- 分区底色种类中位数：高分网站 2 种，低分网站 1 种。
+- 按钮形状：高分网站中，方形（0–2px）52%、全圆角 23%、小圆角 19%、中圆角（9–16px）6%。低分网站中，全圆角 59%、中圆角 24%、方形 18%。
+- 73% 的网站使用直角媒体容器；使用圆角时，圆角半径中位数为 12px。
+- 首个视口中的按钮：55% 的高分网站没有按钮；低分网站中为 39%。
 
-## 8. Imagery and page structure
+## 8. 图像与页面结构
 
-- Hero media covers at least half the first viewport on 60% of sites (top 68%, weak 48%) and nearly
-  all of it on 50% (top 56%, weak 39%). No hero media: 15%.
-- Video is present on 49% of sites and a canvas element on 49% (top 62%, weak 35%).
-- Images per page, median: 24 overall, 37 on top sites, 5 on weak ones.
-- Imagery kind (panel): mixed 32%, photography 14%, generative or WebGL 13%, product interface 12%,
-  3D render 11%, illustration 9%, video 6%, type only 3%. Median panel score is lowest for
-  illustration-led (6.9) and product-interface-led (7.1) pages and highest for video and type-only
-  (7.5).
-- Page length, median: 8.7 screens and 575 words (middle half 1.6–14.4 screens, 250–956 words). A
-  quarter of the sites are a single screen or two.
-- Navigation: a median of 3 links; fixed or sticky on 66%.
-- Density (panel): airy 46%, balanced 45%, dense 9%. Alignment: centred 33%, mixed 31%, left-anchored
-  17%, modular grid 13%, free 6%.
-- Asked to describe each site's most interesting sections, the panel picked a pricing, testimonial or
-  FAQ section only 7, 12 and 9 times across 235 sites. Where strong sites have them at all, they are
-  not where the design effort goes, and they avoid the stock form.
+ - 60% 的网站中，主视觉媒体至少占首屏一半（高分 68%、低分 48%）；50% 的网站中几乎占满首屏（高分 56%、低分 39%）。15% 没有主视觉媒体。
+- 49% 的网站使用视频，49% 使用 canvas 元素（高分网站为 62%，低分为 35%）。
+- 每页图片数量中位数：总体 24 张，高分网站 37 张，低分网站 5 张。
+- 图像类型（评审分类）：混合 32%、摄影 14%、生成式图像或 WebGL 13%、产品界面 12%、3D 渲染 11%、插画 9%、视频 6%、纯文字 3%。插画主导页面（6.9）和产品界面主导页面（7.1）的评审分中位数最低；视频和纯文字页面最高（7.5）。
+- 页面长度中位数：8.7 屏、575 个词（中间 50% 为 1.6–14.4 屏、250–956 个词）。四分之一网站只有一到两屏。
+- 导航链接数量中位数为 3；66% 的网站使用固定或粘性导航。
+- 密度（评审分类）：疏朗 46%、均衡 45%、密集 9%。对齐方式：居中 33%、混合 31%、左对齐 17%、模块网格 13%、自由 6%。
+- 在 235 个网站中，评审组仅 7、12、9 次将定价、推荐语或 FAQ 选为最有意思的分区。高分网站即使包含这些内容，也不会把设计重点放在其中，并避免采用套版形式。
 
-**From the panel's written notes on the 114 sites scoring 7.3 or more** (hand tallies, approximate;
-`layout.md` turns these into practice):
+**评审组对 114 个评分达到 7.3 的网站所做的文字记录**（人工统计，约数；`layout.md` 将其转化为设计实践）：
 
-- Outer margins of 32px or less on about 45; 80px or more on about 8. A centred 700–1300px container
-  on about 15, several of them the pages the panel called stock.
-- Text anchored to a fixed off-centre line on about 22. Text docked in corners or at opposite ends of
-  a baseline on about 25 and 15.
-- Two or three type sizes with nothing between on about 30; no note describes a graded five-step
-  scale.
-- One thing per screen on about 20. A full background colour per section on about 20; alternating
-  light and dark on about 12.
-- Every section recomposed on about 14; one planned exception to the page's own system on about 14.
-- No conventional top navigation bar on about 45; small corner links on about 22; a single link or
-  button on about 10.
-- Endings: the name at full width about 18, the hero repeated inverted about 12, a closing scene of
-  its own about 14, no footer or a single line about 22. Link-column footers are mentioned only as
-  criticism.
-- Motion (inferred from frames): autoplaying video about 50; pinned or fixed stages about 40; text
-  reveals about 30 (blur-in 10, masked line rises 8, scroll-tied word colouring 7); horizontal strips
-  about 27; marquees about 26; media swapped behind a fixed element about 15; scroll-linked scaling
-  about 12. Rare: hover effects (4 mentions), parallax (6), accordions (5), bounce or spring motion
-  (none). About 10 strong sites show little or no motion at all.
-- How weak sites fail (54 sites under 6.8): the category's stock template about 20; centred headline,
-  pill badge, two buttons and a screenshot about 9; stock modules after a distinctive hero about 8,
-  plus about 17 in the middle band; a characterless default typeface about 13; text too small or too
-  faint about 13; never saying what the thing is about 12.
-- Faults of the best sites (90 at 7.5 or more), not to be copied: text at 9–13px about 24;
-  information hidden behind the concept about 20; the idea running out mid-page about 15; text over
-  footage with no scrim about 12; gates, preloaders and blank first paints about 12.
+- 外边距不超过 32px 的约有 45 个，达到 80px 或以上的约有 8 个。约 15 个使用居中的 700–1300px 容器，其中一些被评审组认为是套版页面。
+- 约 22 个将文字对齐到固定的偏中心轴线；文字贴在角落或同一基线两端的分别约有 25 个和 15 个。
+- 约 30 个只使用两到三种字号，中间没有过渡；没有记录提到渐进式五级字号阶梯。
+- 约 20 个网站每屏只展示一件事。约 20 个每个分区使用一种全幅背景色；约 12 个交替使用浅色和深色。
+- 约 14 个网站的每个分区都会重新构图；约 14 个会有计划地打破一次自身系统规则。
+- 约 45 个没有传统顶部导航栏；约 22 个使用角落小链接；约 10 个只放一个链接或按钮。
+- 结尾形式：约 18 个全宽展示名称；约 12 个反转颜色重现主视觉；约 14 个使用独立结尾场景；约 22 个不设页脚或仅留一行。链接列页脚只出现在批评意见中。
+- 动效（根据画面推断）：约 50 个自动播放视频；约 40 个使用固定/粘性舞台；约 30 个使用文字显现（模糊渐显 10、遮罩文字行上升 8、随滚动变色 7）；约 27 个使用横向条带；约 26 个使用跑马灯；约 15 个在固定元素后切换媒体；约 12 个使用滚动关联缩放。较少见的有：悬停效果（提及 4 次）、视差（6 次）、手风琴（5 次）、弹跳或弹簧动效（未出现）。约 10 个高分网站几乎没有动效。
+- 低分网站的失败方式（54 个评分低于 6.8）：约 20 个套用行业模板；约 9 个使用居中标题、药丸徽章、两个按钮和截图；约 8 个在独特主视觉后接套版模块，中间评分段另有约 17 个；约 13 个使用毫无个性的默认字体；约 13 个文字过小或过淡；约 12 个没有说明产品是什么。
+- 高分网站也有不应照搬的问题（90 个评分达到 7.5）：约 24 个使用 9–13px 文字；约 20 个将信息藏在创意概念之后；约 15 个页面中途失去主题；约 12 个将文字叠在没有遮罩的视频上；约 12 个设置了门槛、预加载器或空白首帧。
 
-## 9. What the inspector says about the gallery itself
+## 9. 检查器对作品展网站本身的检查结果
 
-Running this skill's own `inspect.mjs` rules over the 202 measurable gallery sites: the median site
-has 4 `FAIL`s and only 4% have none. The rules that fire most: headline over two lines somewhere on
-the page 60%, eyebrow-like label 60%, thin rules 50%, monospace 37%, shadows 32%, gradients 29%, index
-numbering 29%.
+使用本技能自己的 `inspect.mjs` 规则检查 202 个可测量的作品展网站：每个网站的 `FAIL` 中位数为 4，只有 4% 没有失败项。最常触发的规则为：页面中某处标题超过两行（60%）、眉题式标签（60%）、细线（50%）、等宽字体（37%）、阴影（32%）、渐变（29%）、索引编号（29%）。
 
-So the house style is deliberately stricter than the gallery. It is not a description of award sites;
-it is a narrower target inside what they do: their scale, their ideas, their imagery and restraint,
-without the ornaments that have since become a uniform.
+因此，本项目风格有意比作品展网站更严格。它不是对获奖网站的描述，而是在其设计方式中提炼更窄的目标：保留其尺度、创意、图像和克制，同时去除后来变成统一套路的装饰。
 
-## 10. The 25 highest-scored sites and their ideas
+## 10. 得分最高的 25 个网站及其创意
 
-The panel's one-sentence reading of each. Notice that every one names something only that subject
-could own. (Several use devices this skill bans; take the idea, not the ornament.)
+评审组为每个网站写下的一句话解读。注意：每个创意都指向只有该主题才能拥有的特点。（其中一些使用了本技能禁用的手法；借鉴创意，不要照搬装饰。）
 
-| Site | Source | Score | Idea |
+| 网站 | 来源 | 评分 | 创意 |
 | --- | --- | --- | --- |
-| PP Neue Montreal | Awwwards | 8.6 | A typeface specimen dressed as a vintage city travel guide: the font named after Montreal is sold through guidebook titling, postcards and old tourist footage. |
-| Seasats | Awwwards | 8.4 | Calm, dusk-lit seascapes sell autonomous boats as serene instruments, and the navigation is a column of stacked colour swatches taken from that sea-and-sand palette. |
-| AI in Design Report 2026 | Awwwards | 8.4 | A research report laid out like a colour-blocked print annual: a video collage on top, an oversized tight grotesk title, and flat orange, lilac, sage and black blocks carrying stats, quotes and chapters. |
-| House of Honey | Awwwards | 8.4 | A block-heavy wordmark pierced by a fine script: the bold-against-delicate contrast is repeated at every scale, with giant pink script behind quiet serif statements. |
-| White Desert | Awwwards | 8.4 | One word, the destination, set a third of the screen tall over footage like a film title card; sheer scale stands in for remoteness. |
-| Applied Imagination | One Page Love | 8.3 | An essay conceived on a flight is read as a descent: an altimeter ticks from 30,000 ft to zero while you scroll down through clouds to mountains at ground level. |
-| Cursor Compile | One Page Love | 8.3 | The event name drawn as seven looping one-line curves in seven colours, more signature than logotype, on an otherwise whisper-quiet off-white page. |
-| The New Industrials | One Page Love | 8.3 | A long-read essay laid out inside a drafting grid, where colour fields shift as you read and machine parts drift through the margins and finally assemble into the publisher's initials. |
-| Wild | One Page Love | 8.3 | A studio essay in which everything decorative is drawn on one square-pixel grid: the hero heatmap, the icons, the diagrams, the lettering and the footer. |
-| Hildén & Kaira | Awwwards | 8.3 | The agency name is cast in liquid chrome across the full width, and the same chrome becomes the objects that float through the page, tying the pitch to one material. |
-| PX Push | Awwwards | 8.2 | A design subscription presented as a retro broadcast: the entire site is seen through a CRT screen, with a chrome logo token as its mascot. |
-| Illoca | Awwwards | 8.2 | Software for architects sold as a drafting table: a two-colour illustrated studio on graph paper that the scroll pushes into until the drawing fills the screen. |
-| Aspen Search | Awwwards | 8.2 | The page is a tile system with no margins: the two-word name is split across cells that alternate type, dithered image, black and one mint green. |
-| Dragonfly Redux | Awwwards | 8.2 | A crypto fund presented as a terminal artefact: every picture is rendered in characters, framed by four letters of the name pinned to the viewport corners. |
-| Monolog | Awwwards | 8.2 | A studio pitch run as an asymmetric sheet: a narrow left column carries the sales talk while a wide right column stacks a very heavy headline and the proof. |
-| The Queue | One Page Love | 8.1 | An essay on queueing where the queue is the ornament: a line of drawn figures stands along the bottom of the hero and returns between chapters in changing period dress. |
-| Paul Kalkbrenner | Awwwards | 8.1 | Swiss poster typography for a techno artist: the name as one black line with a photo set inside it like a glyph, then every chapter gets its own flat colour. |
-| Vero New York | Awwwards | 8.1 | A keepsake treated like couture: a slow close-up film opens, then a white sculpture of a dress stays pinned at centre while one sentence passes over it. |
-| Depo Luxe | Awwwards | 8.1 | A film production roster shown as a full-screen reel in which every step is one film with only a title, a director and a client, set like credits at body size. |
-| Longbow | Awwwards | 8.1 | The page is built on a visible four-column construction grid, and cars, cards and a giant condensed marquee are slotted into its cells like objects on an artboard. |
-| Mosby's Files | Awwwards | 8.0 | An archive of architects presented as a physical stack of coloured index-tab file folders that you flip through. |
-| Sarah & Matt Wedding | One Page Love | 8.0 | The site is the invitation: a letterpress-style card opens the page, and its ornaments and small typographic parts become the components for everything after it. |
-| Zara Webb | One Page Love | 8.0 | A one-woman newborn-care practice presented like a hand-made keepsake: a mascot rabbit, scalloped and flower-shaped cut-outs, candid film photographs. |
-| Noho | Awwwards | 8.0 | Furniture sold through people misusing it (wearing, balancing on, hiding behind chairs on flat colour backdrops) while the interface stays quiet. |
-| Juggle | One Page Love | 8.0 | The headline literally drowns: a flat blue field rises to half height and the lines below the waterline change colour. |
+| PP Neue Montreal | Awwwards | 8.6 | 将字体样张设计成复古城市旅行指南：以指南标题、明信片和老旅游影片，展示以蒙特利尔命名的字体。 |
+| Seasats | Awwwards | 8.4 | 宁静的黄昏海景将无人驾驶船只表现成平稳可靠的工具；导航则是一列取自海洋与沙滩配色的色卡。 |
+| AI in Design Report 2026 | Awwwards | 8.4 | 将研究报告排版成色块印刷年鉴：顶部是视频拼贴，配超大紧凑无衬线标题，再用橙、淡紫、鼠尾草绿和黑色纯色块呈现数据、引言和章节。 |
+| House of Honey | Awwwards | 8.4 | 粗重块状字标被纤细手写体穿插；从大到小重复粗细对比，并以巨型粉色手写体衬托克制的衬线陈述。 |
+| White Desert | Awwwards | 8.4 | 将目的地名称设置为高达屏幕三分之一的单词，叠在影片上，像电影标题卡；以巨大尺度表达遥远感。 |
+| Applied Imagination | One Page Love | 8.3 | 将飞行途中构思的文章设计成一次下降：滚动时，高度表从 30,000 ft 逐渐归零，访客穿过云层，最终抵达地面山脉。 |
+| Cursor Compile | One Page Love | 8.3 | 活动名称由七种颜色的七条循环单线曲线构成；在整体安静的米白页面上，它更像签名而非字标。 |
+| The New Industrials | One Page Love | 8.3 | 长篇文章置于制图网格内；阅读时色块不断变化，机器零件沿边距漂移，最终拼成出版方首字母。 |
+| Wild | One Page Love | 8.3 | 工作室文章中的所有装饰元素都使用方形像素网格绘制：主视觉热力图、图标、图表、字形和页脚。 |
+| Hildén & Kaira | Awwwards | 8.3 | 代理公司名称以液态铬材质横跨全宽；同样的铬质效果又成为页面中的漂浮物件，让品牌介绍围绕一种材质展开。 |
+| PX Push | Awwwards | 8.2 | 将设计订阅服务呈现为复古广播：整个网站仿佛在 CRT 屏幕中显示，铬质 Logo 符号充当吉祥物。 |
+| Illoca | Awwwards | 8.2 | 将建筑软件包装成制图桌：双彩插画工作室画在方格纸上，随着滚动逐渐推近，直到图纸填满屏幕。 |
+| Aspen Search | Awwwards | 8.2 | 页面采用无边距方块系统：两个词组成的名称拆分放入不同格子，与字体、抖动图像、黑色和薄荷绿交替排列。 |
+| Dragonfly Redux | Awwwards | 8.2 | 将加密基金呈现为终端设备：所有图片均由字符构成，视口四角固定显示名称中的四个字母。 |
+| Monolog | Awwwards | 8.2 | 将工作室介绍设计成不对称版面：左侧窄栏承载销售文案，右侧宽栏堆叠粗重标题和证明材料。 |
+| The Queue | One Page Love | 8.1 | 以排队为主题写一篇文章，并让队伍本身成为装饰：一排手绘人物站在主视觉底部，并在章节间穿着不同年代的服饰再次出现。 |
+| Paul Kalkbrenner | Awwwards | 8.1 | 为电子音乐人采用瑞士海报排版：姓名排成一条黑色横线，照片嵌入其中，如同字形；随后每个章节使用一种纯色。 |
+| Vero New York | Awwwards | 8.1 | 将纪念品以高级定制服饰的方式呈现：缓慢的特写影片开启页面，随后一尊白色礼服雕塑固定在中央，一句话从其上方经过。 |
+| Depo Luxe | Awwwards | 8.1 | 将电影制作团队名单设计成全屏影片卷轴，每一幕只显示片名、导演和客户，并以正文字号排成片尾字幕。 |
+| Longbow | Awwwards | 8.1 | 页面基于可见的四列构造网格；汽车、卡片和超大窄体跑马灯像画板上的物件一样嵌入网格单元。 |
+| Mosby's Files | Awwwards | 8.0 | 将建筑师档案表现为一叠真实的彩色索引文件夹，访客可逐个翻阅。 |
+| Sarah & Matt Wedding | One Page Love | 8.0 | 网站本身就是邀请函：一张凸版印刷风格卡片打开页面，其装饰和小型排版元素成为后续页面的构成组件。 |
+| Zara Webb | One Page Love | 8.0 | 将单人新生儿护理工作室呈现为手工纪念品：吉祥物兔子、波浪形和花朵形剪纸，以及随拍胶片照片。 |
+| Noho | Awwwards | 8.0 | 通过人们不按常规使用家具来展示家具（穿着椅子、在椅子上保持平衡、躲在椅子后）；背景使用纯色，界面保持克制。 |
+| Juggle | One Page Love | 8.0 | 标题真的被“淹没”：一块纯蓝色区域上升至半屏，水线以下的文字行随之变色。 |
 
 Full notes on any studied site: `node scripts/draw.mjs --site <id>` (ids appear on direction sheets).
 
-## 11. How the skill was tested
+## 11. 技能测试方法
 
-Six client briefs (an invoicing tool, a restaurant, a designer's portfolio, a ceramic product, a
-guesthouse, a design conference), each with no photographs. For every brief a fresh agent built the
-page three ways: with no skill (baseline), with another published design skill (atelier, three briefs)
-and with this skill. Every build was photographed by `inspect.mjs` in the same way and judged blind
-by a separate agent with the juror brief (Awwwards weights, anonymous A/B/C folders, screenshots
-only). The skill was revised after each round from the jurors' reasons and the builders' notes.
+测试使用六份客户需求（发票工具、餐厅、设计师作品集、陶瓷产品、民宿、设计会议），均未提供照片。每份需求都由新 Agent 以三种方式制作页面：不使用技能（基线）、使用另一款已发布设计技能（atelier，仅三份需求）以及使用本技能。所有页面均由 `inspect.mjs` 以相同方式截图，再由另一个 Agent 按评审要求进行盲评（Awwwards 权重、匿名 A/B/C 文件夹、仅看截图）。每轮结束后，根据评审理由和制作者记录修订技能。
 
-| Round | Briefs | This skill | Baseline | Atelier | Wins |
+| 轮次 | 需求数 | 本技能 | 基线 | Atelier | 胜出数 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 4 | 6.6 | 7.7 | 6.8 | 1 of 4 |
 | 2 | 3 | 7.1 | 8.0 | | 0 of 3 |
@@ -292,65 +215,22 @@ only). The skill was revised after each round from the jurors' reasons and the b
 | 4 (unseen briefs) | 3 | 6.9 | 7.9 | 7.5 | 0 of 3 |
 | 5 (same three) | 3 | 7.7 | 7.8 | 7.2 | 2 of 3 |
 
-Under the inspector, the final builds measured 0 FAIL each; the baselines measured 8 to 13 FAIL each
-(eyebrows, monospace labels, 01/02/03 numbering, hairlines, gradients, shadows, three-line headlines,
-text under 13px).
+检查器结果显示，最终版本均为 0 个 FAIL；基线版本每个有 8 至 13 个 FAIL（眉题、等宽标签、01/02/03 编号、细线、渐变、阴影、三行标题、小于 13px 的文字）。
 
-What the jurors rewarded, in the order they named it: an idea that belongs to this client and not to
-the category (the competitor test); one live thing on the page; full content at a readable size; a
-first screen with one dominant element and a real button; drawings of the subject with detail. What
-they punished: a quiet page that read as empty, a small headline, text sliding over pictures or cut
-at the top, a page recoloured mid-section, rows cut at the right edge, a large sentence over three or
-more lines (read as a long headline whatever its markup), navigation that took over the first screen.
-Each of these is now a rule in workflow.md or a check in the inspector.
+评审依次认可：只属于该客户而非行业类别的创意（竞争对手测试）；页面上的一个可交互元素；完整且易读的内容；首屏只有一个主导元素并配有真实按钮；主题插画细节充分。评审不认可：安静到显得空白的页面；过小标题；文字滑过图片或被顶部裁切；分区中途改变页面底色；行内容在右边缘被裁切；超过三行的大句子（无论使用什么标记，都会被当作过长标题）；导航占据首屏。以上每项如今都已成为 `workflow.md` 中的规则或检查器中的检查项。
 
-Limits: one juror per brief per round, so single scores carry about half a point of noise; the round-5
-briefs had been seen in round 4; jurors are models, not people.
+局限：每轮每份需求只有一位评审，因此单次分数约有半分误差；第 5 轮的需求在第 4 轮已出现过；评审者是模型而非真人。
 
-## 12. The October 2026 study: 100 Sites of the Day
+## 12. 2026 年 10 月研究：100 个每日精选网站
 
-A second study, made for v2.1, of the latest 100 Awwwards Sites of the Day (10 July to 17 October
-2026), with a different aim from the first: where the pictures and footage sit, how pages move, and
-the frame (margins, balance, empty space, titles). About three in four of these sites were also in
-the first study.
+为 v2.1 开展的第二项研究，分析了最新的 100 个 Awwwards 每日精选网站（2026 年 7 月 10 日至 10 月 17 日），目标与第一项研究不同：观察图片和视频的位置、页面动效以及整体框架（边距、平衡、留白、标题）。其中约四分之三的网站也出现在第一项研究中。
 
-- **Capture.** Headless Chrome at 1440×900 and 390×844 on 18 October 2026: four frames of the first
-  4.5 seconds after load, every screen while scrolling with real wheel input (one frame at rest per
-  step; the mid-step frames were cut from the top of the document instead of the viewport, so they
-  were not used), five phone screens, and a measurement pass in the page: every picture and
-  clip with its box, ratio, fit and corners; every section's content edges and pictures; blank runs;
-  the CSS that loaded (curves, durations, keyframes, breakpoints, feature counts); the animations,
-  transitions and script-driven moves that actually ran; GSAP tweens and scroll triggers where the
-  page exposed them. Nothing a site owns (code, copy, pictures) is reproduced in the skill; only
-  measurements and descriptions in our own words.
-- **Panel.** One model reader per site studied its frames and measurements, described the idea, the
-  first screen, the frame, every section, where each picture sits, the motion and what not to copy,
-  and scored it the Awwwards way. 91 of 99 captures were usable (the rest showed a gate, a bot wall or
-  a firewall page). Scores ran 6.7 to 7.9 (median 7.45); "top" means 7.5 or more (36 sites), "lowest"
-  under 7.3 (16).
-- **What it changed.** Where pictures and footage go: `imagery.md` §12. What strong pages do with
-  motion, new tokens, recipes and the gimmicks to avoid: `motion.md` §2, §4–6 and §9–10. Empty space
-  and the frame: `layout.md` §4–5. New compositions in `library/heroes.json` and `sections.json` and
-  notes on media and motion in `library/sites.json` (`draw.mjs --site <id>`).
-- **Headline numbers.** Pictures fill a median 16% of a scrolled screen, but in whole screens: 42% of
-  screens hold none and 19% are 90% picture or more. The median page carries 7 pictures (top 8,
-  lowest 2) and 42% carry footage (half of the top sites, one of the 16 lowest). 94% of pictures have
-  square corners. Strong ease-outs are the curves that ran (expo and quint out); the median of all
-  that ran on a site is 420ms. 60 of 99 open on a loading screen, and a third of the usable pages were
-  still unreadable 4.5 seconds after load, with no gain in the design marks. About 1 text section in
-  100 leaves half the width empty; the outer margins of strong pages match to a few pixels; 82% of
-  text sections open with a heading; 15 of 97 first screens never say what the thing is, and those
-  lose usability points.
-- **Limits.** One capture per site on one day; a WebGL scene can render blank in a headless browser;
-  the scroll-linked frames are partly an artefact of smooth-scroll libraries; one reader per site, so
-  single scores carry about half a point of noise.
+ - **采集。**2026 年 10 月 18 日使用无头 Chrome，视口为 1440×900 和 390×844：采集加载后首 4.5 秒中的四帧、通过真实滚轮滚动时的每屏画面（每步保留一帧静止画面；步进过程中的画面错误地从文档顶部而非视口截取，因此未使用）、五个手机屏幕，以及页面内测量数据：每张图片和视频的边框、比例、适配方式和圆角；每个分区的内容边缘和图片；空白区域；已加载 CSS（曲线、时长、关键帧、断点、功能数量）；实际运行的动画、转场和脚本驱动位移；页面暴露的 GSAP 补间动画和滚动触发器。技能不会复制网站自有内容（代码、文案、图片），只收录测量数据和以自有措辞撰写的描述。
+- **评审组。**每个网站由一位模型评审查看画面和测量数据，描述创意、首屏、整体框架、各分区、图片位置、动效和不应照搬之处，并按 Awwwards 方式评分。99 份采集中有 91 份可用（其余显示门槛页、机器人拦截页或防火墙页面）。分数范围为 6.7 至 7.9（中位数 7.45）；“高分”指 7.5 及以上（36 个网站），“最低分”指低于 7.3（16 个）。
+- **对技能的影响。**图片和视频放置方式见 `imagery.md` §12。优秀页面的动效、新令牌、配方和应避免的噱头见 `motion.md` §2、§4–6 和 §9–10。留白和框架见 `layout.md` §4–5。新增构图见 `library/heroes.json` 和 `sections.json`；媒体与动效记录见 `library/sites.json`（`draw.mjs --site <id>`）。
+- **主要数据。**滚动屏幕中的图片中位占比为 16%；按整屏统计，42% 的屏幕没有图片，19% 的屏幕图片占比达到 90% 以上。页面图片数量中位数为 7（高分网站 8，最低分网站 2），42% 的页面包含视频（高分网站约一半，最低分的 16 个网站中仅 1 个）。94% 的图片为直角。实际运行的曲线以强力 ease-out 为主（expo 和 quint out）；单个网站所有实际运行动效的时长中位数为 420ms。99 个网站中有 60 个以加载屏幕开场；三分之一的可用页面在加载 4.5 秒后仍不可读，且没有获得更高设计分。每 100 个文字分区约有 1 个空出一半宽度；优秀页面的左右边距只相差几像素；82% 的文字分区以标题开头；97 个首屏中有 15 个完全没有说明产品是什么，因此可用性分数较低。
+- **局限。**每个网站只在一天采集一次；WebGL 场景可能在无头浏览器中渲染为空白；滚动关联画面部分受到平滑滚动库影响；每个网站仅有一位评审，因此单项分数约有半分误差。
 
-## 13. The app-screen study
+## 13. 应用屏幕研究
 
-For dashboards and app screens (v2.1), a separate study of 23 real product screens chosen by the
-owner (17 products, 17 light and 6 dark, at 1440–1512px): each screen measured from its pixels by a
-reader with full-resolution crops, six cross-cutting reports (shell, data and charts, tables and
-forms, visual language, taste, styles), and a synthesis into `references/app-screens.md` and
-`library/app.json` (seven styles, five shells, screen patterns). The screenshots stay private; the
-skill carries only the measurements and the rules. Blind test rounds of app screens built with and
-without the skill then shaped the warnings at the top of that file.
+面向仪表盘和应用屏幕（v2.1）的独立研究，分析所有者选取的 23 个真实产品屏幕（17 款产品，其中浅色模式 17 个、深色模式 6 个，宽度为 1440–1512px）：评审者根据全分辨率裁切图逐像素测量每个屏幕，并撰写六份横向分析（应用外壳、数据与图表、表格与表单、视觉语言、审美、风格）；最终总结至 `references/app-screens.md` 和 `library/app.json`（七种风格、五种外壳、屏幕模式）。截图保持私有；技能仅收录测量结果和规则。随后进行应用屏幕盲测，比较使用和未使用技能构建的页面，并据此制定该文件顶部的警告。

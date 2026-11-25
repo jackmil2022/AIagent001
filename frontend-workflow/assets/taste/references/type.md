@@ -1,48 +1,44 @@
-# Type
+# 排版
 
-Typography is most of what a visitor sees and most of what makes a page look designed or assembled.
-The direction sheet deals you a type system (faces, weights, settings). This file is how to use it.
+排版占据访客所见内容的大部分，也最能决定页面看起来是经过设计还是拼凑而成。
+设计方向表会给出一套字体系统（字型、字重、设置）；本文说明如何使用它。
 
-## Contents
+## 目录
 
-1. What the study measured
-2. The scale: few sizes, far apart
-3. Setting display type
-4. Setting text
-5. Loading the fonts properly
-6. One family or two
-7. Details that separate set type from typed text
-8. Mistakes the inspector cannot see
+1. 研究测量了什么
+2. 字号阶梯：数量少，差异大
+3. 设置展示文字
+4. 设置正文
+5. 正确加载字体
+6. 使用一套还是两套字体
+7. 精排文字与普通输入文字的区别
+8. 检查器无法发现的问题
 
-## 1. What the study measured
+## 1. 研究测量了什么
 
-From 202 measurable sites out of the 247 studied (Chrome, 1440×900 and 390×844):
+在研究的 247 个网站中，有 202 个具备可测量数据（Chrome，1440×900 和 390×844）：
 
-| | Median | Middle half | Note |
+| | 中位数 | 中间 50% | 备注 |
 | --- | --- | --- | --- |
-| Hero headline size | 72px (5.0vw) | 43–109px | Top-scored sites: 6.0vw median |
-| Largest type on the page | 6.4vw | up to 10.4vw | Top-scored sites 8.4vw, weak sites 5.0vw |
-| Hero headline on a phone | 40px | 32–59px | |
-| Hero tracking | -0.01em | -0.03 to 0 | Tighter as size grows |
-| Hero leading | 1.0 | 0.95–1.1 | |
-| Body size | 16px | 14–18px | |
-| Headline ÷ body size | 4.3 | | Top-scored sites 4.7 |
-| Typefaces in real use | 2 | 31% use one, 45% two, 22% three | |
-| Hero weight | regular 48%, medium 18%, bold or heavier 22% | | Big type does not need to be bold |
-| Hero in capitals | 24% | | |
-| Hero centred | 39% | | 52% on the weak sites |
+| 项目 | 中位数 | 中间 50% | 备注 |
+| 主视觉标题字号 | 72px (5.0vw) | 43–109px | 高分网站中位数：6.0vw |
+| 页面最大字号 | 6.4vw | 最高 10.4vw | 高分网站为 8.4vw，低分网站为 5.0vw |
+| 手机端主视觉标题 | 40px | 32–59px | |
+| 主视觉字距 | -0.01em | -0.03 至 0 | 字号越大，字距越紧 |
+| 主视觉行高 | 1.0 | 0.95–1.1 | |
+| 正文字号 | 16px | 14–18px | |
+| 标题字号 ÷ 正文字号 | 4.3 | | 高分网站为 4.7 |
+| 实际使用的字体数 | 2 | 31% 用一套，45% 用两套，22% 用三套 | |
+| 主视觉字重 | 常规 48%、中等 18%、粗体或更粗 22% | | 大字号不一定要用粗体 |
+| 主视觉使用全大写 | 24% | | |
+| 主视觉居中 | 39% | | 低分网站中为 52% |
 
-Two things to take from it. First, size contrast is the main lever and the best sites pull it harder.
-Second, weight is not: half of the heroes are set in a regular weight. Scale and spacing make type
-confident; bold is one option among several.
+这组数据说明两点。第一，字号对比是主要手段，优秀网站会更充分地拉开字号差异。
+第二，字重并非关键：一半主视觉使用常规字重。字号和间距足以建立文字的力量感，粗体只是多种选择之一。
 
-## 2. The scale: few sizes, far apart
+## 2. 字号阶梯：数量少，差异大
 
-The panel described about 30 of the 114 strongest sites as using two or three type sizes with nothing
-in between, and none as using a graded five- or six-step scale. So: one display size, one text size
-and a small size carry the page; a lead size and a heading size exist for when they are needed. Five
-is the ceiling. The common failure is nine sizes that are all near each other (16, 18, 20, 24, 28,
-32…), which reads as mush. Choose steps that are clearly different:
+评审组指出，114 个表现最佳的网站中约有 30 个只用两到三种字号，彼此之间没有过渡；没有一个使用五到六级的渐进式字号阶梯。因此，页面主要由一种展示字号、一种正文字号和一种小字号构成；确有需要时再加入引导文字字号和标题字号。最多五级。常见错误是设置九种彼此接近的字号（16、18、20、24、28、32……），导致层级含混。应选择差异明显的字号：
 
 ```css
 :root {
@@ -54,17 +50,13 @@ is the ceiling. The common failure is nine sizes that are all near each other (1
 }
 ```
 
-- `--step-display` belongs to the direction. A monument wordmark is 16–24vw; a quiet instrument's
-  headline is 28px. Use the size the hero blueprint gives, as a `clamp()` so it scales with the
-  viewport but is bounded on phones and very wide screens.
-- Keep the gap: the display size should be at least four times the body size on desktop, and nothing
-  should sit between `--step-lead` and `--step-head` unless the design truly needs a sixth size.
-- Resist a "subheading" size for every card and label. If two sizes look almost the same, make them
-  the same.
+- `--step-display` 由设计方向决定。纪念碑式字标可用 16–24vw；克制的工具型页面标题可为 28px。采用主视觉蓝图给出的字号，并用 `clamp()` 使字号随视口变化，同时限制其在手机和超宽屏上的范围。
+- 保持字号间距：桌面端展示字号至少是正文字号的四倍。除非设计确实需要第六级字号，否则不要在 `--step-lead` 和 `--step-head` 之间再设字号。
+- 不要为每张卡片和标签都另设一种“副标题”字号。如果两种字号看起来几乎相同，就统一使用一种。
 
-## 3. Setting display type
+## 3. 设置展示文字
 
-Large type exposes spacing that is invisible at text size. Apply all of these to anything over 40px:
+大字号会显露出正文尺寸下不明显的间距问题。所有超过 40px 的文字都应应用以下设置：
 
 ```css
 .display {
@@ -78,21 +70,14 @@ Large type exposes spacing that is invisible at text size. Apply all of these to
 }
 ```
 
-- **Tracking scales with size.** The larger the type, the tighter it needs to be; a value right for
-  120px will choke 32px. Set tracking per step, not once for all headings.
-- **Leading below 1.0 needs checking.** Look for collisions between descenders and the ascenders or
-  accents of the next line. Two-line headlines make this easy to verify by eye.
-- **All capitals** want slightly open tracking (0 to +0.03em) even at display size, and leading around
-  0.9.
-- **Optical alignment.** Big letters with round or diagonal left edges (O, C, A, T, W) look indented.
-  Pull the headline left by about 0.04–0.06em (`margin-left: -0.05em`) so it aligns optically with the
-  text beneath it.
-- **Viewport-wide type.** For a line that must span the screen, size it in `vw` and verify at 390 and
-  1440; set `white-space: nowrap` and let the container clip rather than wrap. Calculate the size from
-  the character count: `font-size ≈ container width ÷ (characters × k)` with k from `copy.md` §2.
-- Never add a text shadow, an outline stroke, or a gradient fill to display type.
+- **字距随字号变化。** 字号越大，字距通常越紧；适用于 120px 的值可能会让 32px 的文字挤在一起。按每级字号分别设置字距，不要所有标题共用一个值。
+- **行高低于 1.0 时必须检查。** 留意某行下伸笔画与下一行上伸笔画或重音符号是否碰撞。两行标题最容易通过目测发现问题。
+- **全大写文字**即使字号很大，也适合略微加宽字距（0 至 +0.03em），行高约为 0.9。
+- **视觉对齐。** 左侧为圆形或斜边的大字母（O、C、A、T、W）看起来会缩进。将标题向左拉约 0.04–0.06em（`margin-left: -0.05em`），使其与下方文字在视觉上对齐。
+- **横跨视口的文字。** 对于必须横跨屏幕的一行文字，用 `vw` 设置字号，并在 390 和 1440 宽度下检查；设置 `white-space: nowrap`，让容器裁切而非换行。根据字符数计算字号：`font-size ≈ container width ÷ (characters × k)`，其中 k 取自 `copy.md` §2。
+- 展示文字不得添加文字阴影、描边或渐变填充。
 
-## 4. Setting text
+## 4. 设置正文
 
 ```css
 body { font-size: var(--step-body); line-height: 1.5; font-kerning: normal; text-rendering: optimizeLegibility; }
@@ -102,18 +87,15 @@ p + p { margin-top: 0.9em; }
 small, .caption { font-size: var(--step-small); line-height: 1.45; }
 ```
 
-- Measure: 45–75 characters. Wider than that and the eye loses the next line; the inspector warns
-  past about 88.
-- Leading: 1.45–1.6 for body, tighter (1.3–1.4) for the larger lead size, looser for long reading.
-- Secondary text is the same face in a softer ink (`--muted`), not a lighter weight and not smaller
-  than 13px.
-- Do not centre paragraphs longer than three lines. Do not justify.
-- Light text on a dark ground looks heavier: drop one weight step or add 0.01em tracking, and raise
-  leading slightly.
+- 行宽：45–75 个字符。再宽，视线就难以追踪下一行；检查器会在约 88 个字符以上发出警告。
+- 行高：正文使用 1.45–1.6；较大的引导字号可更紧（1.3–1.4）；长篇阅读则应放宽。
+- 次要文字使用相同字体，但采用较柔和的文字色（`--muted`）；不要改用更细字重，也不要小于 13px。
+- 超过三行的段落不要居中，也不要两端对齐。
+- 深色背景上的浅色文字看起来更粗：降低一个字重等级，或增加 0.01em 字距，并略微提高行高。
 
-## 5. Loading the fonts properly
+## 5. 正确加载字体
 
-The sheet gives a `<link>` tag. Use it exactly; do not swap in a face you prefer.
+设计表会提供 `<link>` 标签。必须原样使用，不要擅自换成偏好的字体。
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,43 +110,34 @@ The sheet gives a `<link>` tag. Use it exactly; do not swap in a face you prefer
 }
 ```
 
-- Request only the weights you use (usually two or three in total).
-- Always give a fallback stack of the same broad kind (sans for sans, serif for serif).
-- In a framework, use its font loader with the same family and weights (`next/font/google`, or a
-  self-hosted `@font-face` with `font-display: swap`). Fontshare faces load from the
-  `api.fontshare.com` stylesheet on the sheet.
-- After building, `inspect.mjs` reports the families that actually rendered. If it warns that a face
-  did not load, the screenshots show a fallback and nothing you judge from them is real. Fix the link
-  first.
+- 只请求实际使用的字重（通常总共两到三种）。
+- 始终提供字体大类相同的回退字体栈（无衬线对应无衬线，衬线对应衬线）。
+- 使用框架时，应使用其字体加载器，并指定相同的字体系列和字重（`next/font/google`，或设置了 `font-display: swap` 的自托管 `@font-face`）。设计表中的 Fontshare 字体通过 `api.fontshare.com` 样式表加载。
+- 构建后，`inspect.mjs` 会报告实际渲染的字体系列。如果它警告某字体未加载，截图中显示的就是回退字体，此时基于截图得出的判断都不可靠。先修复链接。
 
-## 6. One family or two
+## 6. 使用一套还是两套字体
 
-A third of the studied sites use a single family for everything, and it is the safest way to look
-coherent. When the dealt system has two faces:
+约三分之一的受研究网站全站只使用一套字体，这是最稳妥的保持视觉统一的方法。设计系统提供两套字体时：
 
-- Give each a job and never swap them: one sets headlines, the other sets everything else.
-- Do not introduce a third face for labels, numbers or quotes.
-- Do not mix two faces inside one headline.
-- Italic is for titles of works and real emphasis inside paragraphs, never as decoration.
+- 明确各自用途，不要互换：一套用于标题，另一套用于其他所有内容。
+- 不要为标签、数字或引文再引入第三套字体。
+- 同一个标题中不要混用两套字体。
+- 斜体用于作品标题和段落中的实际强调，不要只作装饰。
 
-## 7. Details that separate set type from typed text
+## 7. 精排文字与普通输入文字的区别
 
-- Curly quotes and apostrophes, real dashes, a real ellipsis (see `copy.md` §7).
-- `font-variant-numeric: tabular-nums` for prices, tables, dates in columns; `oldstyle-nums` suits
-  serif body text.
-- `text-underline-offset: 0.18em; text-decoration-thickness: 0.07em` on links, so underlines clear the
-  descenders.
-- `hyphens: none` on headings. `overflow-wrap: anywhere` only on long URLs or emails.
-- A heading belongs to the text after it: space above a heading is at least twice the space below.
-- `::selection { background: var(--accent); color: var(--accent-ink); }` and a visible
-  `:focus-visible` outline in the accent, so even the browser's own states belong to the design.
-- Do not change weight on hover; the line reflows.
+- 使用弯引号和弯撇号、规范的破折号和省略号（见 `copy.md` §7）。
+- 价格、表格和纵向排列的日期使用 `font-variant-numeric: tabular-nums`；衬线正文字体适合使用 `oldstyle-nums`。
+- 链接使用 `text-underline-offset: 0.18em; text-decoration-thickness: 0.07em`，让下划线避开下伸笔画。
+- 标题设置 `hyphens: none`。`overflow-wrap: anywhere` 仅用于较长的网址或电子邮件地址。
+- 标题属于其后的正文：标题上方的间距至少是下方间距的两倍。
+- 设置 `::selection { background: var(--accent); color: var(--accent-ink); }`，并使用清晰可见的强调色 `:focus-visible` 轮廓，让浏览器自身状态也融入设计。
+- 鼠标悬停时不要改变字重，否则文本行会重新排版。
 
-## 8. Mistakes the inspector cannot see
+## 8. 检查器无法发现的问题
 
-- A headline that passes the two-line rule but breaks badly: one orphan word on line two, or a break
-  that splits a phrase ("Stools for small / kitchens"). Author the break.
-- Display type so tight that letters touch, or so loose it falls apart.
-- A confident hero followed by section headings almost as large. Keep one size dominant per screen.
-- Body text set in the display face when that face was drawn for large sizes only.
-- Everything bold. If every line is emphasised, none is.
+- 标题虽然符合两行规则，但换行效果很差：第二行只剩一个孤词，或把短语拆开（"Stools for small / kitchens"）。应手动指定换行位置。
+- 展示文字字距过紧，字母彼此碰撞；或字距过松，整体松散。
+- 强势的主视觉之后，分区标题几乎与它一样大。每个屏幕只应有一个主导字号。
+- 展示字体只适合大字号，却被用于正文。
+- 所有文字都用粗体。每行都强调，就等于没有重点。

@@ -1,115 +1,96 @@
-# Tells — the dated registry
+# 生成感特征清单
 
-A tell is a device that makes a page read as generated. Tells are not bad design in themselves; most
-began as good ideas on good sites. They became tells by being produced by default, everywhere, without
-a reason. That is why this registry is dated, and why it never names a replacement font, colour or
-component: every published "use this instead" list has become the next wave of tells within months.
-Replacements here are procedures (draw from the library, derive from the subject), not products.
+“生成感特征”指会让页面看起来像自动生成的设计手法。这些手法本身并非糟糕设计；多数最初都来自优秀网站上的好点子。它们之所以变成特征，是因为后来不分场合、没有理由地默认套用。因此，本清单标注了日期，也不会指定替代字体、颜色或组件：每份公开的“改用这个”清单，几个月内就会变成下一波生成感特征。这里提供的是替代方法（从素材库抽取、从主题推导），而非替代产品。
 
-`scripts/inspect.mjs` and `scripts/lint.mjs` detect most entries. Status: **banned** means the
-inspector fails the page; **warned** means it flags it and you need a reason.
+`scripts/inspect.mjs` 和 `scripts/lint.mjs` 可以检测大多数条目。状态说明：**禁用**表示检查器会判页面失败；**警告**表示检查器会标记该项，使用时必须有充分理由。
 
-## Contents
+## 目录
 
-1. First wave (2023–2024)
-2. Second wave (2025)
-3. Third wave (2025–2026): the "fix" that became the look
-4. Gallery fashion, banned as house style
-5. Structural tells
-6. Copy tells
-7. Motion tells
-8. Why removal is not enough
+1. 第一波（2023–2024）
+2. 第二波（2025）
+3. 第三波（2025–2026）：从“修正方案”到固定风格
+4. 禁止作为默认风格的作品展潮流
+5. 结构特征
+6. 文案特征
+7. 动效特征
+8. 为什么仅移除还不够
 
-## 1. First wave (2023–2024)
+## 1. 第一波（2023–2024）
 
-| Tell | Status | Do instead |
+| 特征 | 状态 | 替代做法 |
 | --- | --- | --- |
-| Violet / indigo gradients on hero, buttons and glows | banned | The dealt palette; flat colour |
-| Gradient-filled headline text | banned | Solid ink |
-| Glass panels: backdrop blur, translucent cards | warned (2 or more) | Opaque surfaces one tone step from the ground |
-| Glowing or gradient "Get started" button | banned | Flat button named for its action |
-| Soft grey drop shadow under every card | banned | Tone step, or no box |
-| Three identical feature cards, each with an icon in a rounded square | banned | The dealt section blueprint |
-| Emoji as icons or bullets | banned | Words, or a real picture |
-| Centred headline, subtitle, two buttons, screenshot below | no rule; the draw avoids it | The dealt hero |
-| The same typeface on every generated page | warned (lint: default-font) | The dealt type system |
+| 主视觉、按钮和光晕使用紫罗兰/靛蓝渐变 | 禁用 | 使用抽取的色板和纯色 |
+| 标题文字填充渐变 | 禁用 | 使用纯文字色 |
+| 玻璃面板：背景模糊、半透明卡片 | 警告（2 个或以上） | 使用与底色相差一个色阶的不透明表面 |
+| 发光或渐变的 "Get started" 按钮 | 禁用 | 使用纯色按钮，并以操作命名 |
+| 每张卡片下方都有柔和灰色投影 | 禁用 | 使用色阶差，或不加容器 |
+| 三张完全相同的功能卡片，每张都配圆角方形图标 | 禁用 | 使用抽取的分区蓝图 |
+| 用 Emoji 作为图标或项目符号 | 禁用 | 使用文字或真实图片 |
+| 居中标题、副标题、两个按钮，下方放截图 | 无规则；抽取器会避开 | 使用抽取的主视觉方案 |
+| 每个生成页面都使用相同字体 | 警告（lint: default-font） | 使用抽取的字体系统 |
 
-## 2. Second wave (2025)
+## 2. 第二波（2025）
 
-| Tell | Status | Do instead |
+| 特征 | 状态 | 替代做法 |
 | --- | --- | --- |
-| Eyebrow / kicker: tiny tracked uppercase label above every heading | banned | Fold it into the heading, or delete |
-| Pill badge above the hero headline ("New", "Beta", "Introducing") | banned | Say it in the supporting sentence |
-| One word of the headline in italic serif, colour or underline | warned | One face, one colour |
-| Bento grid of rounded tiles as the feature section | warned as card rows | A composed section; tiles only in the dense-tiles direction, filled, strict sizes |
-| Near-black ground with one neon accent and a glow | banned via shadow, gradient | A dealt dark palette, no glow |
-| Floating rounded pill navigation with blur | warned | A plain bar |
-| Fake dashboard hero built from grey bars and donut charts | no rule; see imagery.md §7 | A real interface fragment, or no image |
-| Decorative status dot ("Available for work", pulsing "live") | lint: bounce | Remove |
-| Fade-and-rise on every section | no rule; see motion.md | One signature move |
+| 每個標題上方都放眉題/引導語：極小、加字距、全大寫的標籤 | 禁用 | 納入標題，或刪除 |
+| 主視覺標題上方放藥丸徽章（"New"、"Beta"、"Introducing"） | 禁用 | 在補充句中說明 |
+| 將標題中的一個詞設為斜體襯線、彩色或加下劃線 | 警告 | 使用同一套字體和一種顏色 |
+| 功能區採用圓角方塊組成的 Bento 網格 | 作為卡片列時警告 | 使用完整構圖的分區；只有密集方塊風格才使用方塊，且需填色并严格统一尺寸 |
+| 近黑底色搭配单一霓虹强调色和光晕 | 通过阴影、渐变规则禁用 | 使用抽取的深色色板，不加光晕 |
+| 带模糊效果的悬浮圆角药丸导航 | 警告 | 使用简洁横栏 |
+| 用灰色横条和圆环图拼成的假仪表盘主视觉 | 无规则；见 imagery.md §7 | 使用真实界面片段，或不放图片 |
+| 装饰性状态圆点（"Available for work"、脉冲的 "live"） | lint: bounce | 删除 |
+| 每个分区都淡入并上移 | 无规则；见 motion.md | 只设计一种标志性动效 |
 
-## 3. Third wave (2025–2026): the "fix" that became the look
+## 3. 第三波（2025–2026）：“修正方案”变成固定风格
 
-The remedy published for the first two waves was "warm it up and make it editorial". Models adopted
-the remedy wholesale and it is now the most recognisable generated look of all.
+针对前两波问题发布的补救建议是“增加暖意，做出编辑感”。模型照单全收，如今这已成为最容易辨认的生成式页面风格。
 
-| Tell | Status | Do instead |
+| 特征 | 状态 | 替代做法 |
 | --- | --- | --- |
-| Yellow-cream ground + terracotta / rust / clay accent | banned together; terracotta banned alone; cream warned | The dealt palette. Warmth from a low-chroma stone, a deep ink, a photograph, or a full warm field |
-| High-contrast or soft serif display as the shortcut to "premium" | no rule | The dealt type system, whatever class it is |
-| Oversized italic serif headline | no rule | As dealt |
-| Broadsheet cosplay: hairline rules everywhere, zero radius, dense columns | banned via hairline | Structure from space and tone |
-| "Field notes", "Quietly trusted by", "On our desks": performative labels | lint: copy | Plain section names |
+| 黄奶油色底色搭配陶土色/铁锈色/黏土色强调色 | 同时使用时禁用；陶土色单独使用也禁用；奶油色会警告 | 使用抽取的色板；以低彩度石色、深色文字、照片或大面积暖色块营造暖意 |
+| 用高对比或柔和的衬线展示字体走“高级感”捷径 | 无规则 | 使用抽取的字体系统，无论其类别为何 |
+| 超大斜体衬线标题 | 无规则 | 按抽取方案使用 |
+| 仿报纸风格：到处用细线、零圆角、密集分栏 | 通过细线规则禁用 | 用空间和色调建立结构 |
+| "Field notes"、"Quietly trusted by"、"On our desks" 等表演式标签 | lint: copy | 使用直白的分区名称 |
 
-## 4. Gallery fashion, banned as house style
+## 4. 禁止作为默认风格的作品展潮流
 
-These are common on award sites right now. In the study they appear *more* often on the top-scored
-sites than on the weak ones (panel observations: monospace labels 44% against 24%, index numbering 38%
-against 21%; measured thin rules 61% against 52%). They are banned here regardless, by the owner's
-decision: they are the first things a generator copies from the gallery, they carry no information,
-and a page built without them has to find real structure.
+这些手法目前常见于获奖网站。研究发现，它们在高分网站上的出现频率*反而更高*（评审组观察：等宽标签占 44%，低分网站为 24%；索引编号占 38%，低分网站为 21%；测得的细线占 61%，低分网站为 52%）。无论数据如何，本项目所有者仍决定禁用这些手法：它们是生成器最先从作品展中照搬的元素，却不传递任何信息；不使用这些元素时，页面就必须找到真正的结构。
 
-| Tell | Status | Do instead |
+| 特征 | 状态 | 替代做法 |
 | --- | --- | --- |
-| Monospace micro-labels, mono as a "technical" voice, mono captions | banned | The text face; tabular figures for data |
-| Index numbering: 01 / 02 / 03, (001), "Step 02", numbered section markers | banned | Order by position, scale, or the words; `<ol>` when it is truly a list |
-| Thin rules: hairline dividers, ruled grids, 1px outlined boxes and tiles | banned (boxes: 3 or more) | Space, tone steps, filled shapes, a thick bar if a bar is the idea |
-| Design-tool chrome as ornament: crosshairs, crop marks, selection handles, dashed guides, rulers | banned via hairline, dashed | Remove |
-| Agency micro-meta: local time, coordinates, weather, version stamps, "©2026 — Scroll", middle-dot strings | lint: copy; micro-label | Remove |
-| Tiny uppercase letter-spaced captions scattered around the viewport | banned (3 or more) | Sentence case at readable size, placed with the content it describes |
+| 等宽微型标签、以等宽字体营造“技术感”、等宽说明文字 | 禁用 | 使用正文字体；数据使用等宽数字 |
+| 索引编号：01 / 02 / 03、(001)、"Step 02"、分区编号标记 | 禁用 | 通过位置、大小或文字表达顺序；确为列表时使用 `<ol>` |
+| 细线：发丝分隔线、线框网格、1px 描边方框和方块 | 禁用（3 个或以上方框） | 使用留白、色阶差、填充形状；确需表达时使用粗条 |
+| 将设计工具界面元素当装饰：十字线、裁切标记、选中手柄、虚线辅助线、标尺 | 通过细线和虚线规则禁用 | 删除 |
+| 代理公司式微型元数据：当地时间、坐标、天气、版本标记、"©2026 — Scroll"、圆点分隔字符串 | lint: copy；微型标签 | 删除 |
+| 视口中散布极小的全大写加字距说明文字 | 禁用（3 个或以上） | 使用易读的句式大小写，并放在所描述内容旁 |
 
-Tiny tracked capitals are the one item in this group the data condemns as well: 16% of top sites
-against 57% of weak ones.
+数据也印证了本组唯一一项明确不推荐的做法：顶部网站中仅 16% 使用小号加字距全大写文字，低分网站则有 57%。
 
-## 5. Structural tells
+## 5. 结构特征
 
-| Tell | Status | Do instead |
+| 特征 | 状态 | 替代做法 |
 | --- | --- | --- |
-| Headline as a full sentence at display size, three or four lines | banned (over two lines) | A title of about five words; the rest goes below |
-| Stock section order: hero, logos, features, testimonial, pricing, CTA | no rule; see copy.md §1 | The order of the argument |
-| Every section the same layout family | critique.md pass 9 | Different composition per section, from the sheet |
-| Everything centred | warned over 72% | Left-anchored, one centred moment |
-| One medium border radius (12–16px) on everything | none | Square or fully round, chosen once |
-| Nine nearly equal font sizes | warned over 9 | Five sizes, far apart |
-| Invented social proof: logos, quotes, star rows, "10,000+ teams" | copy.md §5 | Real proof, or none |
-| Text or a CSS box where a picture belongs | critique.md cap | A real picture, or a design that needs none |
+| 展示字号的标题写成完整句子，长达三到四行 | 禁用（超过两行） | 标题约五个词，其余内容放在下方 |
+| 套用固定分区顺序：主视觉、Logo、功能、推荐语、定价、CTA | 无规则；见 copy.md §1 | 按论述逻辑安排顺序 |
+| 每个分区都使用相同布局类型 | critique.md 第 9 项 | 根据设计表为各分区采用不同构图 |
+| 所有内容都居中 | 居中比例超过 72% 时警告 | 左对齐，只保留一个居中重点 |
+| 所有元素统一使用中等圆角（12–16px） | 无 | 一次性选择直角或全圆角 |
+| 九种字号彼此几乎相同 | 超过 9 种时警告 | 使用差异明显的五种字号 |
+| 虚构社会认同：Logo、引言、星级行、"10,000+ teams" | 见 copy.md §5 | 展示真实证明，否则不展示 |
+| 应放图片的位置却使用文字或 CSS 方框 | 见 critique.md 的上限规则 | 使用真实图片，或采用无需图片的设计 |
 
-## 6. Copy tells
+## 6. 文案特征
 
-Flagged by `lint.mjs`: the genre's verbs and adjectives (unlock, supercharge, seamless, elevate,
-effortless, cutting-edge, all-in-one …); the correction ("not just X, it's Y"); tricolon headlines;
-"Get started" and "Learn more" as labels; more than a handful of em dashes; lorem ipsum. See
-`copy.md` §6.
+`lint.mjs` 会标记以下内容：行业惯用动词和形容词（unlock、supercharge、seamless、elevate、effortless、cutting-edge、all-in-one 等）；转折句式（"not just X, it's Y"）；三段式标题；将 "Get started" 和 "Learn more" 用作标签；过多的 em dash；lorem ipsum。见 `copy.md` §6。
 
-## 7. Motion tells
+## 7. 动效特征
 
-Identical fade-up on every block; a dozen staggered hero entrances; hover lift on every card; bounce
-easing; infinite loops that mean nothing; reveals that fail and leave a blank band. See `motion.md` §9.
+每个内容块都使用相同的淡入上移动效；主视觉元素依次入场，数量多达十几个；每张卡片悬停时都上浮；使用弹跳缓动；循环播放却毫无意义；内容显现失败后留下空白区域。见 `motion.md` §9。
 
-## 8. Why removal is not enough
+## 8. 为什么仅移除还不够
 
-A page with every tell removed and nothing put in their place is an empty page with good manners, and
-that is a tell too (the "avoidance aesthetic": anyone could guess it from the category plus the list of
-things to avoid). The tells were filling a gap where an idea should have been. The order of work in
-`workflow.md` exists to fill that gap first: the idea from the subject, the dealt composition, real
-pictures or committed type, and only then the checks.
+移除所有生成感特征却不补上其他内容，页面只会变成一张刻意规矩的空白页面，这本身也是一种特征（“回避式美学”：只要知道所属类别和禁用清单，任何人都能猜出页面样貌）。这些特征原本填补的是设计理念缺失造成的空白。`workflow.md` 中的工作顺序，就是要求先补足理念：从主题提炼创意，使用抽取的构图，选用真实图片或鲜明字体，最后再检查。

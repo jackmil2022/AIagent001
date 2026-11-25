@@ -1,44 +1,33 @@
-# Layout
+# 布局
 
-How the page is put together: margins, the grid, where text sits, how sections differ, navigation,
-endings and the phone. The direction sheet gives the specific compositions; this file gives the habits
-behind them, taken from the panel's notes on the 114 studied sites that scored 7.3 or higher (counts
-below are hand tallies from those notes, so read them as "about").
+说明页面如何组织：边距、网格、文字位置、分区差异、导航、结尾和手机端。设计方向表提供具体构图；本文总结其背后的规律，依据是评审组对 114 个评分达到 7.3 或以上网站的记录（以下数量为人工统计，均为约数）。
 
-## Contents
+## 目录
 
-1. What strong pages do
-2. Margins and the grid
-3. Where text sits
-4. Empty space
-5. The frame: margins, balance and titles
-6. Sections: carry the idea, vary the arrangement
-7. Navigation
-8. Endings
-9. The phone is a second composition
-10. How pages fail
+1. 优秀页面的做法
+2. 边距与网格
+3. 文字位置
+4. 留白
+5. 页面框架：边距、平衡与标题
+6. 分区：延续创意，变化布局
+7. 导航
+8. 结尾
+9. 手机端是第二套构图
+10. 页面常见失败方式
 
-## 1. What strong pages do
+## 1. 优秀页面的做法
 
-- **Tight margins, content to the edges.** About 45 of 114 use outer margins of 32px or less; only
-  about 8 use 80px or more. The centred 1100–1300px container is the minority among strong sites and
-  the usual frame of the ones the panel called stock.
-- **Text hangs from an off-centre line.** About 22 anchor text to one fixed line that is neither the
-  centre nor the margin: a third across, 42%, the midpoint.
-- **Two or three type sizes with nothing between** (about 30): one very large with one small, or
-  everything small with the scale given to the image.
-- **One thing per screen** (about 20): one statement, one object, one project.
-- **Sections told apart by their ground.** About 20 change the whole background colour at each
-  section; about 12 alternate light and dark; about 10 never change and separate by space alone.
-- **Sections recomposed, not repeated.** About 14 rearrange every section; about 12 alternate a
-  full-bleed image screen with a near-empty type screen.
-- **The system broken once, on purpose** (about 14): one centred line on a split page, one paper card
-  on a dark page, colour held back until the last screen.
-- **Often no navigation bar** (about 45), and endings that are a designed scene rather than link
-  columns.
-- **Few words.** Median 575 on the whole study; some of the best carry under 200.
+- **边距紧凑，内容延伸至边缘。** 114 个网站中约有 45 个的外边距不超过 32px；只有约 8 个达到 80px 或以上。在优秀网站中，居中的 1100–1300px 容器并不常见，却是评审组认为套模板网站的典型框架。
+- **文字依托偏离中心的对齐线。** 约 22 个网站将文字对齐到一条固定线，既不在中心，也不在边距：距左侧约三分之一、42% 或中点位置。
+- **两三种字号，且无中间级别**（约 30 个）：一种很大、一种很小；或全部字号都小，把视觉规模交给图片。
+- **每屏只突出一件事**（约 20 个）：一条陈述、一个对象或一个项目。
+- **用底色区分分区。** 约 20 个网站在每个分区更换整个背景色；约 12 个交替使用明暗底色；约 10 个不改变底色，只靠间距分隔。
+- **每个分区重新构图，而非重复布局。** 约 14 个网站会调整每个分区的构图；约 12 个交替使用全幅图片屏幕和近乎空白的文字屏幕。
+- **有意打破一次系统规则**（约 14 个）：分栏页面中出现一行居中文字、深色页面上放一张纸感卡片，或直到最后一屏才使用颜色。
+- **常常不设导航栏**（约 45 个）；结尾采用设计完整的场景，而非链接列。
+- **文字精简。** 全部研究页面的字数中位数为 575；部分优秀页面少于 200 字。
 
-## 2. Margins and the grid
+## 2. 边距与网格
 
 ```css
 :root {
@@ -49,244 +38,140 @@ below are hand tallies from those notes, so read them as "about").
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 ```
 
-- One pair of margins and one grid for the whole page. Every left edge is a column line.
-- Do not wrap the page in a `max-width: 1200px; margin: auto` container by reflex. Let large things
-  (type, images, colour fields) run the full width, and constrain only the measure of running text
-  (`max-width` in `ch` on the paragraph, not on the page).
-- On very wide screens cap the layout at about 1760–1920px, or let type sized in `vw` stop growing with
-  a `clamp()`.
-- Directions that call for wide margins (uneven photographs, the quiet instrument) say so on the
-  sheet; follow the sheet.
-- Never draw the grid. Column lines, crosshairs and guides are banned ornaments here even though they
-  are fashionable; the grid is felt through alignment.
+- 全页使用一组边距和一套网格。每个左边缘都对齐列线。
+- 不要习惯性地将整页包进 `max-width: 1200px; margin: auto` 容器。让较大的元素（文字、图片、色块）延伸至全宽，只限制正文行宽（在段落上设置以 `ch` 为单位的 `max-width`，不要限制整页）。
+- 超宽屏上将布局最大宽度限制在约 1760–1920px，或用 `clamp()` 限制以 `vw` 设置的字号继续增长。
+- 设计方向表要求宽边距时（如不规则照片、安静工具型页面），应按表执行。
+- 不要绘制网格。尽管列线、十字线和辅助线很流行，在此都属于禁用装饰；网格应通过对齐关系体现。
 
-## 3. Where text sits
+## 3. 文字位置
 
-- **Pick the anchor line and reuse it.** If the hero headline starts at column 5, the section
-  headings, the pricing figure and the footer links start there too. Two or three anchor lines on a
-  whole page; six means nothing was decided.
-- **Off-centre beats centred.** A heading in the left third with its paragraph in the far-right
-  column on the same baseline and nothing between; a headline in the bottom third under a deliberate
-  void; text docked in corners with the middle given to the picture.
-- **Opposite ends.** Two short texts at opposite ends of one baseline (name left, one-line description
-  right) is the commonest alternative to the centred stack.
-- **Centred is a decision.** When a strong page centres, it uses one axis with wide empty flanks and a
-  single element per screen, not a centred stack of heading, paragraph and two buttons.
-- **Rows for long copy:** heading in the left third, body in the right two-thirds, the same split for
-  every row on the page.
-- Stagger sparingly: a second line indented by a third so a two-line headline steps across the screen.
+- **选定一条对齐线并重复使用。** 如果主视觉标题从第 5 列开始，分区标题、价格数字和页脚链接也从那里开始。整页设置两三条对齐线即可；若有六条，就说明尚未确定布局。
+- **偏离中心优于居中。** 例如标题位于左侧三分之一，段落位于最右侧列并与标题基线对齐，中间留空；或标题放在页面下方三分之一处，上方有意留白；或文字贴在角落，把中央位置交给图片。
+- **两端布局。** 两段短文字分别靠在同一基线的两端（左侧名称、右侧单行说明），这是最常见的居中堆叠替代方案。
+- **居中是有意选择。** 优秀页面采用居中时，会使用一条轴线、两侧宽阔留白，并且每屏只放一个元素，而非居中堆叠标题、段落和两个按钮。
+- **长文采用行布局：**标题位于左侧三分之一，正文占右侧三分之二，全页每一行都沿用此分栏。
+- 少量使用错位：第二行向内缩进三分之一，让两行标题在屏幕上形成阶梯。
 
-## 4. Empty space
+## 4. 留白
 
-Empty space is placed, not left over. In the study of 97 Sites of the Day captured in October 2026,
-readers judged every large empty area either a rest, which something closes, or a hole, which nothing
-closes. Strong sites have plenty of rests. About half of them still leave at least one hole, and the
-holes are what visitors name ("big random blank spaces").
+留白是有意安排的，不是剩下来的。2026 年 10 月对 97 个每日精选网站的研究中，读者会将每块较大的空白区域判断为两种情况之一：有内容收束的停顿，或没有内容收束的空洞。优秀网站会安排大量停顿，但约有一半仍至少留有一个空洞，访客会将其描述为“又大又莫名其妙的空白”。
 
-**A void is placed when something closes it.** In the readers' notes the closer is, most often:
+**空白区域只有在有内容收束时才是有意设计的。** 读者记录中，最常见的收束方式是：
 
-- the picture itself (sky, ground, the object, the film) with the type docked at its edge;
-- a picture across the void: the photograph at the far side of an empty band, the full-width row
-  rising under a statement, the opposite picture in a stagger;
-- the type: a headline large enough to span the space, or two short texts at the two ends of one
-  baseline;
-- on a one-screen page, the wordmark, the navigation and one fact in the corners, like a mount around
-  a print.
+- 图片本身（天空、地面、物体、影片），文字贴靠其边缘；
+- 跨越空白的图片：空白带另一侧的照片、陈述句下方延伸至全宽的一行内容，或错位排列的另一张图片；
+- 文字本身：足以跨越该区域的大标题，或位于同一基线两端的两段短文；
+- 单屏页面中，字标、导航和一个事实分别置于角落，像画框围住版画。
 
-About one closer in five in the study is a hairline or grid line. That device is banned here; close the
-void with the picture, the type, a step in ground tone or a field of flat colour.
+研究中，约五分之一的收束方式是细线或网格线。本项目禁用这些手法；应使用图片、文字、一级底色差或纯色色块收束空白。
 
-**Where holes come from.** In order of frequency in the study:
+**空洞的常见来源。** 按研究中的出现频率排序：
 
-1. A gap between sections stretched too far: bands of 250–760px of plain ground.
-2. Text in one half of a section and nothing in the other.
-3. Content that arrives late: a reveal not yet fired, so the visitor scrolls onto bare ground while the
-   words fade in.
-4. A short block stretched to a full screen: a footer padded to the viewport height, a section title
-   alone on a whole screen.
-5. A pinned scene that holds almost nothing for several screens.
-6. Pictures of different heights top-aligned in a row, leaving a hole under the short one.
+1. 分区间距过大：出现 250–760px 的纯色底区域。
+2. 分区只有一半放文字，另一半空着。
+3. 内容出现过晚：显现动效尚未启动，访客已经滚到空白区域，文字才开始淡入。
+4. 短内容被拉伸到整屏：页脚撑满视口高度，或一个分区标题独占整屏。
+5. 粘性场景连续数屏几乎没有内容。
+6. 不同高度的图片在一行内顶端对齐，较矮图片下方留下空洞。
 
-**Rules**
+**规则**
 
-- Decide where the void is and name what closes it. If nothing does, it is a hole: move the section's
-  picture into it, make the main element bigger, or take the space out.
-- Keep the void clean: no stray caption, no decorative shape, no faint watermark, no grid lines.
-- Sections sit 120–240px apart on desktop, counted from the last line of one to the first line of the
-  next (the median in the study is about 230–250px), and 72–112px on a phone. A change of ground
-  colour lets the gap be a little smaller. More than about 40% of a screen of plain ground between two
-  sections is a hole.
-- The gap between sections is clearly larger than any gap inside one. Related things sit close and
-  unrelated things far; a heading has at least twice as much space above it as below.
-- No stretch of the page taller than about half a screen holds nothing at all. In the study, runs of a
-  screen or more with nothing in the page were almost always scroll distance for a pinned scene; the
-  pinned stage must then hold something at every scroll position.
-- Content is in place on the first paint. An entrance moves what is already there (see `motion.md`);
-  it never leaves a screen of bare ground while the words arrive.
-- Size a section to its content. `min-height: 100vh` belongs to a section that fills the screen, not
-  to a footer or a lone heading.
-- In a row of pictures of different heights, align the bottoms or put something under the short one,
-  or crop the row to one ratio.
-- A rest is one thing on a screen: a single line, one object, one picture or a field of colour. Once
-  per page at most. A screen of nothing is never a rest, and the inspector fails two near-empty screens.
-- When a section looks empty, the answer is almost never "add something". Make the main element
-  bigger, or cut the section.
+- 确定留白位置，并指出由什么内容收束。如果没有收束内容，就是空洞：把分区图片移到这里、放大主要元素，或缩小该区域。
+- 保持留白干净：不要放零散说明、装饰图形、浅色水印或网格线。
+- 桌面端分区间距为 120–240px，从前一区最后一行文字量到后一区第一行（研究中位数约 230–250px）；手机端为 72–112px。更换底色时，间距可以略小。两个分区间若有超过约 40% 屏幕高度的纯色底区域，就是空洞。
+- 分区之间的间距必须明显大于分区内部的间距。相关内容靠近，无关内容拉开；标题上方间距至少是下方的两倍。
+- 页面中不得出现高度超过约半屏的纯空区域。研究中，页面连续一屏或更长时间没有内容的情况，几乎总是粘性场景造成的滚动距离；此时舞台必须在每个滚动位置都展示内容。
+- 首次绘制时内容就应就位。入场动效应移动已有内容（见 `motion.md`），不能让访客先看到整屏空白，再等文字出现。
+- 分区高度应适配内容。`min-height: 100vh` 只用于需要填满屏幕的分区，不应用于页脚或单独的标题。
+- 一行中有不同高度的图片时，应对齐底边、在较矮图片下添加内容，或将图片裁切为相同比例。
+- 停顿是屏幕上的一个内容：一行文字、一个对象、一张图片或一块色彩。每页最多一次。整屏空白绝不是停顿；检查器会将两个近乎空白的屏幕判为失败。
+- 分区看起来空时，解决办法几乎从来不是“加点东西”。应放大主要元素，或删掉该分区。
 
-## 5. The frame: margins, balance and titles
+## 5. 页面框架：边距、平衡与标题
 
-The frame is what readers judge before any detail: "no good margin", "everything is shifted to one
-side", "no clear title", "random unclear sections". The inspector measures each of these. The numbers
-are from the study of 97 Sites of the Day (October 2026).
+读者会先判断页面框架，再看细节：“边距不对”“所有内容都偏向一边”“标题不清楚”“分区布局杂乱”。检查器会测量这些问题。数据来自对 97 个每日精选网站的研究（2026 年 10 月）。
 
-**One pair of equal margins.**
+**左右边距相等。**
 
-- The left and right margins are the same, at every width. On the studied sites with scrolling
-  sections the two sides match to a few pixels: 16 and 16, 20 and 21, 32 and 32, 140 and 137. No
-  strong page in the study was pushed to one side.
-- The usual margin is tight: median about 28px at 1440, half the sites between about 18 and 45px, a
-  few at 80px or more. Here it is 16–32px (section 2), and never under 16px at any width, on the phone
-  included. About one award site in seven sets text 8–15px from the edge; that studio habit is
-  excluded here.
-- The navigation sits on the same margins as the content. The commonest small fault in the study is a
-  header on one inset and the page on another (40px against 20px, or 34px on the left against 10px on
-  the right).
-- A bleed is deliberate and starts from the margin: a row of pictures that runs off the right edge
-  begins on the left margin; a display line that bleeds starts or ends on one. A bleed never moves the
-  margin.
-- Asymmetry belongs inside the frame: an off-centre anchor line (a third across, 42%, the centre line)
-  on symmetric margins.
+- 在所有视口宽度下，页面左右边距都应相等。研究中使用滚动分区的网站，两侧边距相差仅几像素：16 和 16、20 和 21、32 和 32、140 和 137。研究中没有优秀页面整体偏向一侧。
+- 常见边距较窄：1440 宽度下中位数约为 28px；半数网站介于约 18 至 45px，少数达到 80px 或以上。此处边距为 16–32px（第 2 节），包括手机在内，任何宽度下都不得小于 16px。约七分之一的获奖网站将文字放在距边缘 8–15px 处；此类工作室习惯不适用于此处。
+- 导航与内容使用相同边距。研究中最常见的小问题是页眉和页面采用不同内缩（例如 40px 对 20px，或左侧 34px、右侧 10px）。
+- 溢出是有意设计的，并从边距开始：图片列向右侧边缘延伸时，左侧从边距开始；溢出展示文字也应从边距起始或结束。溢出不应改变边距。
+- 不对称应发生在页面框架内部：左右边距保持对称，使用偏离中心的对齐线（横向三分之一、42% 或中心线）。
 
-**Use the width the page has set up.**
+**充分利用页面宽度。**
 
-- In the study about one text section in a hundred leaves half the width empty. Text that sits in one
-  half is common, in roughly one site in three, but the other half then holds the section's own
-  picture (most often), a full-bleed picture behind the text, a second column, a list or a figure.
-- When the text takes one side, put the picture, the second column, the list or the large number on
-  the other. Never leave the other half to plain ground.
-- The middle counts too: a card at the left edge and a lone button at the right with the middle third
-  empty is the same hole.
-- The first screen counts too. When the sentence and the button take the left third above a name
-  docked at the foot, the upper right holds something (the picture or film, one fact, the action) or
-  the name grows up to meet them; in testing, 60% of a first screen left as plain ground under the
-  navigation read as a hole, and the inspector now warns when one empty block takes 28% of the first
-  screen or more.
-- A display line fitted to the width is fitted by measurement (a small script that sets its size from
-  the content box, or SVG text with `textLength`), never by a size guessed for one face: a name that
-  starts on the margin and runs a few pixels off the other edge reads as a mistake.
-- A centred composition has one axis, equal flanks and one thing on it, not a stack of heading,
-  paragraph and two buttons.
+- 研究中，每 100 个文字分区约有 1 个空出一半宽度。文字占一半很常见，约三分之一的网站采用这种方式；但另一半会放该分区自己的图片（最常见）、文字后方的全幅图片、第二栏、列表或数字图表。
+- 文字占一侧时，另一侧应放图片、第二栏、列表或大号数字。绝不能让另一半只剩纯色背景。
+- 中间区域也要利用：卡片贴左、单个按钮贴右，而中间三分之一空着，同样属于空洞。
+- 首屏也要充分利用。如果句子和按钮位于左侧三分之一，名称贴在底部，那么右上区域应放内容（图片或影片、一个事实、一个操作），或者将名称放大以靠近它们。测试中，首屏导航下方有 60% 区域仅为纯色底时会被视为空洞；现在检查器会在单个空白区块占首屏 28% 或以上时发出警告。
+- 展示文字应通过测量适配宽度（使用小脚本根据内容容器设置字号，或使用带 `textLength` 的 SVG 文字），绝不能凭某种字体的猜测字号来排版：名称从边距开始却超出另一侧几像素，会显得像错误。
+- 居中构图应有一条轴线、两侧平衡，并且轴线上只有一个元素，而不是堆叠标题、段落和两个按钮。
 
-**A title that says what this is, on the first screen.**
+**首屏标题要说明这是什么。**
 
-- Asked whether a stranger could say what the page is within five seconds, readers found that 40 of
-  the 97 first screens say it in words, 42 say it only through pictures, small print or a bare name,
-  and 15 do not say it at all. The last group lost usability and content points, not design points.
-- Size alone does not do it: 66 of the 97 first screens carry a display-size line, but 26 of those are
-  a name, a slogan or a place with nothing saying what is offered.
-- The first screen has one `h1`, at display size (32px or more on desktop; on the clear first
-  screens in the study mostly 50–150px), two lines at most, that says what this is: the name with
-  what it does, the product with what it is for, the event with its date and place. If the `h1` is
-  the name, the line under it, at 18px or more, says what the thing is.
-- It is there on the first paint. About a third of the studied pages still showed a loader or nothing readable 4.5
-  seconds.
+- 询问陌生访客能否在五秒内说出页面内容后，研究发现 97 个首屏中有 40 个用文字说明，42 个只通过图片、小字或单独的名称表达，15 个完全没有说明。最后一组损失的是可用性和内容分数，而非设计分数。
+- 仅有大字号还不够：97 个首屏中有 66 个使用了展示字号文字，但其中 26 个只是名称、口号或地点，没有说明提供什么。
+- 首屏应有一个 `h1`，使用展示字号（桌面端至少 32px；研究中清楚的首屏大多为 50–150px），最多两行，并说明页面主题：名称加业务内容、产品加用途、活动加日期和地点。如果 `h1` 仅为名称，则下方至少 18px 的文字应说明产品是什么。
+- 内容必须在首次绘制时就出现。研究中约三分之一的页面在 4.5 秒后仍显示加载器，或没有任何可读内容。
 
-**A heading on every section.**
+**每个分区都要有标题。**
 
-- 82% of the text sections on the studied sites open with a heading: median 57px (40–96px for the
-  middle half), about three and a half times the body size, one or two lines.
-- Headings start on the outer margin or on the page's inner anchor line (in the study about a third
-  each) and in the same place for every section. About a quarter of the headings in the study are
-  centred; centre one moment per page here.
-- Where a studied section has no heading, the usual stand-in is a small label: caps, mono or a number
-  in brackets. All three are banned here. Put the label's words in a heading in the heading face at the
-  section size ("The rooms", "How it works", "Prices"), set them on the anchor line, and let the first
-  sentence carry the rest.
-- A statement can open a section as its heading only when it names what the section holds.
+- 受研究网站中，82% 的文字分区以标题开头：字号中位数为 57px（中间 50% 为 40–96px），约为正文字号的 3.5 倍，通常一到两行。
+- 标题从外边距或页面内部对齐线开始（研究中各约占三分之一），并在每个分区保持相同位置。研究中约四分之一的标题居中；此处每页只居中一个重点。
+- 研究中没有标题的分区，通常用小标签代替：大写文字、等宽文字或括号内的数字。此处三种都禁用。应将标签文字写成分区标题，使用标题字体和分区字号（“客房”“工作方式”“价格”），并与对齐线对齐；其余内容交给第一句说明。
+- 只有在陈述句能够说明分区内容时，才可用它作为分区开头标题。
 
-## 6. Sections: carry the idea, vary the arrangement
+## 6. 分区：延续创意，变化布局
 
-The most common failure in every score band is a distinctive first screen followed by stock blocks:
-icon cards, a three-up row, an accordion, a link-column footer. About 25 of the studied sites lose
-points this way, including several above 7.5.
+各评分段最常见的问题，都是独特的首屏后面接着套版区块：图标卡片、三列布局、手风琴折叠区、链接列页脚。研究中约有 25 个网站因此失分，其中包括几个评分超过 7.5 的网站。
 
-- **The idea survives to the last pixel.** Ask of each section, pricing and FAQ included: what does
-  the page's idea do here? If the page is a menu, the prices are menu lines. If the name is a
-  monument, the footer is the name again. If the object's shape is the motif, the button and the image
-  masks carry it.
-- **No two neighbours share a layout.** Use the shape of each dealt blueprint (list, split, statement,
-  full-bleed, mosaic, table, strip, pinned …). Count them in the screenshot; a shape used three times
-  is the template showing.
-- **Alternate dense and empty, image and type, light and dark** so the scroll has rhythm.
-- **A repeated module is for archives only** (a work index, a menu, a schedule). Anywhere else,
-  repetition reads as a kit.
-- **Break the system once.** After the page has established its rule, one planned exception (a single
-  centred line, one inverted section, one image at a different scale) is what makes the rule visible.
-- **Short pages are fine.** A quarter of the studied sites are one or two screens. Do not add sections
-  to seem complete; each one must carry a claim (see `copy.md` §1).
+- **创意应延续到最后一个像素。** 检查每个分区（包括定价和 FAQ）：页面创意在这里如何体现？如果页面像菜单，价格就应排成菜单行；如果名称像纪念碑，页脚就再次呈现名称；如果对象的形状是视觉母题，就让按钮和图片蒙版延续该形状。
+- **相邻分区不能使用相同布局。** 根据抽取的蓝图选择形状（列表、分栏、陈述、全幅、拼贴、表格、横条、粘性场景等）。在截图中统计，某种形状使用三次，就会显出模板感。
+- **交替安排密集与留白、图片与文字、明与暗，**让滚动过程形成节奏。
+- **重复模块只适用于档案类内容**（作品索引、菜单、时间表）。其他位置的重复都会显得像套件。
+- **有意打破一次系统规则。** 页面建立规则后，安排一个例外（单行居中、一个反转色分区、一张尺寸不同的图片），让规则本身更清楚。
+- **短页面没有问题。** 四分之一的受研究网站只有一到两屏。不要为了显得完整而增加分区；每个分区都必须提出一个论点（见 `copy.md` §1）。
 
-## 7. Navigation
+## 7. 导航
 
-- The plain form: the wordmark at one end, three to five text links, one action, all at text size on
-  the page ground with no bar, border or background. Median link count in the study is 3.
-- It is also normal to have less: small links in the corners, a single action, or the navigation
-  folded into the content (a list of section titles that is itself the index).
-- If it stays fixed, it must never sit on top of content: check every scroll position in the
-  screenshots, especially on the phone. Floating pill bars are where the panel most often recorded a
-  nav covering text.
-- On a phone: wordmark and one action in view; the links go in a simple full-screen sheet opened by a
-  text button ("Menu"), or move to the footer when there are only three.
-- Navigation is small furniture, however it is drawn. On desktop it takes no more than about a tenth
-  of the first screen; on a phone it is one row. A blueprint that builds the navigation as a column of
-  colour blocks or a stack of tabs gets that treatment on desktop only, and collapses to one row on
-  the phone so the headline, the supporting sentence and the action stay in the first screen. In
-  blind tests a nav that ate the hero cost a whole point of usability.
+- 简洁形式：字标放在一端，配三到五个文字链接和一个操作；使用正文大小，直接放在页面底色上，不加横栏、边框或背景。研究中的链接数量中位数为 3。
+- 导航内容更少也很常见：角落里的小链接、单个操作，或将导航融入内容（分区标题列表本身就是索引）。
+- 固定导航绝不能遮挡内容：检查截图中的每个滚动位置，尤其是手机端。评审组最常发现文字被遮挡的情况，就是悬浮药丸导航栏。
+- 手机端应显示字标和一个操作；其他链接放进由文字按钮（“菜单”）打开的简洁全屏面板；如果只有三个链接，也可移至页脚。
+- 无论如何绘制，导航都只是轻量元素。桌面端占首屏面积不得超过约十分之一；手机端仅占一行。蓝图若将导航设计成彩色块列或标签页堆叠，只能用于桌面端；手机端应折叠成一行，让标题、补充句和操作按钮都留在首屏。盲测中，导航占据主视觉会使可用性评分整整降低一分。
 
-## 8. Endings
+## 8. 结尾
 
-- The page should end on a designed scene. In the study: the name at full width (about 18 of 114), the
-  hero repeated in inverted colours (about 12), a closing scene of its own such as the one contact
-  fact set as a headline (about 14), or simply one quiet line (about 22). Link-column footers appear
-  in the panel's notes only as criticism.
-- The full-width name is strong but already a studio habit; use it when the direction is name-led,
-  otherwise prefer the blueprint dealt for the footer.
-- Put the practical facts (address, hours, email, legal line) in the text face at a readable size, on
-  the same anchor lines as the rest of the page.
+- 页面应以经过设计的场景结束。研究中常见形式有：名称横跨全宽（114 个网站中约有 18 个）、反转颜色后重现主视觉（约 12 个）、单独设计结尾场景，例如将一条联系信息放大成标题（约 14 个），或只留一行安静的文字（约 22 个）。评审组只在批评意见中提到链接列页脚。
+- 全宽名称效果有力，但已成为工作室惯用手法；只有设计方向以名称为主时才使用，否则优先采用页脚蓝图。
+- 地址、营业时间、电子邮件和法律声明等实用信息，应使用可读字号的正文字体，并沿用页面其他内容的对齐线。
 
-## 9. The phone is a second composition
+## 9. 手机端是第二套构图
 
-Design the 390px screen as its own page, not the desktop page squeezed. Strong sites that neglect this
-lose usability points; weak ones are often just broken.
+将 390px 屏幕视为独立页面来设计，不要把桌面页面挤窄。优秀网站若忽略这一点，会失去可用性分数；较弱的网站则往往直接无法使用。
 
-- Each blueprint on the sheet has its own phone paragraph. Build it.
-- Keep one dominant thing on the first screen. A wordmark that was 20vw wide on desktop might stack on
-  two lines at 26vw on the phone and be even stronger.
-- Re-author line breaks; re-crop images to portrait (`object-position` per breakpoint, or a different
-  crop size in the image URL); keep unevenness with alternating widths rather than making everything
-  full width.
-- Margins 16–20px. Body text 16–18px. Touch targets at least 44px high.
-- Check 390px in the inspector's screenshots for every round: sideways scroll and three-line headlines
-  usually appear here first.
+- 设计表中的每个蓝图都有对应的手机端说明，应按说明实现。
+- 首屏只保留一个主导元素。桌面端宽度为 20vw 的字标，在手机上可以按 26vw 分成两行，视觉效果甚至会更强。
+- 重新撰写换行位置；将图片重新裁切为竖向（按断点设置 `object-position`，或使用不同裁切尺寸的图片 URL）；通过交替调整宽度保留构图变化，不要让所有内容都铺满全宽。
+- 边距 16–20px。正文 16–18px。触控目标高度至少 44px。
+- 每轮都检查检查器生成的 390px 截图：横向溢出和三行标题通常最先在此出现。
 
-## 10. How pages fail
+## 10. 页面常见失败方式
 
-From the panel's notes on the 54 sites scoring under 6.8 (counts out of 54):
+根据评审组对 54 个评分低于 6.8 网站的记录（以下数量以 54 个为总数）：
 
-- The whole page is the category's stock template; swap the logo and it could be any competitor
-  (about 20).
-- Centred headline, pill badge, two buttons, screenshot or tile grid below (about 9).
-- A distinctive hero, then stock modules in the usual order (about 8, and about 17 more in the middle
-  band).
-- A default typeface with no character (about 13).
-- Text too small or too low in contrast (about 13); legibility lost over busy photographs (about 9).
-- An undersized headline and no focal point (about 9).
-- The page never says what the thing is, or shows no work (about 12 and 7).
-- Thin content stretched over many screens, or a single gag (about 11).
-- Gates, preloaders and entry pop-ups before any content (about 9).
-- A phone layout that is the desktop shrunk, or broken (about 8).
-- Fixed elements sitting on content; careless details such as colliding lines (about 7 and 5).
+- 全页都套用行业模板；换个 Logo 就能冒充任何竞争对手（约 20 个）。
+- 居中标题、药丸徽章、两个按钮，下方再放截图或方块网格（约 9 个）。
+- 独特的主视觉之后，按常见顺序堆叠套版模块（约 8 个；中间评分段另有约 17 个）。
+- 使用毫无个性的默认字体（约 13 个）。
+- 文字过小或对比度过低（约 13 个）；复杂照片背景导致文字不可读（约 9 个）。
+- 标题过小且缺乏视觉焦点（约 9 个）。
+- 页面始终未说明产品是什么，或完全没有展示作品（分别约 12 个和 7 个）。
+- 内容单薄却分散到许多屏，或全页只有一个噱头（约 11 个）。
+- 在内容出现前先展示门槛页、预加载器或入口弹窗（约 9 个）。
+- 手机布局只是缩小的桌面版，或直接无法使用（约 8 个）。
+- 固定元素覆盖内容；细节处理粗心，例如线条碰撞（约 7 个和 5 个）。
 
-And the faults of the best sites, which are not to be copied: body text at 9–13px (about 24 of the 90
-sites at 7.5 or more), information hidden behind the concept (about 20), the idea running out
-mid-page (about 15), text over footage with no scrim (about 12), gates and blank first paints (about
-12), floating elements colliding with content (about 11), and a first screen with no statement of what
-this is and no action (about 9). Say what the thing is, and offer the action, on the first screen.
+优秀网站中同样存在不应照搬的问题：正文只有 9–13px（评分达到 7.5 的 90 个网站中约有 24 个）、创意掩盖了信息（约 20 个）、页面中途创意就无法延续（约 15 个）、文字直接叠在视频上且没有遮罩（约 12 个）、门槛页或首屏空白（约 12 个）、悬浮元素与内容碰撞（约 11 个），以及首屏没有说明内容也没有操作按钮（约 9 个）。首屏必须说明产品是什么，并提供操作入口。

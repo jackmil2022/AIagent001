@@ -1,85 +1,54 @@
-# Imagery
+# 图像素材
 
-Pictures are where generated pages most obviously give up: a grey box, an icon in a square, a fake
-dashboard, an abstract blob. This file is how to decide what the pictures are, where to find real ones,
-how to crop and place them, and what to do when there are none.
+图像素材是生成式页面最容易露怯的地方：灰色方框、方块中的图标、虚构仪表盘、抽象色块。本文说明如何确定使用哪些图像、在哪里找到真实素材、如何裁切和摆放，以及无图可用时如何处理。
 
-## Contents
+## 目录
 
-1. What the study measured
-2. Decide what imagery exists
-3. Real pictures from the open collections
-4. The dealt photographs
-5. Cropping and placing
-6. Treatment
-7. Showing software
-8. Drawing the subject
-9. Type and colour alone
-10. Markup and credits
-11. Video
-12. Where pictures and footage go
+1. 研究测量结果
+2. 确定可用图像素材
+3. 开放素材库中的真实图片
+4. 抽取的照片
+5. 裁切与摆放
+6. 图像处理
+7. 展示软件
+8. 绘制主题
+9. 只用文字和色彩
+10. 标记与署名
+11. 视频
+12. 图片和影片的页面位置
 
-## 1. What the study measured
+## 1. 研究测量结果
 
-- On 60% of the studied sites one piece of media covers at least half of the first screen; on half of
-  them it covers nearly all of it. Top-scored sites: 68% and 56%. Weak sites: 48% and 39%.
-- Only 15% of heroes have no media at all, and those are deliberate typographic statements.
-- Media has square corners on 73% of sites. Where corners are rounded the usual radius is about 12px,
-  applied to every image alike.
-- Top-scored pages carry far more imagery (a median of 37 images against 5 on weak pages): the strong
-  sites show, the weak ones tell.
-- What the imagery is, by the panel's classification: a mix of kinds 32%, photography 14%, generative
-  or WebGL scenes 13%, real product interface 12%, 3D renders 11%, illustration 9%, video 6%, type only
-  3%.
-- Among the 54 sites the panel scored under 6.8, legibility (text lost over a busy image, or too
-  little contrast) was named as a weakness in 13.
-- In the October 2026 study of 91 Awwwards Sites of the Day (section 12), the median page carries 7
-  pictures (top sites 8, the lowest 2) and footage appears on 42% of sites (half of the top ones, one
-  of the 16 lowest).
-- Pictures come in whole screens: 42% of scrolled screens hold none and 19% are 90% picture or more.
-- 94% of pictures have square corners, and on a typical site two ratios hold three-quarters of them.
+- 受研究网站中，60% 的首屏至少有一张媒体素材覆盖一半区域；其中一半几乎覆盖整个首屏。高分网站分别为 68% 和 56%；低分网站为 48% 和 39%。
+- 只有 15% 的主视觉完全没有媒体素材，而且这些页面是有意采用纯文字表达。
+- 73% 的网站使用直角媒体。使用圆角时，常见半径约为 12px，且全站图片保持一致。
+- 高分页面使用的图像素材远多于低分页面（图像数量中位数为 37 张，对比 5 张）：优秀网站善于展示，弱势网站只会说明。
+- 评审组对图像类型的分类：混合类型 32%、摄影 14%、生成式或 WebGL 场景 13%、真实产品界面 12%、3D 渲染 11%、插画 9%、视频 6%、纯文字 3%。
+- 评审组评分低于 6.8 的 54 个网站中，有 13 个被指出可读性较差（文字被复杂图片干扰，或对比度不足）。
+- 在 2026 年 10 月对 91 个 Awwwards 每日精选网站的研究中（第 12 节），每页图片数量中位数为 7 张（高分网站 8 张，最低分网站 2 张）；42% 的网站包含影片（高分网站约一半，最低分的 16 个网站中只有 1 个）。
+- 图片按整屏分布：滚动屏幕中有 42% 没有图片，19% 的屏幕图片占比达到 90% 或以上。
+- 94% 的图片使用直角；典型网站中，四分之三图片只采用两种比例。
 
-## 2. Decide what imagery exists
+## 2. 确定可用图像素材
 
-In order of preference:
+按以下优先顺序选择：
 
-1. **The project's own images.** Product shots, the place, the people, the work. Even ordinary
-   photographs of the real thing beat beautiful photographs of something else. Ask what exists; look in
-   the repository.
-2. **Images you can generate** with an image tool in this session. Write prompts as a photographer's
-   brief: subject, angle, light, background, crop ratio, and "no text". Generate the hero first and
-   make the rest match its light.
-3. **Real pictures of the subject's world from the open collections** (section 3). Archives,
-   museums and photographers have published millions of pictures anyone may use with a credit: the
-   client's city and street in old postcards, maps of its neighbourhood, its materials, its trade in
-   engravings, museum objects of its kind. Whenever an honest one exists, it beats a drawing of the
-   same thing: it is real, it has detail no drawing in a page's budget reaches, and it carries history.
-   Honest means nobody could take it for the client's own product, room, dish, person or team.
-4. **Pictures you draw in code from the subject itself** (section 8), for what no honest picture
-   exists of: the product's own objects as flat shapes, the place's tiles and windows, a map of its
-   streets, the document a tool produces, the interface of a piece of software. In testing, pages that
-   drew their subject with care beat pages that borrowed unrelated photographs every time, and beat
-   pages that showed nothing.
-5. **The photographs dealt on the direction sheet.** Real photographs of places, light, texture and
-   weather. Use them only where an honestly generic picture fits (the open sea for a house on the sea,
-   fog for a quiet retreat). They cannot stand in for a specific product, dish, room, person or
-   screen: a foggy motorway on a restaurant page reads as stock at once, and jurors notice.
-6. **Type and colour alone,** done on purpose (section 9).
+1. **项目自有图像。**产品照片、地点、人物、作品。真实对象的普通照片也胜过精美却无关的照片。先询问现有素材，并检查仓库。
+2. **使用本会话中的图像工具生成素材。**按摄影简报撰写提示：主体、角度、光线、背景、裁切比例和“不要文字”。先生成主视觉，再让其他图片匹配其光线。
+3. **从开放素材库中寻找主题世界的真实图片**（第 3 节）。档案馆、博物馆和摄影师发布了数百万张可署名使用的图片：客户所在城市和街道的旧明信片、社区地图、材料照片、行业版画、相关博物馆藏品。只要存在真实且不造成误导的图片，就优于同题材绘图：它是真实素材，拥有在页面预算内无法绘制的细节，也承载历史。所谓“不误导”，是指没人会把它当成客户自己的产品、房间、菜品、人物或团队。
+4. **用代码绘制主题本身的图像**（第 8 节），用于没有真实图片可展示的内容：产品对象的扁平图形、地点的瓷砖和窗户、街道地图、工具生成的文档、软件界面。测试中，认真绘制主题的页面总是胜过借用无关照片的页面，也胜过完全不展示图片的页面。
+5. **使用设计方向表中抽取的照片。**真实呈现地点、光线、材质和天气。仅当普通通用图片确实适用时使用（如海边住宅配开放海面，静谧度假地配雾景）。不能用来代替特定产品、菜品、房间、人物或屏幕：餐厅页面放一张雾中高速公路会立刻显得像图库素材，评审也能看出来。
+6. **有意只使用文字和色彩**（第 9 节）。
 
-Tell `draw.mjs` the truth with `--have`. If you have no product photographs and no image tool, do not
-pass `product-photo`; the draw will avoid the directions that depend on showing the object. Pictures
-found in the open collections are not the project's own: do not pass `photography` for them.
+通过 `--have` 向 `draw.mjs` 如实说明素材情况。没有产品照片且没有图像工具时，不要传入 `product-photo`；抽取器会避开依赖展示产品对象的设计方向。开放素材库中找到的图片不属于项目自有素材，不要因此传入 `photography`。
 
-## 3. Real pictures from the open collections
+## 3. 开放素材库中的真实图片
 
-`scripts/assets.mjs` searches four open sources without keys and prints, for each find, a direct image
-URL, the page it comes from, its size, its creator, its licence and a credit line:
+`scripts/assets.mjs` 无需密钥即可搜索四个开放来源，并为每条结果输出直接图片 URL、来源页面、尺寸、作者、许可协议和署名文字：
 
-- **Openverse**: one index over Flickr, Wikimedia Commons, museums and libraries.
-- **Wikimedia Commons**: archival photographs, old maps, scans of prints and books, places as they
-  look now.
-- **The Art Institute of Chicago** and **The Metropolitan Museum of Art**: public-domain paintings,
-  prints, drawings, photographs, textiles and objects, in large scans.
+- **Openverse**：整合 Flickr、Wikimedia Commons、博物馆和图书馆内容的索引。
+- **Wikimedia Commons**：档案照片、旧地图、版画和书籍扫描件，以及现代地点照片。
+- **芝加哥艺术博物馆**和**大都会艺术博物馆**：高分辨率扫描的公有领域绘画、版画、素描、照片、纺织品和各类藏品。
 
 ```bash
 node <skill>/scripts/assets.mjs "ghent postcard"
@@ -89,200 +58,112 @@ node <skill>/scripts/assets.mjs --get commons:36649959,met:707892     # download
 node <skill>/scripts/assets.mjs --credits                             # footer line and report list
 ```
 
-By default it keeps only licences that allow commercial use (CC0, public domain, CC BY, CC BY-SA) and
-pictures at least 1000 pixels wide, and checks that every image it prints actually loads.
-`--license pd` keeps only pictures that need no credit; `--orientation`, `--min-width` and `--limit`
-narrow the list; `--source` picks the sources; `--json` gives the raw results. Each result has a ref
-(`commons:36649959`) that `--get` takes.
+默认只保留允许商业使用的许可（CC0、公有领域、CC BY、CC BY-SA）以及宽度至少 1000 像素的图片，并检查输出的图片是否都能实际加载。
+`--license pd` 仅保留无需署名的图片；`--orientation`、`--min-width` 和 `--limit` 可缩小结果范围；`--source` 选择来源；`--json` 返回原始结果。每条结果都有一个供 `--get` 使用的引用 ID（如 `commons:36649959`）。
 
-**What to search for.** The inventory (workflow.md step 1), not the category: "bakery" finds other
-people's bakeries. The subject's world is specific:
+**搜索内容。**应搜索主题素材清单（workflow.md 第 1 步），不要只搜索类别：搜索“面包店”只会找到别人的面包店。应具体搜索该主题所在的世界：
 
-- **Its place:** the city, the street, the harbour, the valley, in old postcards and photographs
-  ("ghent postcard", "rotterdam harbour 1920") and as it looks today ("gent korenmarkt").
-- **Its maps:** the street plan, the chart of its bay, the geology of its valley ("ghent old map",
-  "nautical chart lisbon").
-- **Its materials,** close enough to read as a surface: the stone of its quay, the grain of its oak,
-  its glaze, its tiles ("azulejo tiles", "basalt cobblestones", "oak grain").
-- **Its trade's history:** the old tools, the craft in engravings and trade catalogues, patent
-  drawings ("bread oven engraving", "potter's wheel", "bicycle patent drawing").
-- **Museum objects of its kind,** with `--source museums`: a coffee set from about 1810 for a studio
-  that makes coffee sets, a woodblock print of a wave for a surf school, a porcelain plate painted
-  with figs for a fig orchard.
-- **Scientific imagery:** botanical and zoological plates ("botanical engraving fig"), star charts,
-  microscope photographs, satellite views of its coast, geological sections.
+ - **所在地：**城市、街道、港口、山谷的旧明信片和照片（“ghent postcard”“rotterdam harbour 1920”），以及当代景象（“gent korenmarkt”）。
+- **地图：**街道平面图、海湾海图、山谷地质图（“ghent old map”“nautical chart lisbon”）。
+- **材质，**应足够接近以呈现表面纹理：码头石材、橡木纹理、釉面、瓷砖（“azulejo tiles”“basalt cobblestones”“oak grain”）。
+- **行业历史：**旧工具、工艺版画和行业目录、专利图（“bread oven engraving”“potter's wheel”“bicycle patent drawing”）。
+- **同类博物馆藏品，**使用 `--source museums`：制作咖啡器具的工作室可找约 1810 年的咖啡具；冲浪学校可找木刻浪花；无花果园可找绘有无花果的瓷盘。
+- **科学图像：**动植物图版（“botanical engraving fig”）、星图、显微照片、海岸卫星图、地质剖面图。
 
-Search in the place's own words (azulejo, not "blue tile"; Korenmarkt, not "market square"), add a
-medium (postcard, engraving, old map, lithograph, aerial photograph) or a decade, and try two or three
-queries per idea. The museum sources match best on one or two words ("fig", "harbour", "teapot").
+使用当地实际用词搜索（如 azulejo，而非“蓝色瓷砖”；Korenmarkt，而非“市场广场”），加上媒介类型（明信片、版画、旧地图、石版画、航拍）或年代；每个创意尝试两三个查询词。博物馆来源用一两个词搜索效果最好（“fig”“harbour”“teapot”）。
 
-**What makes a good find.**
+**优质素材的标准。**
 
-- It belongs to this subject's world and would not fit the nearest competitor's page.
-- It still reads at the crop the slot needs. Look at it before deciding: `--get` downloads it, then
-  open the file. A title is not a picture.
-- It is large enough: twice the width it is shown at for anything full-bleed (the script prints the
-  largest size available). A 1024-pixel Flickr photograph is a half-width picture at most.
-- It belongs to one family with the others on the page: all engravings, or all photographs from one
-  era, or all close surfaces in one light. A 1900 postcard beside a modern stock photograph beside a
-  botanical plate reads as a scrapbook.
-- No watermark, no burned-in text or logo, no frame or scanner edge you cannot crop away, and no
-  recognisable living person who could be taken for the client's staff or customers.
+- 素材属于主题本身的世界，不能直接用于最接近的竞争对手页面。
+- 按所需裁切方式仍能清楚辨认。决定前先查看：用 `--get` 下载，再打开文件。标题不是图片。
+- 尺寸足够：全幅图片至少为显示宽度的两倍（脚本会输出可用的最大尺寸）。1024 像素宽的 Flickr 照片最多只能半幅展示。
+- 与页面其他图片属于同一风格系列：全部版画、同一年代的照片，或光线一致的材质特写。1900 年明信片、现代图库照片和植物图版并列，会像剪贴簿。
+- 没有水印、嵌入式文字或 Logo；没有无法裁掉的相框/扫描边缘；没有可能被误认为客户员工或顾客的可识别在世人物。
 
-**Use it creatively.** Found pictures are material, not decoration:
+**创造性地使用。**找到的图片是素材，不是装饰：
 
-- **One archival photograph as the hero,** full-bleed: the street as it was a century ago, behind the
-  name of the business that stands in it today, with the year in the caption.
-- **A museum engraving enlarged until its line becomes texture,** cropped tight and returning at
-  different scales as the page's one motif (the whole fig plate in the hero, a single leaf of it
-  beside the menu).
-- **An engraving or a map on white paper set with `mix-blend-mode: multiply` on the page's colour
-  field,** so the ink sits on the ground (section 6).
-- **The real map of the street as the contact section,** the door marked, the north and the scale
-  taken from the original.
-- **A material close-up as a whole field:** the quay's stone behind the opening hours.
-- **A run of old postcards or plates as the gallery,** one size, one treatment.
+- **一张全幅档案照片作为主视觉：**展现百年前的街道，叠加如今位于此处的商家名称，并在说明文字中标出年份。
+- **放大博物馆版画，直到线条成为纹理，**紧密裁切，并以不同尺寸重复作为全页母题（主视觉用完整无花果图版，菜单旁用其中一片叶子）。
+- **在白纸版画或地图上使用 `mix-blend-mode: multiply`，叠放到页面色块上，**让墨迹与底色融合（第 6 节）。
+- **使用真实街道地图作为联系信息分区，**标出门牌，并保留原始方位和比例尺。
+- **用材质特写铺满整个背景：**在营业时间文字后展示码头石材。
+- **将一组旧明信片或图版做成画廊，**统一尺寸和处理方式。
 
-Treatments stay within section 6: untouched, greyscale for the whole set, or multiply on a field.
+图片处理遵循第 6 节：保持原样、整组转灰度，或使用正片叠底融入色块。
 
-**Stay honest.**
+**保持真实准确。**
 
-- **A found picture is never the client's own.** It may show the client's city, its materials, its
-  history, the kind of thing it makes; it may never stand in for the client's product, room, dish,
-  person, team or customers. If a visitor could take it for the client's own (a bakery counter, a
-  plate of pasta, a smiling barista, a guest room), do not use it.
-- **Caption from the source** when a caption helps: what it is and when, as the archive describes it
-  ("Gand, unloading a steamer, 1905"). Never write a caption that ties it to the client.
-- **Record and credit every picture.** `--get` writes the source, creator, licence and page of each
-  download to `assets/credits.json`. CC BY and CC BY-SA require a credit with the title, the creator,
-  a link to the source and a link to the licence; `--credits` prints them as one line of HTML for
-  the footer (section 10). Public-domain pictures need no credit; give one anyway.
-- **Respect the licence.** CC BY-SA: an altered version (recoloured, combined with other pictures)
-  must be shared under the same licence. Non-commercial (NC) and no-derivatives (ND) licences are out
-  for a client's site, which is why the script leaves them out unless asked. Read the `note` lines:
-  some pictures carry personality rights or a trademark, are public domain only in the United States,
-  or come with an archive's statement instead of a licence.
-- **Download, do not hotlink.** Save what you use into the project: `--get` puts it in `assets/` at
-  1920 pixels wide (pass `--width 1280` for a picture shown at half the screen, `--width 3840` for a
-  very large hero where the source has it). The page then works offline, does not break when an
-  archive moves a file, and does not load from someone else's server. Every licence the script
-  allows by default permits copying.
-- **List them in the report:** file, title, creator, licence, source page, and where the credit sits.
-  `--credits` prints that list too.
+ - **找到的图片绝不是客户自有素材。**可以展示客户所在城市、材料、历史或所生产产品的类别；不能代替客户自己的产品、房间、菜品、人物、团队或顾客。如果访客可能将其误认作客户实物（面包店柜台、一盘意面、微笑的咖啡师、客房），就不要使用。
+- **在说明文字中依据来源标注**需要说明的内容：如档案馆所述的对象和时间（“Gand，蒸汽船卸货，1905 年”）。不要写将图片与客户直接关联的说明。
+- **记录并署名每张图片。**`--get` 会将每项下载的来源、作者、许可和页面写入 `assets/credits.json`。CC BY 和 CC BY-SA 要求署名中包含标题、作者、来源链接和许可链接；`--credits` 会将其打印为页脚单行 HTML（第 10 节）。公有领域图片虽无需署名，也应注明来源。
+- **遵守许可协议。**CC BY-SA：修改后的版本（重新着色、与其他图片合成）必须以相同许可共享。客户网站不能使用非商业（NC）和禁止演绎（ND）许可，因此脚本默认排除，除非用户另有要求。阅读 `note` 说明：部分图片涉及肖像权或商标，仅在美国属于公有领域，或只有档案馆说明而无正式许可。
+- **下载到本地，不要热链。**将素材保存到项目中：`--get` 默认将图片以 1920 像素宽写入 `assets/`（显示为半屏宽时传 `--width 1280`；来源允许且主视觉很大时传 `--width 3840`）。这样页面可离线使用，档案馆移动文件时也不会失效，并且无需从他人服务器加载。脚本默认允许的许可均允许复制。
+- **在报告中列出：**文件、标题、作者、许可、来源页面和署名位置。`--credits` 也会打印该清单。
 
-If two or three honest queries per idea find nothing that fits, draw (section 8). A drawing made for
-the subject is better than a found picture that is merely nearby. If the script cannot reach any
-source (no network), draw, and say so in the report. For moving pictures, the same script searches
-real footage with `--video` (section 11).
+如果每个创意尝试两三个真实查询后仍找不到合适素材，就自行绘制（第 8 节）。为主题专门绘制的图片，胜过只是略有关联的现成图片。如果脚本无法访问任何来源（无网络），就绘制素材并在报告中说明。需要动态图片时，同一脚本可通过 `--video` 搜索真实影片（第 11 节）。
 
-## 4. The dealt photographs
+## 4. 抽取的照片
 
-- The sheet lists eight from one set so they share a subject and a light. Use three to six.
-- Each line says where the calm area is. Put text there or keep text off the image.
-- More from the same or another set: `node scripts/draw.mjs --photos list`, `--photos <set>`, or
-  `--photos "fog coast"` to search descriptions.
-- URLs have the form `https://picsum.photos/id/<id>/<width>/<height>`. Request the exact pixel size you
-  render at twice the CSS size for sharpness, capped around 2400 wide. Add `?grayscale` for
-  black-and-white.
-- These are photographs from Unsplash served by Lorem Picsum under the Unsplash licence. List the ids
-  you used in your report; they are meant to be replaced by the project's own pictures.
+- 设计表会从同一组中列出八张照片，以保证主体和光线一致。使用三到六张。
+- 每行都会标出画面中的安静区域。文字放在该区域，或不要叠加到图片上。
+- 获取同组或其他照片：运行 `node scripts/draw.mjs --photos list`，使用 `--photos <set>`，或通过 `--photos "fog coast"` 搜索描述。
+- URL 格式为 `https://picsum.photos/id/<id>/<width>/<height>`。请求像素尺寸应为 CSS 显示尺寸的两倍，以保证清晰度；最大宽度约 2400。添加 `?grayscale` 可显示黑白图。
+- 这些照片由 Unsplash 提供，并通过 Lorem Picsum 以 Unsplash 许可分发。在报告中列出使用的 ID；它们预期会被项目自有照片替换。
 
-## 5. Cropping and placing
+## 5. 裁切与摆放
 
-- **Choose a small set of ratios and stick to them:** for example 4:5 for portraits, 16:10 for
-  landscapes and 1:1 for details. Random ratios look like a stock dump.
-- **Go large.** A photograph at full width, or at half the screen and full height, has presence. Six
-  small ones in a grid have none. If the image is good, give it the room; if it is not, cut it.
-- **Crop with intent.** Use `object-fit: cover` with an `object-position` chosen per image so the
-  subject sits where the composition needs it (off-centre, on a third, against the text side).
-- **Let images touch edges.** Full-bleed, or bleeding off one side, reads as designed. An image
-  floating with equal margins on all sides reads as placed by default.
-- **Overlap sparingly and on purpose:** a headline whose last line runs over the top edge of the
-  picture, a small image overlapping a large one by a fixed 40–80px. One overlap per screen at most.
-- **Square corners** unless the direction or the one-motif shape says otherwise. If rounded, one radius
-  for every image on the page.
-- **No frames:** no borders, no shadows, no device mock-ups, no browser chrome around pictures.
-- **Captions** are one short line in the small size and soft ink under the image, left-aligned to its
-  edge. Most images need none.
-- Where each picture goes on the page, how large, and what the phone does with it: section 12.
+- **选择少量比例并统一使用：**例如人像 4:5、风景 16:10、细节 1:1。比例随机会像直接堆放图库素材。
+- **放大展示。**照片全宽，或占半屏宽且铺满高度，才能形成视觉存在感。网格中塞六张小图则毫无冲击力。好图片就给它足够空间；不够好就删掉。
+- **有意裁切。**使用 `object-fit: cover`，并为每张图选择合适的 `object-position`，让主体处于构图所需位置（偏中心、三分线或文字一侧）。
+- **让图片延伸到边缘。**全幅图片或从一侧溢出的图片显得经过设计；四边留白相等的悬浮图片则像默认摆放。
+- **克制且有意地重叠：**例如标题最后一行越过图片顶边，小图以固定 40–80px 覆盖大图。每屏最多一处重叠。
+- **默认使用直角，**除非设计方向或唯一视觉母题要求其他形状。使用圆角时，全页图片半径统一。
+- **不要加画框：**图片不加边框、阴影、设备模型图或浏览器外框。
+- **图片说明**使用小字号和柔和文字色，置于图片下方，左边缘对齐，控制为一行短句。大多数图片无需说明。
+- 每张图片在页面中的位置、尺寸和手机端表现：见第 12 节。
 
-## 6. Treatment
+## 6. 图像处理
 
-One treatment for the whole page:
+全页统一采用一种处理方式：
 
-- **Untouched.** The default. Pick images whose light already agrees.
-- **Greyscale.** `filter: grayscale(1) contrast(1.05)`, or `?grayscale` on the URL. Unifies a mixed
-  set instantly and suits editorial and typographic directions. Apply to every image or none.
-- **Multiply on a field.** On a light flat ground, `mix-blend-mode: multiply` makes a white studio
-  background vanish so a product sits directly on the colour.
-- **Darkened for a dark page.** `filter: brightness(0.85) contrast(1.05)` so the image edges sink into
-  the ground.
+- **不处理。**默认方式。选择光线本身已相互协调的图片。
+- **灰度。**使用 `filter: grayscale(1) contrast(1.05)`，或在 URL 中添加 `?grayscale`。可迅速统一混合素材，适合编辑和文字风格。要么应用于所有图片，要么一张都不应用。
+- **色块上使用正片叠底。**浅色纯底上使用 `mix-blend-mode: multiply`，可让白色影棚背景消失，使产品直接置于色彩之上。
+- **深色页面使用暗化处理。**使用 `filter: brightness(0.85) contrast(1.05)`，让图片边缘融入底色。
 
-Not treatments: colour washes over photographs, duotone overlays, blur, grain overlays, vignettes,
-tilted "polaroid" frames with shadows.
+以下不属于合适的处理方式：在照片上覆盖色彩、双色叠加、模糊、颗粒叠层、暗角、带阴影的倾斜“拍立得”相框。
 
-For text on a photograph, a neutral scrim covering only the text area: a solid block at 40–55% black,
-or a fade from 55% black to transparent over the lower third. Never a coloured overlay.
+照片上的文字应使用仅覆盖文字区域的中性遮罩：40–55% 黑色纯色块，或在下方三分之一区域从 55% 黑色渐变为透明。绝不要使用彩色遮罩。
 
-## 7. Showing software
+## 7. 展示软件
 
-- Build a real fragment of the interface in HTML at its true size, with believable content, instead of
-  a shrunken screenshot or a decorative mock-up. Crop to the part that makes the point: one control,
-  one row, one panel.
-- Believable means real labels, real numbers that add up, one item hovered or selected, proper
-  alignment. Grey bars standing in for text are worse than no image.
-- Put the fragment directly on the page or on one flat stage colour. No laptop, no phone frame unless
-  the product is a phone app and the frame is a plain rounded rectangle.
-- Inside a fragment the product's own interface conventions apply (its small radii, its 1px control
-  borders, a shadow on its open menu). Put the attribute `data-ui` on the fragment's root element: the
-  inspector and the linter then leave what is inside alone, and hold the page around it to the house
-  rules. `data-ui` is for cropped fragments only; wrapping a heading or a whole section in it fails.
-  Write the fragment's CSS under a `[data-ui]` selector (`[data-ui] .row { … }`) so the linter can
-  tell it apart from page styles.
-- If the user supplies real screenshots, show them large and uncropped at least once.
+- 在 HTML 中按真实尺寸构建界面片段，并填入可信内容；不要使用缩小的截图或装饰性模型图。裁切到最能说明问题的部分：一个控件、一行内容或一个面板。
+- 可信内容应包含真实标签、数值正确的数据、一个悬停/已选项目和正确对齐。用灰色横条代替文字比不放图片更糟。
+- 将片段直接放在页面上，或置于单一纯色舞台上。不要加笔记本电脑/手机外框；除非产品本身是手机应用，且外框为简单圆角矩形。
+- 片段内部遵循产品自身的界面规范（小圆角、1px 控件边框、打开菜单的阴影）。在片段根元素上设置 `data-ui` 属性：检查器和代码检查器会跳过片段内部，并要求外围页面遵循本项目规则。`data-ui` 只用于裁切后的界面片段；若包裹标题或整个分区会判失败。片段 CSS 写在 `[data-ui]` 选择器下（如 `[data-ui] .row { … }`），让代码检查器能与页面样式区分。
+- 用户提供真实截图时，至少有一次应以较大尺寸完整展示，不裁切。
 
-## 8. Drawing the subject
+## 8. 绘制主题
 
-When nothing real can be photographed and the open collections hold no honest picture of it, draw it,
-and draw it well. Inline SVG and CSS are enough. Drawings and found pictures can share a page: the
-found ones show the world around the client, the drawings show the client's own things.
+当没有可拍摄的实物，开放素材库中也没有不造成误导的图片时，就自己绘制，并认真完成。内联 SVG 和 CSS 已足够。绘图和找到的图片可以同时出现在页面中：后者展示客户周围的世界，绘图展示客户自身的事物。
 
-- **Draw the subject's own things,** not decoration: the stool's three legs and the grain of its seat,
-  the enamel sign over the bakery door, the hut's two windows and its stove pipe, the street plan, the
-  invoice the tool produces, the festival's stage. If you cannot name what a drawing depicts in the subject's world, it is decoration.
-- **One graphic language for the whole page:** flat filled shapes, no outlines or one consistent
-  stroke weight, the same corner and curve vocabulary everywhere, drawn in the palette's real colours
-  (fields and accent at full strength, not greys). A set of drawings that obviously belong together
-  reads as an identity; a mix of styles reads as clip art.
-- **Colour is the material.** A product sold on its finish is drawn in that finish's colours; a sea house in the
-  sea's blues and the sand; never a page of grey placeholders.
-- **Draw with three levels of detail.** Jurors called simple drawings "basic" every time. Give each
-  drawing big shapes that read at a glance, middle shapes that describe the thing (the handle, the
-  window frame, the step), and small details that reward a second look (the maker's mark, the house
-  number, the chipped tile, the hinge, a bird on the roof). Make light with flat tone steps (a lit face
-  and a shaded face of each volume), not gradients. A drawing that would pass as a placeholder icon at
-  full size is not finished.
-- **Draw large and let it work:** the drawing is the hero's dominant element, a full-width band, a set
-  of tiles, the footer mark. Small doodles scattered around read as filler.
-- **Let it carry the idea through the page,** the way a motif does: the same drawn object returns at
-  different scales, the tile grid becomes the opening hours, the map becomes the booking section.
-- **Honesty:** say plainly, in small text near the first drawing or in the footer, that the pictures
-  are drawn until photographs exist, if the client might otherwise be taken to be showing real
-  products. In your report, list which drawings are placeholders for photography.
-- **Not this:** gradient-shaded 3D-looking blobs, isometric clip art, generic line illustrations of
-  people at laptops, abstract floating shapes, icons in squares. Those are the generated look.
+- **绘制主题本身，而非装饰：**凳子的三条腿和座板木纹、面包店门上的搪瓷招牌、小屋的两扇窗和烟囱、街道平面图、工具生成的发票、节庆舞台。如果无法指出绘图描绘了主题世界中的什么内容，那它就是装饰。
+- **全页统一图形语言：**使用扁平填色形状；不加描边，或统一描边宽度；圆角和曲线词汇保持一致；采用色板中的真实颜色（色块和强调色保持完整饱和度，不要全部用灰）。一组风格统一的插画会形成品牌识别；混杂风格则像剪贴画。
+- **让颜色成为材质。**销售表面质感的产品，应使用其表面对应的颜色绘制；海边住宅使用海蓝和沙色；绝不要整页都放灰色占位图。
+- **设置三个细节层级。**评审总会把过于简单的绘图称为“基础”。每张图都应有一眼可读的大形状、描述对象的中等细节（把手、窗框、台阶），以及值得细看的小细节（工匠标记、门牌号、破损瓷砖、铰链、屋顶上的小鸟）。通过纯色色阶变化（物体每个面的受光与背光）表现光照，不要使用渐变。若完整尺寸看起来像占位图标，绘图就还未完成。
+- **画大，让绘图发挥作用：**可让绘图成为主视觉焦点、全宽横带、一组瓷砖或页脚标记。散落的小涂鸦会显得像填充物。
+- **让绘图贯穿页面创意，**像视觉母题一样反复出现：同一对象以不同尺寸重现；瓷砖网格延伸为营业时间表；地图延伸至预订分区。
+- **诚实说明：**如果客户可能误以为展示的是真实产品，应在首张绘图附近或页脚用小字明确说明，照片素材到位前页面使用的是绘图。报告中列出哪些绘图属于照片占位素材。
+- **避免：**渐变明暗的 3D 色块、等距剪贴画、通用的笔记本电脑前人物线稿、漂浮抽象形状、方框中的图标。这些都属于生成式视觉套路。
 
-## 9. Type and colour alone
+## 9. 只用文字和色彩
 
-This is a legitimate design, not a gap to disguise. Only 7 of the studied sites use no imagery at all,
-and they hold their own: a median panel score of 7.5 against 7.2 for the whole set.
+这是一种合理的设计方式，不是需要掩饰的缺失。受研究网站中只有 7 个完全不使用图像素材，但它们表现并不逊色：评审分中位数为 7.5，高于整体的 7.2。
 
-- Make the typography the image: one statement at 10–14vw, a list set at 5vw, numerals at display size.
-- Use colour at scale: a full field, an inverted section, a two-field split.
-- Use the subject's own shape as one flat motif if the direction calls for it (a circle, an arc, a
-  notch), drawn in CSS, cropped by the viewport.
-- Do not add: icons in squares, abstract gradients, dot grids, wave dividers, floating shapes, emoji,
-  generic line illustrations, or an empty box where a picture "will go".
+- 让排版本身成为图像：一句陈述使用 10–14vw，列表使用 5vw，数字使用展示字号。
+- 大面积使用色彩：整屏色块、反转色分区、双色分栏。
+- 设计方向需要时，将主题自身形状用作扁平母题（圆、弧线、缺口），使用 CSS 绘制，并让视口裁切。
+- 不要添加：方框图标、抽象渐变、点阵网格、波浪分隔线、漂浮形状、Emoji、通用线稿插画，或标注“将放图片”的空框。
 
 ## 10. Markup and credits
 
@@ -306,28 +187,16 @@ The credits, as `--credits` prints them, in the footer:
 <p class="credits">Pictures: <a href="https://commons.wikimedia.org/wiki/File:Fig_(Ficus_carica_L.);_57_segments_of_flowers_and_fruits_at_Wellcome_V0043000.jpg">“Fig (Ficus carica L.): 57 segments of flowers and fruits”</a>, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>, via Wikimedia Commons.</p>
 ```
 
-- Always `width` and `height` (or `aspect-ratio` in CSS) so nothing jumps while loading.
-- `loading="lazy"` on everything except the hero image, which gets `fetchpriority="high"`.
-- `alt` describes the picture in plain words. Decorative repeats get `alt=""`. The script's suggested
-  alt is the archive's title; rewrite it to say what the picture shows.
-- A coloured `background-color` on the image container (the ground or surface tone) so the layout is
-  whole before the image arrives.
-- The credit line is part of the footer's design, at full contrast, with its links. Set it at the body
-  size; one step smaller only on a page with plenty of running text, because a long credit line in
-  small type can become the page's most common text size and fail the inspector's body-size check.
-  One line for all pictures; no credit captions laid over the pictures themselves. Credit only the
-  pictures the page still uses.
-- A broken image fails the inspector. Check every picture in the screenshots.
+- 始终设置 `width` 和 `height`（或在 CSS 中设置 `aspect-ratio`），避免加载时页面跳动。
+- 除主视觉图片外，其他图片都设置 `loading="lazy"`；主视觉图片设置 `fetchpriority="high"`。
+- `alt` 应使用直白文字描述图片。重复的装饰图片使用 `alt=""`。脚本建议的 alt 通常是档案标题，应改写为实际画面描述。
+- 为图片容器设置取自底色或表面色的 `background-color`，使图片加载前布局仍完整。
+- 署名行属于页脚设计，应有足够对比度并包含链接。使用正文字号；只有正文较多的页面才可缩小一级，因为较长的小字号署名可能成为页面中最常见字号，从而未通过检查器的正文字号检查。所有图片合并为一行署名，不要将署名叠在图片上。只署名页面仍在使用的图片。
+- 图片损坏会导致检查器失败。检查截图中的每张图片。
 
-## 11. Video
+## 11. 视频
 
-A moving picture of the subject's world can carry a section the way a photograph does: the river at
-the end of the street, the roaster's drum turning, a timber frame going up. `assets.mjs --video`
-searches real footage without keys: Wikimedia Commons (every video there comes with web-sized
-transcodes; the best source for short clips), the Internet Archive's Prelinger Archives (industrial,
-educational, city and home films from the 1920s to the 1970s, mostly public domain and mostly long)
-and NASA (the Earth from orbit, launches, aircraft, laboratories). The rest of the Internet Archive is
-left out: anyone can upload there, and the licence claims are unchecked.
+描绘主题世界的动态影像可以像照片一样支撑一个分区：街尾的河流、烘焙机滚筒旋转、木结构搭建过程。`assets.mjs --video` 无需密钥即可搜索真实影片：Wikimedia Commons（每段视频都提供适合网页的转码文件，是查找短片的最佳来源）、Internet Archive 的 Prelinger Archives（1920 至 1970 年代的工业、教育、城市和家庭影片，大多为公有领域，但通常较长），以及 NASA（轨道上的地球、发射、飞机、实验室）。不搜索 Internet Archive 的其他内容，因为任何人都能上传，许可声明也未核实。
 
 ```bash
 node <skill>/scripts/assets.mjs "coffee roasting" --video
@@ -335,43 +204,25 @@ node <skill>/scripts/assets.mjs "river" --video --source commons,nasa --orientat
 node <skill>/scripts/assets.mjs --get commons:49769620        # the clip, a poster frame, the credit
 ```
 
-It takes a rendition of 720p or smaller (`--res` changes that), lists short clips first, prints each
-clip's length and file size, and flags anything over 25 MB or longer than a minute. `--get` refuses a
-clip over 25 MB unless you pass `--max-mb`, and saves the source's still frame beside it as the
-poster (Commons and NASA; the archive's own stills are too small). An archive film of ten minutes is
-too heavy as it stands: trim a few seconds from it with ffmpeg if it is installed, or choose a
-shorter clip. Licences, credits and honesty work exactly as for pictures (section 3).
+工具默认选择 720p 或更小的转码版本（可用 `--res` 更改），优先列出短片，打印每段视频的时长和文件大小，并标记超过 25 MB 或长于一分钟的素材。若未传入 `--max-mb`，`--get` 会拒绝下载超过 25 MB 的视频，并将来源静帧保存在旁边作为海报帧（仅 Commons 和 NASA 提供；档案馆自带静帧过小）。十分钟的档案影片体积过大；若已安装 ffmpeg，可裁剪几秒使用，否则选择更短片段。视频许可、署名和真实性要求与图片相同（第 3 节）。
 
-**Choosing a clip.**
+**选择视频片段。**
 
-- **Short:** 5 to 20 seconds that loop without a visible jump: water, smoke, a turning drum, traffic,
-  leaves, a crowd from far away. Watch it to the end before choosing.
-- **Light:** under about 5 MB for a section and 10 MB for a hero. In the study sources are 1920×1080
-  (the commonest) or 1280×720, median length 10 s; 720p is plenty behind type. For a full-bleed hero,
-  cut a tall 720×1280 version for the phone, or set `object-position` on the subject.
-- **Clean:** no slate, title card, logo, watermark or burned-in caption. NASA and archive films often
-  open with a slate, and the source's poster frame may be that slate. No recognisable person who could
-  be taken for the client's staff or customers.
-- **Never the client's own:** a found clip of a roastery is not this roastery.
-- **Found clips: one per page, two at most.** A found clip shows the world around the client; a
-  third makes a theme of it. The project's own footage can carry more: in the study a site with
-  footage carries a median of three or four clips. Either way, **one moving picture per screen**;
-  two loops running side by side are noise.
+- **短：**选择 5 至 20 秒且循环时没有明显跳接的片段：水流、烟雾、旋转滚筒、车流、树叶、远处人群。选择前应完整观看。
+- **轻：**普通分区视频约低于 5 MB，主视觉视频约低于 10 MB。研究素材最常见分辨率为 1920×1080 或 1280×720，中位时长为 10s；文字后方使用 720p 已足够。全幅主视觉可另裁一份 720×1280 竖屏版供手机使用，或用 `object-position` 定位主体。
+- **干净：**不包含场记板、标题卡、Logo、水印或烧录字幕。NASA 和档案影片常以场记板开头，来源海报帧也可能正是场记板。不得出现可能被误认为客户员工或顾客的可识别人物。
+- **绝非客户自有素材：**找到的一段烘焙机视频不代表客户自己的烘焙机。
+- **每页最多一到两段外部视频。**外部视频用于展示客户周围的世界；第三段开始就显得主题化过度。项目自有影片可多用：研究中，使用影片的网站中位数有三到四段。无论来源如何，**每屏只能有一张动态图片**；并排运行两个循环视频会造成干扰。
 
-**On the page.**
+**页面中的用法。**
 
-- Muted, looping, inline, with a poster and a fixed size, as `--get` prints it:
+- 如 `--get` 输出的示例所示，视频应静音、循环、内嵌播放，带海报帧并设置固定尺寸：
   `<video autoplay muted loop playsinline preload="metadata" poster="assets/river-poster.jpg"
   width="854" height="480" aria-hidden="true"><source src="assets/river.webm" type="video/webm"></video>`.
-  No sound and no controls on a decorative loop. `aria-hidden` because it is decoration: whatever the
-  clip says that matters belongs in the text beside it.
-- The poster shows before the clip plays, on slow connections and under reduced motion, so it must
-  work as a picture on its own. If the source's still is a slate or a blur, take a frame from the clip
-  yourself or use a found picture.
-- In the study only 31% of clips had a poster, and the panel recorded the blank and grey boxes
-  before they played as faults. Here every clip has one.
-- Play a clip only while it is in view, and none under `prefers-reduced-motion: reduce`, where the
-  poster shows instead:
+  装饰性循环视频不得有声音或控件。由于它是装饰，应设置 `aria-hidden`；影片中具有重要含义的内容应通过旁边的文字传达。
+- 视频播放前、慢速网络下以及减少动态效果模式下都会显示海报帧，因此海报必须能独立作为图片使用。如果来源静帧是场记板或模糊画面，应自行从影片截帧或另找图片。
+- 研究中只有 31% 的影片带海报帧；评审组将播放前的空白/灰色方框记为缺陷。本项目要求每段视频都提供海报帧。
+- 影片只在进入视口时播放；启用 `prefers-reduced-motion: reduce` 时不播放，并改为显示海报帧：
 
   ```html
   <script>
@@ -400,392 +251,233 @@ shorter clip. Licences, credits and honesty work exactly as for pictures (sectio
   </script>
   ```
 
-- Crop and place it like a photograph (sections 5 and 6): `object-fit: cover`, one ratio, square
-  corners, no frame, a ground-coloured `background-color` while it loads.
-- Never under body text. On a clip put a headline, one line and one action at most, and check the
-  contrast where they sit across the whole loop, not only on the poster: footage that is dark at
-  one second can be bright at the next. If any frame drops below 4.5:1 (3:1 for 24px and up), use the
-  scrim in section 6 or move the text off the clip. Nothing lies on top of a headline or a statement.
-- It is motion: let it be the page's one moving thing, or sit in a section where nothing else moves.
-- Credit it with the pictures: `--credits` prints one footer line for both ("Pictures and footage:")
-  and the list for the report, with each clip's length.
-- Where footage goes (hero background, inline loop, the frame that grows, a docked card), and what
-  the study measured about it: section 12. Nothing that matters plays on hover only, and a full film
-  with sound sits behind a play button that opens a player with controls.
+- 像照片一样裁切和摆放（第 5、6 节）：使用 `object-fit: cover`，统一比例和直角，不加边框；加载期间容器使用底色 `background-color`。
+- 绝不要把视频放在正文文字下方。视频上最多放一个标题、一行短句和一个操作；应检查整个循环过程中这些文字所在位置的对比度，而不只是海报帧：某一秒较暗的画面，下一秒可能变亮。如果任一帧低于 4.5:1（24px 及以上文字为 3:1），使用第 6 节的遮罩，或将文字移出视频。标题或陈述上方不得有其他元素经过。
+- 视频属于动效：让它成为页面唯一的动态元素，或放在其他内容都静止的分区。
+- 与图片一起署名：`--credits` 会为图片和视频生成同一条页脚署名（“图片与视频：”），并在报告清单中列出每段片长。
+- 视频的位置（主视觉背景、内嵌循环、扩展画框、角落卡片）及相关研究数据见第 12 节。重要内容不得仅通过悬停播放；有声音的完整影片应放在播放按钮后，点击后打开带控件的播放器。
 
-## 12. Where pictures and footage go
+## 12. 图片和影片的页面位置
 
-What strong pages do with their pictures, measured on the latest 100 Awwwards Sites of the Day
-(10 July to 17 October 2026, captured at 1440×900 and 390×844). 91 were usable. A panel described where
-every picture sat and scored each site the Awwwards way, and a script measured how much of each screen
-is picture. "Top" means a panel score of 7.5 or more (36 sites), "lowest" under 7.3 (16 sites). The
-scores sit close together (6.7 to 7.9) and a single score carries about half a point of noise, so read
-the links between a placement and the score as leanings, not laws.
+以下分析了优秀页面如何使用图片，数据来自最新的 100 个 Awwwards 每日精选网站（2026 年 7 月 10 日至 10 月 17 日，以 1440×900 和 390×844 视口采集）。其中 91 个样本可用。评审组记录每张图片的位置，并按 Awwwards 方式评分；脚本测量每个屏幕中的图片占比。“高分”指评审分数达到 7.5（36 个网站），“最低分”指低于 7.3（16 个网站）。总分范围较窄（6.7 至 7.9），且单项评分约有半分误差，因此图片位置与分数之间的联系只能视为倾向，不能当作规律。
 
-### How much of each screen is picture
+### 每屏的图片占比
 
-- **All or nothing.** Counting photographs, footage and picture backgrounds (not canvases), the median
-  scrolled screen in the study is 16% picture, but few screens sit near it: 42% hold no picture and
-  19% are 90% picture or more. Only 19% fall between 20% and 60%. A picture either leads its screen or
-  stays out of it.
-- **About a third, with rests.** On the 67 sites that put pictures in the page, the average screen is
-  36% picture (middle half 18–69%). Top sites sit at 30% and leave 28% of their screens with no picture
-  at all: screens of type are the rests between picture screens.
-- **The first screen.** A picture covers at least half of it on 41% of the sites and nearly all of it
-  on 32%. A full-bleed photograph or film is the whole first screen on 29%; footage is the main hero
-  picture on about a quarter.
-- **A scene is not a picture.** 66 of the 91 keep a WebGL canvas over at least 30% of the screen, so
-  counting canvases the median screen is entirely covered. On the lowest-scored sites that canvas is
-  often all there is: the five lowest usable sites (6.7 to 7.0) draw everything in it and put two
-  pictures at most in the page.
-- **Text is small in area.** The median screen is 8% text. Type is set large and sparse around the
-  pictures, not packed beside them.
-- **Off-centre.** Measured per section across the crawled sites, pictures sit to the left or right
-  939 times, centred 273 times, and full-bleed or behind text 269 times.
-- **The phone carries more picture,** not less: 19% of a phone screen at the median, and 27% of the
-  first phone screen against 17% on desktop. Full-bleed pictures re-crop to portrait and fill the
-  screen; splits put the picture first at full width.
+- **要么突出，要么不放。**统计照片、影片和图片背景（不含 canvas）后，研究中的滚动屏幕图片占比中位数为 16%，但很少有屏幕接近这个比例：42% 完全没有图片，19% 的图片占比达到 90% 或以上。只有 19% 的屏幕处于 20% 到 60% 之间。图片要么成为该屏主角，要么不出现。
+- **约三分之一，并留有停顿。**在 67 个页面中使用图片的网站里，图片平均占屏幕 36%（中间 50% 为 18–69%）。高分网站平均占 30%，其中 28% 的屏幕完全没有图片：文字屏成为图片屏幕之间的停顿。
+- **首屏。**41% 的网站首屏至少有一半被图片覆盖，32% 几乎被图片占满。29% 的网站首屏是一张全幅照片或影片；约四分之一的主视觉图片为视频。
+- **场景不等于图片。**91 个样本中有 66 个让 WebGL canvas 覆盖至少 30% 的屏幕，因此若把 canvas 也算入，屏幕图片占比中位数会变成 100%。最低分网站常常只有 canvas：最低五个可用样本（6.7 至 7.0）将所有内容都绘制在 canvas 中，整页最多只放两张图片。
+- **文字占比小。**单屏文字占比中位数为 8%。文字字号较大，疏朗地围绕图片排布，而非紧挨图片堆放。
+- **多偏离中心。**统计爬取网站各分区中的图片位置，左侧或右侧共 939 次，居中 273 次，全幅或置于文字后方 269 次。
+- **手机端图片占比更高，**而非更低：手机屏幕中位数为 19%，手机首屏为 27%，桌面首屏为 17%。全幅图片会重裁成竖向并铺满屏幕；分栏布局则先放全宽图片。
 
-### How many
+### 图片数量
 
-- **Seven pictures per page** at the median (middle half 1–25). Top sites 8 (middle half 4–27), lowest
-  2 (0–4). The floor in workflow.md step 6, four and usually six to twelve, is the strong half of the
-  study.
-- **Footage on 42% of sites:** on half of the top sites and half of the middle band, and on one of the
-  16 lowest. A site with footage carries a median of three or four clips.
-- **Three to five placements.** Sites that use two or fewer of the placements below average 7.31;
-  sites that use three or more average about 7.5. The median top site uses four, the median lowest
-  site one. Where the pictures go changes from section to section on a designed page.
+- **每页图片数量中位数为七张**（中间 50% 为 1–25 张）。高分网站中位数为 8 张（中间 50% 为 4–27 张），最低分网站为 2 张（0–4 张）。workflow.md 第 6 步规定的下限是四张，通常使用六到十二张，符合研究中较强的一半样本。
+- **42% 的网站包含视频：**高分组和中间组各约一半，最低分组 16 个中只有 1 个。含视频的网站，视频数量中位数为三到四段。
+- **每页三到五种图片位置。**使用下方两种或更少位置的网站平均得分 7.31；使用三种或更多的网站平均约 7.5。高分网站的位置数量中位数为 4 种，最低分网站为 1 种。精心设计的页面会在各分区变化图片位置。
 
-### The placements, ranked
+### 图片位置排名
 
-| Placement | Sites (of 91) | Top (of 36) | Lowest (of 16) | Mean score with / without |
+| 图片位置 | 网站数（共 91 个） | 高分（36 个） | 最低分（16 个） | 使用 / 不使用时的平均分 |
 | --- | --- | --- | --- | --- |
-| Split: picture in a half or two-thirds | 32 | 17 | 2 | 7.50 / 7.38 |
-| Horizontal gallery | 32 | 13 | 4 | 7.44 / 7.41 |
-| Full-bleed band between sections | 31 | 14 | 3 | 7.48 / 7.40 |
-| Full-bleed picture or film as the first screen | 26 | 10 | 3 | 7.45 / 7.41 |
-| Uneven mosaic | 25 | 11 | 1 | 7.49 / 7.40 |
-| Picture held while text scrolls | 23 | 12 | 1 | 7.52 / 7.39 |
-| Footage behind text | 22 | 8 | 2 | 7.46 / 7.41 |
-| Even grid | 20 | 11 | 2 | 7.48 / 7.41 |
-| Scattered collage | 19 | 6 | 3 | 7.47 / 7.41 |
-| Panel sliding over a held picture | 19 | 8 | 2 | 7.48 / 7.41 |
-| Inset frame that grows | 17 | 7 | 1 | 7.52 / 7.40 |
-| One picture centred on a field | 14 | 5 | 3 | 7.38 / 7.43 |
-| Cut-out object on a flat field | 13 | 7 | 1 | 7.57 / 7.40 |
-| Index with hover preview | 12 | 6 | 1 | 7.49 / 7.41 |
-| 3D gallery | 12 | 4 | 4 | 7.30 / 7.44 |
-| Small card docked in a corner | 11 | 5 | 1 | 7.47 / 7.42 |
-| Picture inside or in front of display type | 11 | 7 | 1 | 7.50 / 7.41 |
-| One small picture beside a statement | 8 | 5 | 0 | 7.56 / 7.41 |
-| Small pictures between words | 6 | 4 | 0 | 7.52 / 7.42 |
+| 分栏：图片占半屏或三分之二 | 32 | 17 | 2 | 7.50 / 7.38 |
+| 横向画廊 | 32 | 13 | 4 | 7.44 / 7.41 |
+| 分区间全幅图片带 | 31 | 14 | 3 | 7.48 / 7.40 |
+| 首屏全幅图片或影片 | 26 | 10 | 3 | 7.45 / 7.41 |
+| 不规则拼贴 | 25 | 11 | 1 | 7.49 / 7.40 |
+| 图片固定、文字滚动 | 23 | 12 | 1 | 7.52 / 7.39 |
+| 文字后方的视频 | 22 | 8 | 2 | 7.46 / 7.41 |
+| 均匀网格 | 20 | 11 | 2 | 7.48 / 7.41 |
+| 散点拼贴 | 19 | 6 | 3 | 7.47 / 7.41 |
+| 面板滑过固定图片 | 19 | 8 | 2 | 7.48 / 7.41 |
+| 内嵌画框扩展 | 17 | 7 | 1 | 7.52 / 7.40 |
+| 色块上的单张居中图片 | 14 | 5 | 3 | 7.38 / 7.43 |
+| 纯色底上的抠图对象 | 13 | 7 | 1 | 7.57 / 7.40 |
+| 悬停预览索引 | 12 | 6 | 1 | 7.49 / 7.41 |
+| 3D 画廊 | 12 | 4 | 4 | 7.30 / 7.44 |
+| 贴在角落的小卡片 | 11 | 5 | 1 | 7.47 / 7.42 |
+| 图片嵌入展示文字中或置于其前方 | 11 | 7 | 1 | 7.50 / 7.41 |
+| 陈述旁的小图 | 8 | 5 | 0 | 7.56 / 7.41 |
+| 词语之间的小图 | 6 | 4 | 0 | 7.52 / 7.42 |
 
-- Found on top pages more than their share and almost never on the lowest: the split, the picture held
-  while text scrolls, the uneven mosaic, the inset frame that grows, the cut-out on a flat field, and
-  pictures set with the type (the last three rows together: 24 sites, 16 of them top, 1 lowest).
-- The horizontal gallery is common in every band and lifts nothing. Use it where browsing is the point.
-- The 3D gallery is the one placement that goes with lower scores, and with the lowest usability in the
-  table (5.9 against 6.35 for all sites).
+- 在高分页面中占比高于其样本比例、且几乎不出现在最低分页面中的位置有：分栏、图片固定并配合文字滚动、不规则拼贴、内嵌画框扩展、纯色底上的抠图对象，以及图片与文字结合（最后三种位置合计 24 个网站，其中 16 个高分、1 个最低分）。
+- 横向画廊在各评分段都很常见，但不会提升分数。仅在浏览内容本身就是目的时使用。
+- 3D 画廊是唯一与较低分数相关的位置，其可用性也是表中最低（5.9，所有网站为 6.35）。
 
-### Each placement
+### 各类图片位置
 
-Each entry gives when to use it, the geometry at 1440×900, the phone version and how it fails.
+每项说明适用场景、1440×900 下的构图尺寸、手机端方案和常见失败方式。
 
-**Split: picture in a half or two-thirds**
+**分栏：图片占一半或三分之二宽度**
 
-- *When.* A claim and the picture that proves it. The commonest way strong pages pair words and a
-  picture.
-- *Geometry.* The picture takes 42% of the width at the median (middle half 33–49%), up to two-thirds,
-  at the full height of its section: 680×850 and 720×900 are typical. 38% of these pictures are
-  portrait, mostly 4:5 or 3:4. The text starts on the 50% line (x = 720) or on the line where the
-  picture ends, top-aligned or docked low, not centred in its half. Let the picture touch the viewport
-  on its outer side: only about 30% do in the study, and the ones with margin on every side read as
-  placed by default (section 5). Alternate sides only across three or more rows.
-- *Phone.* Picture first at full width (4:5, or 4:3 for a landscape), text under it.
-- *Fails.* The same split in three sections running; a picture floating in the middle of its half; a
-  text column narrower than about 30 characters.
+ - *适用场景。*用图片证明某项主张。这是优秀页面中最常见的图文组合方式。
+- *构图尺寸。*图片中位宽度占 42%（中间 50% 为 33–49%），最大可达三分之二；高度与分区相同，常见尺寸为 680×850 和 720×900。其中 38% 为竖图，多为 4:5 或 3:4。文字从 50% 位置（x = 720）或图片边缘开始，靠顶部对齐或贴近下方，而非在各自栏内居中。图片外侧应贴近视口边缘：研究中只有约 30% 做到这一点；四边都留白的图片显得像默认摆放（第 5 节）。只有连续三行或更多时才交替左右位置。
+- *手机端。*图片先全宽显示（竖图使用 4:5，横图使用 4:3），文字放在下方。
+- *常见失败。*连续三个分区使用相同分栏；图片悬浮在栏中央；文字栏宽度不足约 30 个字符。
 
-**Full-bleed band**
+**全幅图片带**
 
-- *When.* One picture carries a whole screen between type screens: the place, the work, the object at
-  full size. One every three or four screens at most.
-- *Geometry.* 100% wide and one to one and a half screens tall (median 900px at 1440×900, middle half
-  890–1,170px; ratios 1.4 to 1.9). For a slow parallax the picture is oversized in its frame by 4–10%
-  (32–72px a side in the study) and travels no further than that. Text is a headline and one line, or
-  nothing, docked 32–64px in from a corner over the calm part of the picture.
-- *Phone.* A portrait re-crop that fills the screen, with `object-position` set on the subject; the
-  text moves to the bottom quarter.
-- *Fails.* 11–14px white text over a bright area; three bands with nothing between them; a band that
-  only decorates.
+ - *适用场景。*在文字屏之间用一张图片占据整个屏幕，展示地点、作品或完整对象。最多每三到四屏出现一次。
+- *构图尺寸。*宽度 100%，高度为一到一屏半（1440×900 下中位数 900px，中间 50% 为 890–1,170px；比例为 1.4 到 1.9）。缓慢视差时，图片在画框内放大 4–10%（研究中每侧 32–72px），移动距离不得超过此范围。文字最多为一个标题和一行，或不放文字；若有文字，应置于图片的平静区域，距角落 32–64px。
+- *手机端。*重新裁切为铺满屏幕的竖图，并用 `object-position` 定位主体；文字移至底部四分之一。
+- *常见失败。*在明亮区域叠加 11–14px 白字；连续三个图片带且中间没有其他内容；图片带只起装饰作用。
 
-**Picture held while text scrolls**
+**图片固定，文字滚动**
 
-- *When.* A list, steps or a long paragraph that all belong to one picture. If the picture changes for
-  each item, it is the index with a preview, below.
-- *Geometry.* A 100vh sticky stage inside a section two to six screens long (runways of 1,800–5,400px
-  are typical in the study). The picture holds one half (685×880 is a typical portrait), two-thirds, or
-  the whole screen with the text passing over it on a solid panel. Text rows about 150px apart, so two
-  or three are in view at once.
-- *Phone.* Release the stick: picture first, text under it. If the picture swaps per item, keep it as
-  a band in the top 40% of the screen.
-- *Fails.* Long runways where the text has faded out and the held picture is all that is left (the
-  panel recorded several empty stages on phones); body copy set on the held picture.
+- *适用场景。*一张图片对应一组列表、步骤或长段文字。如果每个条目的图片都不同，则使用下文的带预览索引。
+- *构图尺寸。*在两到六屏高的分区中使用 100vh 粘性舞台（研究中的滚动距离常为 1,800–5,400px）。图片固定在半屏（典型竖图为 685×880）、三分之二屏或整屏，文字在纯色面板上滚动经过。文字行间距约 150px，让两到三行同时处于视口中。
+- *手机端。*取消粘性效果：图片先显示，文字放在下方。如果每个条目的图片都会切换，则将图片放在屏幕顶部 40% 区域内。
+- *常见失败。*滚动段过长，文字淡出后只剩固定图片（评审记录到手机端出现多个空白舞台）；直接在固定图片上放正文。
 
-**Inset frame that grows**
+**内嵌画框扩展**
 
-- *When.* Once per page, for the film or picture the page is about, as the move from type into
-  picture.
-- *Geometry.* The frame starts centred at 35–50% of the width (549×366, 710×480 and 864×540 in the
-  study) or as a 16px inset round a full screen, and grows to the full width and height over
-  720–2,700px of scroll. Any corner radius goes to 0 as it reaches the edges. A headline sits above it
-  before it starts; nothing else on the screen moves while it grows.
-- *Phone.* Start at full width inside the 16px margins and grow to a full-bleed portrait, or skip the
-  growth.
-- *Fails.* The growth is the only thing on screen for three scrolls; a loading spinner or a blank box
-  in the first frame (give it a poster, start loading before it enters); used twice.
+- *适用场景。*每页一次，用于页面主题影片或图片，作为从文字过渡到图像的动效。
+- *构图尺寸。*起始画框居中，占宽度的 35–50%（研究中的尺寸为 549×366、710×480 和 864×540），或以 16px 边距包围整屏；在 720–2,700px 滚动距离内扩展到全宽全高。画框到达边缘时，圆角半径应变为 0。扩展前上方放置标题；扩展期间屏幕上其他元素保持静止。
+- *手机端。*在 16px 边距内以全宽开始，扩展为全幅竖图；也可以省略扩展效果。
+- *常见失败。*连续三屏只有扩展动画；首帧显示加载器或空白框（应提供海报帧，并在元素进入视口前开始加载）；同页重复使用。
 
-**Uneven mosaic**
+**不规则拼贴**
 
-- *When.* A body of work, or one place seen several ways: five to twelve pictures.
-- *Geometry.* Two columns, or rows of three on a 24-column grid. Two or three picture widths (for
-  example 32%, 48% and 65% of the width, or 5, 7 and 12 columns), neighbours offset vertically by
-  120–190px, 130–450px between rows, one or two ratios, a caption under each.
-- *Phone.* One column alternating full width and about 70% width, or two columns of 120–180px tiles
-  that keep the offsets.
-- *Fails.* Random ratios with random offsets, which read as a stock dump. Captions in 9–12px mono with
-  index numbers, the award-site habit: here the caption is one line in the text face at body size, with
-  no number.
+- *适用场景。*展示一组作品，或从多个角度呈现同一地点：使用五到十二张图片。
+- *构图尺寸。*可用两栏，或在 24 列网格中每行放三张图。图片宽度选择两到三种（如页面宽度的 32%、48%、65%，或占 5、7、12 列）；相邻图片垂直错开 120–190px，行间距 130–450px；采用一到两种比例，每张图片下方放一条说明。
+- *手机端。*采用单列，图片在全宽和约 70% 宽度间交替；或使用两列 120–180px 方块，并保留错位关系。
+- *常见失败。*比例和错位毫无规律，看起来像直接堆放图库素材。使用 9–12px 等宽字体并带索引编号说明图片，是获奖网站的惯用做法；此处应改为正文大小的单行文字说明，不加编号。
 
-**Horizontal gallery**
+**横向画廊**
 
-- *When.* A set people browse in any order: products, rooms, events, a team.
-- *Geometry.* Cards 25–35% of the width (435×326 with 20px gaps at 1440: three in full and a fourth
-  cut by the edge), or a strip at one fixed height with mixed widths (576px tall in the study), or a
-  slider whose centre slide is about 73% of the width with 170–180px of each neighbour showing. Always
-  cut by the right edge so it reads as more. A marquee of pictures moves slowly: 60–120s per loop.
-- *Phone.* One card at 75–80% of the width (290–300px of 390) with the next one showing; swipe.
-- *Fails.* Arrows and no drag or swipe; a marquee of things people need to read; a carousel holding the
-  page's one important picture.
+- *适用场景。*展示访客可按任意顺序浏览的内容：产品、房间、活动或团队。
+- *构图尺寸。*卡片宽度占页面 25–35%（1440 宽度下为 435×326，间距 20px：完整显示三张，第四张从边缘露出一部分）；也可采用固定高度、宽度不一的图片条带（研究中的高度为 576px）；或让中央卡片占 73% 宽度，两侧各露出 170–180px 的邻卡。右边缘应始终裁切出部分内容，让访客知道后面还有更多。图片跑马灯缓慢移动，每轮持续 60–120 秒。
+- *手机端。*卡片占屏幕宽度 75–80%（390 宽度下约 290–300px），并露出下一张；通过滑动浏览。
+- *常见失败。*只有箭头但不支持拖动/滑动；让用户必须阅读的内容放进跑马灯；用轮播来展示页面唯一的重要图片。
 
-**Panel sliding over a held picture**
+**面板滑过固定图片**
 
-- *When.* A change of chapter: the picture holds, and the next section rises over it.
-- *Geometry.* The picture is sticky at 100vh; the next section's ground slides up over it at full width,
-  its top edge straight or shaped from the subject (the study has the arch of a building's windows).
-  Here it is a solid panel with square corners: no rounded sheet tops, no frosted glass.
-- *Phone.* Unchanged.
-- *Fails.* Decks of five or six cards whose earlier cards linger as slivers; stacking for its own sake.
+- *适用场景。*章节切换：图片保持固定，下一分区从上方滑入覆盖。
+- *构图尺寸。*图片以 100vh 高度粘性固定；下一分区的底色以全宽覆盖上来，顶边可为直线，或采用主题形状（研究中有分区顶边模仿建筑窗户拱形）。此处使用直角纯色面板：不要做圆角纸页顶边，也不要使用磨砂玻璃。
+- *手机端。*保持不变。
+- *常见失败。*堆叠五六张卡片，导致前面的卡片只剩细条；为了堆叠而堆叠。
 
-**Even grid**
+**均匀网格**
 
-- *When.* An archive only (layout.md §5): a shop range, the team, a menu, the full list of work.
-- *Geometry.* Two, three or four across, equal cells, 8–16px gaps, one ratio (4:5 is the commonest),
-  the caption under each picture.
-- *Phone.* Two across for products, one for work and people.
-- *Fails.* Three equal cards as "features". Cards with a dark gradient at the foot so the label can sit
-  on the picture, common in the study: here the label goes under the picture.
+- *适用场景。*仅用于档案类内容（layout.md §5）：商品系列、团队、菜单或完整作品列表。
+- *构图尺寸。*每行两、三或四张，单元格等宽，间距 8–16px，统一使用一种图片比例（最常见为 4:5），每张图片下方放说明。
+- *手机端。*商品使用两列；作品和人物使用单列。
+- *常见失败。*将三张等宽卡片当作“功能介绍”。在卡片底部叠加深色渐变以便把标签放在图片上——研究中常见这种做法；此处应将标签放在图片下方。
 
-**Index with hover preview**
+**悬停预览索引**
 
-- *When.* A list of eight or more projects or clients where the names matter as much as the pictures.
-- *Geometry.* Rows on a 45–80px pitch, names at 30–60px. One picture at a time, about a third of the
-  width at 16:9 or a portrait 300–450px tall, at a fixed place (the right half from the 50% line, or
-  the centre), swapped within 0.3s. A version that needs no mouse: the names scroll across a picture
-  fixed at the centre and the picture shows whichever name is crossing it. In the study the picture
-  sits on top of the names; here nothing lies on top of large type, so the names pass in front of it.
-- *Phone.* No hover. Give each row a thumbnail about 100px wide, or use the scroll version.
-- *Fails.* Pictures that never appear on a touch screen. Rows divided by hairlines, the award-site
-  habit: here rows are separated by space, and the active row by ink or a change of ground.
+- *适用场景。*列表包含八个或更多项目/客户，且名称与图片同样重要。
+- *构图尺寸。*行间距 45–80px，名称字号 30–60px。每次显示一张图片，宽度约为页面三分之一，比例 16:9；或显示高度为 300–450px 的竖图。图片固定在某个位置（从 50% 线开始的右半区或中央），并在 0.3s 内切换。无鼠标方案：名称从固定在中央的图片前滚过，图片展示当前经过的名称对应内容。研究中的图片会盖在名称上；此处禁止遮挡大字号文字，因此应让名称显示在图片前面。
+- *手机端。*没有悬停。每行配约 100px 宽缩略图，或使用滚动联动方案。
+- *常见失败。*触屏上不显示图片。用细线分隔列表行（获奖网站常见做法）；此处应以留白分隔各行，并通过文字色或底色变化标出当前行。
 
-**One picture on a field, or one small picture beside a statement**
+**色块上的单张图片，或陈述旁的小图**
 
-- *When.* A pause in the page: a single portrait or object. Or a small picture that gives a statement
-  a face.
-- *Geometry.* A single centred picture at 3:4 and 75% of the viewport height, on a ground taken from
-  the picture. Or a small picture 7–26% of the width (108–374px) beside, above or between the lines
-  of a 48–136px statement, aligned to one of its lines.
-- *Phone.* The picture above the statement at 60–100% of the width.
-- *Fails.* Used as the default for every picture: a picture with equal margins on all sides reads as
-  placed by default (section 5).
+- *适用场景。*作为页面中的停顿：放一张人像或物件图；也可在陈述旁放一张小图，让陈述具有具体形象。
+- *构图尺寸。*在取自图片的底色上居中放置一张比例为 3:4、高度为视口 75% 的图片。或在字号为 48–136px 的陈述旁边、上方或行间放一张宽度占 7–26%（108–374px）的小图，并与某一行对齐。
+- *手机端。*图片置于陈述上方，宽度占 60–100%。
+- *常见失败。*把它作为所有图片的默认布局：四边留白相同的图片会显得像默认摆放（第 5 节）。
 
-**Small pictures between words**
+**文字词语之间的小图**
 
-- *When.* A statement about the things themselves (materials, people, products), on a screen of its
-  own.
-- *Geometry.* Two to four chips in the statement, from the cap height to three-quarters of the type
-  size tall and one to one and a half times as wide (50×46px in a 60px line; 113×75px between the two
-  words of a 150px name), all from one shoot, square corners. Give them a width and height so the lines
-  do not jump while they load.
-- *Phone.* Keep them inline at the height of the text.
-- *Fails.* More than four; chips from different shoots; a chip that carries information the words do
-  not.
+- *适用场景。*单独占一屏，用陈述表达具体事物（材料、人物、产品）。
+- *构图尺寸。*在陈述中插入两到四张小图；高度从大写字母高度到字号的四分之三不等，宽度为高度的 1–1.5 倍（60px 字号的一行中可用 50×46px；150px 名称的两个词之间可用 113×75px）。所有图片来自同一次拍摄，使用直角。设置宽高，避免加载时文本行跳动。
+- *手机端。*保持图片与文字同行，并匹配文字高度。
+- *常见失败。*图片超过四张；混用不同拍摄风格；小图包含文字未表达的信息。
 
-**Picture inside or behind display type**
+**图片嵌入展示文字中或置于其后**
 
-- *When.* The object is the subject: a product, a building, a person.
-- *Geometry.* A small picture window sits inside a block of 150–200px display type and later opens
-  into the next screen; or the object stands behind the type, showing between and around the letters;
-  or it touches the edge of the word without covering a letter. In the study the object more often
-  stands in front and covers one or two letters, or a line of type runs behind a square picture; here
-  nothing lies on top of a headline (the inspector fails large text a fifth or more hidden), so the
-  type stays in front.
-- *Phone.* Keep it, with the type at about 15vw, and check the word still reads.
-- *Fails.* An object over the letters; type displaced or glitched by the picture.
+- *适用场景。*主题就是该对象：产品、建筑或人物。
+- *构图尺寸。*可以在 150–200px 展示文字中嵌入一个小图片窗口，之后再扩展至下一屏；也可以将对象置于文字后方，使其从字母间和周围露出；或让图片贴着词语边缘但不遮住字母。研究中的对象更常置于文字前并遮住一两个字母，或让文字行从方形图片后方穿过；本项目禁止遮挡标题（大号文字被遮挡五分之一或更多会被检查器判失败），因此文字应保持在前景。
+- *手机端。*保留该构图，文字字号约为 15vw，并检查词语仍然可读。
+- *常见失败。*对象压在字母上；图片导致文字移位或扭曲。
 
-**Cut-out object on a flat field**
+**纯色底上的抠图对象**
 
-- *When.* Products and objects. The highest mean score in the table, on 7 of the 36 top sites.
-- *Geometry.* The object at 35–60% of the width on a flat ground taken from its own colours, standing
-  on the bottom edge or running off one side, with the type behind or beside it.
-- *Phone.* The object at 80–90% of the width under the headline.
-- *Fails.* A render floating in a void with no ground; a drop shadow added to a cut-out (no resting
-  shadows here; keep a contact shadow only if it was photographed).
+- *适用场景。*产品和物件。此布局在表中平均分最高，36 个高分网站中有 7 个采用。
+- *构图尺寸。*对象宽度占 35–60%，放在从其自身色彩取样得到的纯色底上；对象底部贴齐画面底边或从一侧溢出，文字置于其后方或旁边。
+- *手机端。*对象放在标题下方，占宽度的 80–90%。
+- *常见失败。*渲染对象无依托地漂浮在空白背景上；为抠图额外添加投影（本项目不使用静止投影；仅可保留实拍时自带的接触阴影）。
 
-**Scattered collage**
+**散点拼贴**
 
-- *When.* Archives, ephemera, a festival of many small things. Sparingly: it is about as common on the
-  lowest pages as on the top ones.
-- *Geometry.* Six to sixteen pictures of 100–300px at a few sizes around a centred heading, never over
-  it.
-- *Phone.* Re-stack as overlapping pairs in one column.
-- *Fails.* Tilted prints and stickers with offset shadows, common in the study and not a treatment
-  here (section 6); pictures crossing the text.
+- *适用场景。*档案、短期资料，或包含许多小物件的节庆主题。谨慎使用：这种布局在最低分网站中的比例与高分网站相近。
+- *构图尺寸。*在居中标题周围散布六到十六张 100–300px 的图片，采用少数几种尺寸，不能遮挡标题。
+- *手机端。*改为单列，并将图片两两重叠堆叠。
+- *常见失败。*使用带偏移阴影的倾斜版画和贴纸（研究中常见，但不属于本项目允许的处理方式，见第 6 节）；图片压住文字。
 
-**Small card docked in a corner**
+**贴在角落的小卡片**
 
-- *When.* A standing pointer to the reel or to the next thing.
-- *Geometry.* About 216×144 to 240×140, 30–43px from the corner; one per page.
-- *Phone.* Drop it, or move it into the flow.
-- *Fails.* Content scrolling under it; a second one.
+- *适用场景。*作为影片卷轴或下一项内容的持续提示。
+- *构图尺寸。*约 216×144 至 240×140，距角落 30–43px；每页仅一个。
+- *手机端。*移除，或放回正常内容流中。
+- *常见失败。*滚动内容从卡片下方经过；页面出现第二个卡片。
 
-**3D gallery**
+**3D 画廊**
 
-- *What.* Pictures on a ring, sphere, helix or tunnel in a WebGL scene, turned by the wheel or by
-  dragging.
-- *In the study.* 12 sites, 4 of them among the 16 lowest; mean score 7.30 against 7.44, usability 5.9
-  against 6.35.
-- *Here.* Do not build one. Show the same pictures as an index with previews or a horizontal gallery.
+- *形式。*在 WebGL 场景中将图片排成圆环、球体、螺旋或隧道，并通过滚轮或拖动旋转。
+- *研究结果。*12 个网站使用，其中 4 个属于最低分的 16 个网站；平均分为 7.30，未使用时为 7.44；可用性得分为 5.9，对比 6.35。
+- *本项目规则。*不要构建此类画廊。将相同图片改为带预览的索引或横向画廊。
 
-### Footage
+### 视频
 
-**What the study measured.**
+**研究测量结果。**
 
-- Footage on 38 of 91 sites (42%): 18 of the 36 top sites, 19 of the 39 in the middle, 1 of the 16
-  lowest. A site with footage carries a median of three or four clips (middle half 1–8).
-- Footage covers at least half of the first screen on about a quarter of the sites, and is full-bleed
-  on nearly all of them.
-- Clips are short: median 10s, middle half 5–14s; 61% run 10s or less and 88% 20s or less.
-- Every decorative clip is muted, loops, plays inline and has no controls. The autoplay attribute is on
-  44% of clips; the rest are started by script, mostly as they come into view.
-- Only 31% of clips have a poster (13 of the 38 sites). The rest show a blank or grey box until they
-  play, and the panel recorded those as blank first paints. Here a poster is required (section 11).
-- Sources: 1920×1080 is the commonest, then 1280×720; tall clips at 450×800 or 540×960 for phones and
-  portrait tiles. Median source width 1,080px.
-- On the page: 16:9 41%, square 19%, portrait (4:5 to 9:16) 25%, 4:3 or 3:2 12%. Corners square on 75%
-  (the rest 8px or less, or 20–32px). `object-fit: cover` on 84%, contain on 16% (product strips, letterboxed
-  films).
+- 91 个网站中有 38 个包含影片（42%）：36 个高分网站中有 18 个，中间组 39 个中有 19 个，最低分组 16 个中有 1 个。含影片的网站，片段数量中位数为三到四段（中间 50% 为 1–8 段）。
+- 约四分之一的网站首屏至少一半被影片覆盖，且几乎都使用全幅影片。
+- 片段较短：时长中位数为 10s，中间 50% 为 5–14s；61% 不超过 10s，88% 不超过 20s。
+- 所有装饰性视频都静音、循环、内嵌播放且无控件。44% 的视频使用 autoplay 属性；其余由脚本启动，大多在进入视口时播放。
+- 只有 31% 的视频带海报帧（38 个网站中有 13 个）。其他视频播放前显示空白或灰色框，评审组将其记为首帧空白缺陷。本项目要求每段视频都带海报帧（第 11 节）。
+- 来源视频最常见分辨率为 1920×1080，其次为 1280×720；手机或竖向卡片素材常见竖视频尺寸为 450×800 或 540×960。来源视频宽度中位数为 1,080px。
+- 页面中的视频比例：16:9 占 41%，正方形 19%，竖向（4:5 至 9:16）25%，4:3 或 3:2 占 12%。75% 使用直角，其余使用 8px 或更小圆角，或 20–32px 圆角。84% 使用 `object-fit: cover`，16% 使用 contain（如产品条带、加黑边影片）。
 
-**Where it goes.**
+**放置位置。**
 
-- **Hero background:** full-bleed, cover, often oversized by 1–25% so a drift or zoom never shows an
-  edge. Either one slow take or a montage cutting every second or two.
-- **Inline, as a picture:** in splits, tiles and cards, at about a third of the width (median 33%,
-  middle half 24–45%); a third of these clips are under a quarter of the width and fewer than one in
-  ten is full width. Slow, near-still subjects (water, skin, light, a turning object) read as living
-  photographs and sit well among stills.
-- **The frame that grows** (above), for a reel.
-- **A docked card** (above): one small clip in a corner.
-- **On hover:** only two or three sites play clips on hover, all of them in an index or list. Nothing
-  that matters should play on hover only; phones have no hover.
-- **Full films:** about ten sites offer a full film behind a play button that opens a player with
-  controls. None autoplays it.
-- **Sound:** six sites offer sound behind a toggle; no clip starts with sound.
+- **主视觉背景：**使用全幅裁切，通常放大 1–25%，确保漂移或缩放时边缘不会露出。可使用单个慢镜头，也可每一两秒切换一个画面组成蒙太奇。
+- **内嵌影片：**放入分栏、方块和卡片中，宽度约为页面三分之一（中位数 33%，中间 50% 为 24–45%）；三分之一小于页面宽度的四分之一，少于十分之一铺满全宽。缓慢、近乎静止的主体（水、皮肤、光线、旋转物体）看起来像动态照片，适合与静态图片搭配。
+- **扩展画框**（见上文）：用于视频卷轴。
+- **角落卡片**（见上文）：将一个小视频固定在角落。
+- **悬停播放：**只有两三个网站在悬停时播放视频，且都位于索引或列表中。重要内容不得只在悬停时播放；手机没有悬停操作。
+- **完整影片：**约十个网站在播放按钮后放完整影片，并打开带控件的播放器。没有网站自动播放完整影片。
+- **声音：**六个网站提供声音开关；没有视频默认带声音播放。
 
-**How text sits on it.**
+**文字如何叠放。**
 
-- Of about 30 sites with a full-bleed picture or film behind text on the first screen, about 14 set the
-  type straight on it and rely on the footage being graded dark where the type sits; about 10 dim it
-  (to half brightness, under a 30–40% dark layer, or with a dark fade along the bottom 180–590px);
-  about 6 keep the text off the picture, above it or on a solid card.
-- What goes on footage in the study is the name or a headline at 47–136px and one short line, docked
-  bottom-left or centred. Where body text at 11–14px went on footage or a busy photograph, the panel
-  named it as a fault, on top-scored sites too.
-- Here: one headline, one line and one action on footage at most, and never body text. Check contrast
-  where the type sits across the whole loop, not only on the poster; if any frame drops below 4.5:1
-  (3:1 for type of 24px and up), use the scrim in section 6 or a solid band.
+ - 首屏文字叠在全幅图片或影片上的网站约有 30 个，其中约 14 个直接叠字，并依靠调暗文字下方的影像；约 10 个会整体调暗（降至半亮度、覆盖 30–40% 深色层，或在底部 180–590px 区域渐暗）；约 6 个将文字移到图片之外、放在图片上方或纯色卡片中。
+- 研究中叠在影片上的内容通常是名称或 47–136px 的标题，以及一行短句，贴在左下角或居中。若在影片或复杂照片上放置 11–14px 正文，评审组会指出这是缺陷，即使高分网站也不例外。
+- 本项目规则：影片上最多放一个标题、一行文字和一个操作，绝不放正文。应检查整个循环中文字所在位置的对比度，而非只看海报帧；若任一帧低于 4.5:1（24px 及以上文字为 3:1），使用第 6 节的遮罩或纯色带。
 
-**On the phone.** Footage re-crops to a full-screen portrait (a separate tall source, or
-`object-position` on the subject); inset frames go full-bleed. One site in the study adds a 40% scrim
-on the phone only, where the type covers more of the picture.
+**手机端。**影片重新裁切为全屏竖图（使用单独的竖版素材，或通过 `object-position` 定位主体）；内嵌画框改为全幅。研究中有一个网站仅在手机端增加 40% 遮罩，因为手机文字覆盖的图片面积更大。
 
-### Crops and treatment
+### 裁切与处理
 
-- **Ratios.** Of 1,356 pictures and clips measured: 4:5 21%, 16:9 19%, 1:1 16%, 16:10 10%, 3:2 7%, 2:3
-  5%, 4:3 5%, 5:4 4%, 3:4 3%, wider than 2:1 6%, 9:16 or taller 3%. Landscape 52%, portrait 33%,
-  square 15%.
-- **Two ratios do most of the work.** On sites with four pictures or more, the two commonest ratios
-  hold 76% of the pictures. The others (five ratios in all at the median) are exceptions with a reason:
-  one tall portrait in a run of landscapes, one wide band.
-- **Square corners** on 94% of pictures; 62 of the 68 sites with pictures in the page keep at least 80%
-  of them square. Where corners are rounded, it is 5px or less on two-thirds of them, or 20–32px on
-  card interfaces, one value per site.
-- **Cover.** `object-fit: cover` on 78%, contain on 10% (a product on a tile, a letterboxed film).
-- **Untouched.** CSS filters touch pictures on only 9 sites, mostly for hover states. A handful use
-  black-and-white photography as a set; two multiply scanned paper onto the ground. Several keep the
-  interface black, white and grey and let the photographs carry all the colour.
-- **Common in the study, not treatments here** (section 6): a fixed grain layer over the whole page
-  (about a third of the sites), duotone or tinted photographs, blurred copies behind a picture as a
-  glow, tilted prints and stickers with offset shadows.
-- **Oversize only by the distance it moves.** 22 sites move pictures with the scroll, oversizing them by
-  1–25%. Oversize by the travel and no more, on one picture per screen.
-- **Resolution.** The study serves pictures at a median 1.9 times their CSS width, but 17% are served
-  smaller than they are shown and full-width pictures at a median of only 1,440px. Here: twice the CSS
-  width, capped at about 2,400px (section 4).
+ - **比例。**共测量 1,356 张图片和影片：4:5 占 21%，16:9 占 19%，1:1 占 16%，16:10 占 10%，3:2 占 7%，2:3 占 5%，4:3 占 5%，5:4 占 4%，3:4 占 3%，宽于 2:1 占 6%，9:16 或更竖长占 3%。横向 52%，纵向 33%，正方形 15%。
+- **两种比例承担大部分需求。**在至少有四张图片的网站中，最常见的两种比例覆盖了 76% 的图片。其他比例（网站中位数总共使用五种）应作为有理由的例外：例如一组横图中插入一张高竖图，或添加一条宽幅图片带。
+- **94% 的图片使用直角；**68 个页面含图片的网站中，有 62 个至少 80% 的图片为直角。使用圆角时，三分之二的网站半径不超过 5px；卡片界面使用 20–32px，且每个网站统一为一个数值。
+- **裁切填充。**78% 使用 `object-fit: cover`，10% 使用 contain（如方块中的产品、加黑边影片）。
+- **不做处理。**仅 9 个网站对图片使用 CSS 滤镜，主要用于悬停状态。少数网站将整组照片转为黑白；两个网站将扫描纸张正片叠底到背景上。还有一些网站保持界面黑白灰，让照片承担所有色彩。
+- **研究中常见，但本项目不采用**（第 6 节）：覆盖全页的固定颗粒层（约三分之一网站使用）、双色调或染色照片、在图片后方模糊复制图像制造光晕、带偏移阴影的倾斜版画和贴纸。
+- **图片只按移动距离放大。**22 个网站将图片与滚动关联，并放大 1–25%。按移动距离放大即可，每屏仅对一张图片使用此效果。
+- **分辨率。**研究中图片服务尺寸中位数为 CSS 显示宽度的 1.9 倍，但 17% 的图片实际尺寸小于显示尺寸；全宽图片的源图宽度中位数仅为 1,440px。本项目使用 CSS 宽度的两倍，最大约 2,400px（第 4 节）。
 
-### Text over pictures
+### 图片上的文字
 
-- In the study, text sits on pictures often and is checked rarely: about 28 notes record text set
-  straight on a picture with no scrim, and the faults of 16 sites include text lost over pictures: 8–14px
-  labels and body over photographs, and navigation in a difference blend or with no backing passing
-  over them.
-- Where it works, the text is display size and sits over the calm part (sky, a dark wall, the shadow
-  side), docked in a corner or along one edge. Two other forms in the study: a solid card in the
-  ground colour inset over the photograph and carrying the heading, and text on the white of a picture
-  that fades into the page.
-- Here: on a picture put only display text, one short line and one action. Body text, captions and
-  labels go beside or under it. Measure contrast at the text's own position (4.5:1, or 3:1 for 24px and
-  up). If it fails, move the text to a calmer part, put it on a solid card in the ground colour, or use
-  the scrim in section 6. A fixed navigation that passes over pictures gets a solid band, or hides
-  while scrolling down.
+ - 研究中的文字经常叠在图片上，但很少检查对比度：约 28 条记录提到未加遮罩的图片文字；16 个网站的缺陷记录包括图片上的文字难以辨认：照片上放 8–14px 标签和正文，以及采用差异混合模式或没有背景的导航压在图片上方。
+- 适合叠字的情况是：文字使用展示字号，放在天空、深色墙面或阴影面等平静区域，并贴在角落或边缘。研究中还出现两种方式：将标题放在叠于照片上的底色卡片内；或将文字放在逐渐融入页面的白色图片区域上。
+- 本项目规则：图片上只放展示文字、一行短句和一个操作。正文、图注和标签放在图片旁边或下方。按文字实际位置测量对比度（4.5:1；24px 及以上为 3:1）。未达标时，将文字移至更平静的区域、放进底色卡片，或使用第 6 节的遮罩。固定导航经过图片时应添加纯色条带，或向下滚动时隐藏导航。
 
-### Rules for a generator
+### 生成器规则
 
-1. **About a third of the page is picture.** Across the scrolled screens, pictures fill 30–40% of the
-   area, and at least one screen in four carries no picture (top sites: 30% and 28%).
-2. **A picture leads its screen or stays small.** A leading picture takes at least 60% of its screen;
-   an accent stays under 10% of it. Avoid screen after screen of pictures at 20–40%: in the study 42% of
-   screens are 0% and 19% are 90% or more.
-3. **Three to five placements per page,** and no two neighbouring sections with the same one. Sites
-   with two or fewer average 7.31, sites with three or more about 7.5.
-4. **Six to twelve pictures, never fewer than four.** Study median 7; top sites 4–27; lowest 2.
-5. **Two ratios for at least 75% of the pictures** (76% in the study), a third only for a deliberate
-   exception. Defaults: 4:5 for portraits, 16:9 or 3:2 for landscapes.
-6. **Square corners on every picture** (94% in the study). If the direction rounds them, one radius of
-   4px for every picture and clip.
-7. **Split pictures take 42–50% of the width, or two-thirds,** at the full height of the section and
-   touching the viewport on their outer side; the text starts on the 50% line. On the phone the
-   picture goes first, full width.
-8. **Full-bleed bands are 100% wide and 100–150vh tall,** one every three or four screens, oversized by
-   10% at most for parallax, with text only in one corner at least 32px in. On the phone, re-crop to a
-   full-screen portrait.
-9. **One inset frame that grows per page,** from 35–50% of the width to the full screen over
-   720–2,700px of scroll, with nothing else moving on that screen.
-10. **Horizontal galleries show three cards and a cut fourth:** cards 25–35% of the width with 16–20px
-    gaps; on the phone one card at 75–80% of the width with the next one showing.
-11. **One moving picture per screen.** Clips of 5–15s (median 10s), muted, looped, inline, with a
-    poster, paused out of view; a hero source of 1920×1080 under 10MB, inline clips at 1280×720 or
-    smaller under 5MB.
-12. **Only display text on a picture:** a headline, one line and one action at most, with contrast
-    measured at the text's position across the whole loop. Body text, 16px or more, goes beside or
-    under the picture, never on it.
+1. **图片约占页面三分之一。**统计滚动过程中的各屏，图片区域占 30–40%；至少四分之一的屏幕完全不放图片（高分网站分别为 30% 和 28%）。
+2. **图片要么主导屏幕，要么保持较小。**作为主图时至少占屏幕 60%；作为点缀时低于 10%。避免连续多屏都放占比 20–40% 的图片：研究中 42% 的屏幕图片占比为 0%，19% 的屏幕达到 90% 或更高。
+3. **每页使用三到五种图片位置，**相邻分区不要重复同一种。使用两种或更少的网站平均分为 7.31，使用三种或更多的约为 7.5。
+4. **图片六到十二张，且绝不少于四张。**研究中位数为 7；高分网站为 4–27 张，最低分网站为 2 张。
+5. **至少 75% 的图片只使用两种比例**（研究中为 76%）；第三种仅用于有意设计的例外。默认人像使用 4:5，风景使用 16:9 或 3:2。
+6. **所有图片都用直角**（研究中占 94%）。设计方向要求圆角时，所有图片和视频统一使用 4px 圆角。
+7. **分栏图片占宽度 42–50% 或三分之二，**高度铺满分区，外侧贴近视口边缘；文字从 50% 位置开始。手机端图片先全宽显示。
+8. **全幅图片带宽度 100%，高度 100–150vh，**每三到四屏出现一次；视差放大最多 10%，文字只放在距某一角至少 32px 的位置。手机端重新裁切为全屏竖图。
+9. **每页最多一个可扩展的内嵌画框，**从宽度的 35–50% 扩展至全屏，滚动距离为 720–2,700px；扩展期间该屏其他元素不动。
+10. **横向画廊完整显示三张卡片，并裁切露出第四张：**卡片宽度占 25–35%，间距 16–20px；手机端一张卡片占宽度 75–80%，并露出下一张。
+11. **每屏只允许一张动态图片。**片段时长 5–15s（中位数 10s），静音、循环、内嵌播放、带海报帧，并在滚出视口时暂停；主视觉视频源为 1920×1080 且小于 10MB，内嵌视频为 1280×720 或更小且小于 5MB。
+12. **图片上只放展示文字：**最多一个标题、一行短句和一个操作；在整个视频循环中按文字位置测量对比度。16px 及以上正文放在图片旁边或下方，绝不要叠在图片上。

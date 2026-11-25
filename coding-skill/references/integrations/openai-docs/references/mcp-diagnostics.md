@@ -1,27 +1,27 @@
-# Local documentation MCP setup and diagnostics
+# 本地文档 MCP 配置与诊断
 
-Use this route only when the user explicitly asks to configure or troubleshoot the official OpenAI documentation MCP server in a supported **local Codex client**. A missing documentation tool during an ordinary documentation request is not a setup request: answer with the root skill's official-domain web fallback without installation, sandbox escalation, configuration changes, or restart.
+仅当用户明确要求在受支持的**本地 Codex 客户端**中配置或排查 OpenAI 官方文档 MCP 服务器时，才使用此流程。普通文档请求中缺少文档工具，不代表用户要求配置工具：应使用根技能中的官方域名网页搜索备用方案作答，不要安装工具、申请沙盒权限、修改配置或重启。
 
-## Verify the supported local setup
+## 核实受支持的本地配置
 
-1. Search and fetch current official Codex MCP setup documentation when those tools are callable. Otherwise, search and fetch the relevant official OpenAI documentation directly.
-2. Confirm the documented endpoint is `https://developers.openai.com/mcp` and verify the supported command or configuration against that current documentation before recommending it.
-3. When the current documentation supports it, the local Codex CLI setup is:
+1. 如果可以调用相应工具，搜索并获取当前官方 Codex MCP 配置文档；否则直接搜索并获取相关 OpenAI 官方文档。
+2. 确认文档规定的端点为 `https://developers.openai.com/mcp`，并在推荐前根据当前文档核实受支持的命令或配置。
+3. 当前文档支持时，可按以下方式配置本地 Codex CLI：
 
    ```sh
    codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp
    ```
 
-   The equivalent documented configuration is:
+   对应的文档配置为：
 
    ```toml
    [mcp_servers.openaiDeveloperDocs]
    url = "https://developers.openai.com/mcp"
    ```
 
-4. Check the supported local client's MCP listing or configuration, its enabled state, relevant workspace/admin policy, and any documented authentication requirement. Verify success from the actual command result, configuration, or a callable documentation-tool search/fetch; never claim installation or access without evidence.
-5. Recommend a local-client restart or new local session only when current official documentation or observed client behavior requires it. Clearly identify which local client must refresh.
+4. 检查受支持的本地客户端中的 MCP 列表或配置、启用状态、相关工作区或管理员策略，以及文档规定的身份验证要求。根据实际命令结果、配置，或可调用的文档搜索/获取工具来验证是否成功；没有证据时，绝不能声称已安装或可访问。
+5. 只有当前官方文档或已观察到的客户端行为明确要求时，才建议重启本地客户端或新建本地会话。明确说明需要刷新的本地客户端。
 
-A skill dependency declaration, configured server, or local-client setup does not make a tool callable in an already running session. In particular, editing a hosted container's local configuration cannot install a tool into the host or model's current tool inventory. Never claim a local command installed the server into a current hosted session.
+声明技能依赖、配置服务器或设置本地客户端，都不会让正在运行的会话自动获得该工具。尤其是，修改托管容器的本地配置，无法将工具安装到主机或模型当前的工具列表中。绝不能声称本地命令已将服务器安装到当前托管会话中。
 
-Only perform a local installation or configuration change when the user explicitly authorizes that change. Never request sandbox escalation, edit hosted configuration, install a dependency, or ask the user to restart a hosted session merely to answer an ordinary documentation question.
+只有用户明确授权后，才能执行本地安装或配置变更。回答普通文档问题时，绝不能申请沙盒权限、修改托管配置、安装依赖，或要求用户重启托管会话。

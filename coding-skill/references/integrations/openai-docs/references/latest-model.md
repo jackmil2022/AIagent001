@@ -1,15 +1,15 @@
-# Latest model fallback
+# 最新模型备用参考
 
-This is a compact, non-authoritative fallback, not a source for current availability, prices, aliases, or defaults. First search for and fetch current official model guidance at `https://developers.openai.com/api/docs/guides/latest-model` and the relevant official model page. The fetched official documentation wins if this snapshot has drifted. Disclose any use of this fallback.
+本文件是精简、非权威的备用参考，不能用来确认当前可用性、价格、别名或默认值。先搜索并获取 `https://developers.openai.com/api/docs/guides/latest-model` 上的当前官方模型指南及相关官方模型页面。如果本快照已过时，以获取到的官方文档为准。使用此备用参考时应明确说明。
 
-## Source model descriptions
+## 来源中的模型说明
 
-| Model ID | Official source description |
+| 模型 ID | 官方来源描述 |
 | --- | --- |
 | `gpt-6-astra` | For the most demanding reasoning, coding, and professional work. |
 | `gpt-6.1-sol` | Near-Astra performance for complex work at a lower cost. |
 | `gpt-6-luna` | Strong performance for focused, high-volume tasks. |
 
-Use `https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#migration-quickstart` for an actual GPT-6 migration and `https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#prompting-best-practices` for requested GPT-6 prompting. Open and read the relevant page before recommending a request shape, reasoning setting, endpoint, tool behavior, or migration.
+实际迁移 GPT-6 时，使用 `https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#migration-quickstart`；用户要求 GPT-6 提示建议时，使用 `https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#prompting-best-practices`。推荐请求结构、推理设置、端点、工具行为或迁移方案前，应先打开并阅读相关页面。
 
-Verify GPT-6 Pro against current official Responses and model documentation before describing model IDs, reasoning modes, request parameters, or account availability; do not invent a separate `gpt-6-pro` model slug.
+说明模型 ID、推理模式、请求参数或账户可用性前，应根据当前 Responses API 和模型官方文档核实 GPT-6 Pro；不要虚构单独的 `gpt-6-pro` 模型 slug。

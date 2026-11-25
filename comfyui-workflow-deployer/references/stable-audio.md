@@ -1,8 +1,8 @@
-# Stable Audio Open workflow reference
+# Stable Audio Open 工作流参考
 
-This reference captures the dependency and API shape verified for ComfyUI's built-in Stable Audio nodes. It is intentionally narrow; query the live instance for current node schemas before using it.
+本参考记录已针对 ComfyUI 内置 Stable Audio 节点核实的依赖关系和 API 结构。范围有意保持精简；使用前应查询运行实例，确认当前节点架构。
 
-## Required graph
+## 必需的工作流图
 
 ```text
 CheckpointLoaderSimple (MODEL, VAE)
@@ -20,30 +20,30 @@ positive/negative text encoders
   -> SaveAudio
 ```
 
-The Stable Audio checkpoint may not expose a usable CLIP output. The standalone T5 loader is required for text conditioning. Confirm the live instance with:
+Stable Audio 检查点可能不会提供可用的 CLIP 输出。文本条件输入必须使用独立的 T5 加载器。通过以下请求确认运行实例：
 
 ```text
 GET /object_info/CLIPLoader
 ```
 
-The `clip_name` list must contain the installed T5 filename and `type` must include `stable_audio`.
+`clip_name` 列表必须包含已安装的 T5 文件名，且 `type` 必须包含 `stable_audio`。
 
-## Dynamic API contract
+## 动态 API 约定
 
-Keep the graph fixed and replace these values per request:
+保持工作流图不变，按请求替换以下值：
 
 | Field | Typical node input | Meaning |
 |---|---|---|
-| `prompt` | positive `CLIPTextEncode.text` | Sound description |
-| `negative_prompt` | negative `CLIPTextEncode.text` | Unwanted content |
-| `duration` | `ConditioningStableAudio.seconds_total` and `EmptyLatentAudio.seconds` | Audio length in seconds |
-| `seed` | `KSampler.seed` | Reproducibility |
-| `steps` | `KSampler.steps` | Quality/speed tradeoff |
-| `filename` | `SaveAudio.filename_prefix` | Output prefix |
+| `prompt` | 正向 `CLIPTextEncode.text` | 声音描述 |
+| `negative_prompt` | 负向 `CLIPTextEncode.text` | 不需要的内容 |
+| `duration` | `ConditioningStableAudio.seconds_total` 和 `EmptyLatentAudio.seconds` | 音频时长（秒） |
+| `seed` | `KSampler.seed` | 可复现性 |
+| `steps` | `KSampler.steps` | 质量与速度的权衡 |
+| `filename` | `SaveAudio.filename_prefix` | 输出文件名前缀 |
 
-For a list of effects, send the same API graph once per item. Do not add a node per possible effect or per possible reference count.
+对于音效列表，每个条目都提交一次相同的 API 工作流图。不要为每种可能的音效或参考数量添加节点。
 
-## Recommended short-effect settings
+## 短音效推荐设置
 
 ```json
 {
@@ -55,14 +55,14 @@ For a list of effects, send the same API graph once per item. Do not add a node 
 }
 ```
 
-Use 15-20 steps for fast batch generation, 25-30 for a quality batch, and higher values only after a measured quality check. Prefer `dpmpp_2m` for the default speed profile. The duration controls audio length; steps control denoising iterations. Benchmark `dpmpp_2m_sde` before enabling it: it can be dramatically slower on Stable Audio even when the graph is otherwise identical.
+快速批量生成使用 15-20 步，质量优先的批次使用 25-30 步；只有经过质量测试后才使用更高步数。默认速度配置优先选用 `dpmpp_2m`。duration 控制音频长度，steps 控制去噪迭代次数。启用 `dpmpp_2m_sde` 前先做基准测试：即使工作流图其余部分完全相同，它在 Stable Audio 上也可能慢很多。
 
-## Verification sequence
+## 验证步骤
 
-1. Submit one 3-6 second effect with `/prompt`.
-2. Require `node_errors: {}` in the response.
-3. Poll `/queue` while running.
-4. Poll `/history/{prompt_id}` until `status.completed` is true.
-5. Confirm `SaveAudio` output and the actual WAV path under the configured ComfyUI output directory.
+1. 使用 `/prompt` 提交一个 3-6 秒的音效。
+2. 确认响应中 `node_errors: {}`。
+3. 运行期间轮询 `/queue`。
+4. 持续轮询 `/history/{prompt_id}`，直到 `status.completed` 为 true。
+5. 确认 `SaveAudio` 输出及配置的 ComfyUI 输出目录下实际生成的 WAV 路径。
 
-Do not report success from a prompt ID alone.
+不能仅凭 prompt ID 就报告成功。

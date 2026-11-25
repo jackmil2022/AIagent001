@@ -1,30 +1,30 @@
 ---
 name: dmux-workflows
-description: Multi-agent orchestration using dmux (tmux pane manager for AI agents). Patterns for parallel agent workflows across Claude Code, Codex, OpenCode, and other harnesses. Use when running multiple agent sessions in parallel or coordinating multi-agent development workflows.
+description: 使用 dmux（AI Agent 的 tmux 窗格管理器）编排多 Agent。涵盖 Claude Code、Codex、OpenCode 和其他框架的并行 Agent 工作流模式。并行运行多个 Agent 会话或协调多 Agent 开发工作流时使用。
 origin: ECC
 ---
 
-# dmux Workflows
+# dmux 工作流
 
-Orchestrate parallel AI agent sessions using dmux, a tmux pane manager for agent harnesses.
+使用 dmux（Agent 框架的 tmux 窗格管理器）编排并行 AI Agent 会话。
 
-## When to Activate
+## 适用场景
 
-- Running multiple agent sessions in parallel
-- Coordinating work across Claude Code, Codex, and other harnesses
-- Complex tasks that benefit from divide-and-conquer parallelism
-- User says "run in parallel", "split this work", "use dmux", or "multi-agent"
+- 并行运行多个 Agent 会话。
+- 协调 Claude Code、Codex 和其他框架之间的工作。
+- 适合分而治之并行处理的复杂任务。
+- 用户说“并行运行”“拆分这项工作”“使用 dmux”或“多 Agent”。
 
-## What is dmux
+## 什么是 dmux
 
-dmux is a tmux-based orchestration tool that manages AI agent panes:
-- Press `n` to create a new pane with a prompt
-- Press `m` to merge pane output back to the main session
-- Supports: Claude Code, Codex, OpenCode, Cline, Gemini, Qwen
+dmux 是基于 tmux 的编排工具，用于管理 AI Agent 窗格：
+- 按 `n` 创建新窗格并输入提示。
+- 按 `m` 将窗格输出合并回主会话。
+- 支持：Claude Code、Codex、OpenCode、Cline、Gemini、Qwen。
 
-**Install:** `npm install -g dmux` or see [github.com/standardagents/dmux](https://github.com/standardagents/dmux)
+**安装：**运行 `npm install -g dmux`，或参见 [github.com/standardagents/dmux](https://github.com/standardagents/dmux)。
 
-## Quick Start
+## 快速开始
 
 ```bash
 # Start dmux session
@@ -39,11 +39,11 @@ dmux
 # Press 'm' to merge results back
 ```
 
-## Workflow Patterns
+## 工作流模式
 
-### Pattern 1: Research + Implement
+### 模式 1：调研 + 实现
 
-Split research and implementation into parallel tracks:
+将调研和实现拆分为并行任务：
 
 ```
 Pane 1 (Research): "Research best practices for rate limiting in Node.js.
@@ -56,9 +56,9 @@ Pane 2 (Implement): "Implement rate limiting middleware for our Express API.
 # After Pane 1 completes, merge findings into Pane 2's context
 ```
 
-### Pattern 2: Multi-File Feature
+### 模式 2：多文件功能
 
-Parallelize work across independent files:
+在互不依赖的文件间并行工作：
 
 ```
 Pane 1: "Create the database schema and migrations for the billing feature"
@@ -68,9 +68,9 @@ Pane 3: "Create the billing dashboard UI components"
 # Merge all, then do integration in main pane
 ```
 
-### Pattern 3: Test + Fix Loop
+### 模式 3：测试 + 修复循环
 
-Run tests in one pane, fix in another:
+在一个窗格运行测试，在另一个窗格修复：
 
 ```
 Pane 1 (Watcher): "Run the test suite in watch mode. When tests fail,
@@ -79,9 +79,9 @@ Pane 1 (Watcher): "Run the test suite in watch mode. When tests fail,
 Pane 2 (Fixer): "Fix failing tests based on the error output from pane 1"
 ```
 
-### Pattern 4: Cross-Harness
+### 模式 4：跨框架协作
 
-Use different AI tools for different tasks:
+针对不同任务使用不同 AI 工具：
 
 ```
 Pane 1 (Claude Code): "Review the security of the auth module"
@@ -89,9 +89,9 @@ Pane 2 (Codex): "Refactor the utility functions for performance"
 Pane 3 (Claude Code): "Write E2E tests for the checkout flow"
 ```
 
-### Pattern 5: Code Review Pipeline
+### 模式 5：代码评审流水线
 
-Parallel review perspectives:
+并行执行多个评审视角：
 
 ```
 Pane 1: "Review src/api/ for security vulnerabilities"
@@ -101,15 +101,15 @@ Pane 3: "Review src/api/ for test coverage gaps"
 # Merge all reviews into a single report
 ```
 
-## Best Practices
+## 最佳实践
 
-1. **Independent tasks only.** Don't parallelize tasks that depend on each other's output.
-2. **Clear boundaries.** Each pane should work on distinct files or concerns.
-3. **Merge strategically.** Review pane output before merging to avoid conflicts.
-4. **Use git worktrees.** For file-conflict-prone work, use separate worktrees per pane.
-5. **Resource awareness.** Each pane uses API tokens — keep total panes under 5-6.
+1. **只并行独立任务。**不要并行拆分那些依赖彼此输出的任务。
+2. **明确边界。**每个窗格负责不同的文件或关注点。
+3. **有策略地合并。**先检查窗格输出再合并，避免冲突。
+4. **使用 git worktrees。**容易发生文件冲突时，每个窗格使用独立 worktree。
+5. **注意资源消耗。**每个窗格都会使用 API Token；总窗格数控制在 5-6 个以内。
 
-## Git Worktree Integration
+## 集成 Git Worktree
 
 For tasks that touch overlapping files:
 
@@ -127,18 +127,18 @@ git merge feat/auth
 git merge feat/billing
 ```
 
-## Complementary Tools
+## 配套工具
 
-| Tool | What It Does | When to Use |
+| 工具 | 功能 | 适用场景 |
 |------|-------------|-------------|
 | **dmux** | tmux pane management for agents | Parallel agent sessions |
 | **Superset** | Terminal IDE for 10+ parallel agents | Large-scale orchestration |
 | **Claude Code Task tool** | In-process subagent spawning | Programmatic parallelism within a session |
 | **Codex multi-agent** | Built-in agent roles | Codex-specific parallel work |
 
-## Troubleshooting
+## 故障排查
 
-- **Pane not responding:** Check if the agent session is waiting for input. Use `m` to read output.
-- **Merge conflicts:** Use git worktrees to isolate file changes per pane.
-- **High token usage:** Reduce number of parallel panes. Each pane is a full agent session.
-- **tmux not found:** Install with `brew install tmux` (macOS) or `apt install tmux` (Linux).
+- **窗格无响应：**检查 Agent 会话是否在等待输入。按 `m` 查看输出。
+- **合并冲突：**使用 git worktrees 隔离各窗格的文件变更。
+- **Token 用量过高：**减少并行窗格数量。每个窗格都是完整的 Agent 会话。
+- **找不到 tmux：**macOS 使用 `brew install tmux` 安装；Linux 使用 `apt install tmux`。

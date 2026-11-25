@@ -1,25 +1,25 @@
-# Official documentation, API references, and ChatGPT Work
+# 官方文档、API 参考与 ChatGPT Work
 
-Use this route for OpenAI product or API documentation, examples, citations, ChatGPT Work, learning content, mixed Chat/Work/Codex comparisons, and narrow Codex product documentation. Follow the root skill's official-source order and credential boundary.
+OpenAI 产品或 API 文档、示例、引用、ChatGPT Work、学习内容、Chat/Work/Codex 混合比较，以及范围明确的 Codex 产品文档问题，均使用此流程。遵循根技能规定的官方来源顺序和凭据边界。
 
-An explicit OpenAI documentation question stays documentation-first even when embedded in a broader repository, Promptfoo, agent-evaluation, `PLANS.md`, frontend, tool-use, image, Realtime API, SDK installation, or streaming-debugging task. Search the exact requested official documentation and open or fetch its relevant page before inspecting local files, drafting a plan, running evals, reading bundled references, or invoking the Codex manual. Then use the fetched official source to complete the requested work.
+即使 OpenAI 文档问题包含在更广泛的仓库、Promptfoo、Agent 评测、`PLANS.md`、前端、工具调用、图像、Realtime API、SDK 安装或流式调试任务中，也应优先查阅文档。先搜索用户指定的确切官方文档，并打开或获取相关页面，再检查本地文件、拟定计划、运行评测、阅读打包参考或调用 Codex 手册。之后使用获取的官方来源完成任务。
 
-## Find the smallest useful source
+## 查找最精简的有效来源
 
-1. Search the exact topic with a specific, title-like query containing 2-6 essential terms. Prefer an already-available direct official documentation search and page-retrieval capability; search, then fetch or open the best page or section. Otherwise, immediately use official-domain web search and actually open or fetch the result.
-2. If the results are noisy, narrow the query. When a plausible official documentation URL is available, open or fetch the page instead of relying on search snippets. Use an already available documentation index only when there is no clear search query.
-3. For API schemas, required fields, parameters, or endpoint shapes, use an already available OpenAPI or specification capability when it directly resolves the question. Otherwise verify the shape against the fetched official API guide or reference.
-4. Cite the exact official page supporting each consequential claim. Keep examples minimal, paraphrase instead of quoting at length, and state when official sources do not establish a capability, parameter, price, or availability.
+1. 使用包含 2-6 个关键术语、具体且类似标题的查询词搜索准确主题。优先使用已可用的官方文档搜索与页面获取功能；先搜索，再获取或打开最相关的页面或章节。否则立即使用官方域名网页搜索，并实际打开或获取结果。
+2. 如果结果太杂，就缩小查询范围。若已有可能匹配的官方文档 URL，应直接打开或获取页面，不要只依赖搜索摘要。只有在无法明确构造查询词时，才使用已有文档索引。
+3. 对于 API 架构、必填字段、参数或端点结构，若已有 OpenAPI 或规范查询功能可直接回答问题，就使用该功能；否则根据已获取的官方 API 指南或参考文档核实结构。
+4. 对每项重要结论，引用准确的官方页面。示例从简，改用转述而非长篇引用；若官方来源未能证实某项功能、参数、价格或可用性，应明确说明。
 
-Preserve an explicitly requested model in the search and answer. Search the requested topic directly for model-specific frontend and tool-use prompting, image input or generation, Realtime voice or translation, official Agents SDK installation, Responses streaming errors, and Codex Goals. A specific Codex feature, error, setting, or requested citation is a narrow documentation lookup, not the broad manual-first exception. Current or latest model recommendations follow the model-selection route and the same official search-and-fetch order.
+在搜索和回答中保留用户明确指定的模型。对模型专属的前端和工具调用提示、图像输入或生成、Realtime 语音或翻译、官方 Agents SDK 安装、Responses 流式错误以及 Codex Goals，直接搜索所请求的主题。关于特定 Codex 功能、错误、设置或引用的请求属于范围明确的文档查询，不适用先查阅通用手册的例外。当前或最新模型推荐应遵循模型选择流程及相同的官方来源搜索和获取顺序。
 
-## ChatGPT Work and mixed surfaces
+## ChatGPT Work 与混合界面
 
-Treat a comparison between Chat, Work, and Codex as ChatGPT Work documentation, not broad Codex self-knowledge. Search `learn.chatgpt.com` and open or fetch the relevant official page. Useful starting pages are:
+将 Chat、Work 和 Codex 之间的比较视为 ChatGPT Work 文档问题，而非广泛的 Codex 自身知识问题。搜索 `learn.chatgpt.com` 并打开或获取相关官方页面。可从以下页面开始：
 
 - `https://learn.chatgpt.com/docs/use-chatgpt`
 - `https://learn.chatgpt.com/docs/get-started-with-work`
 
-If someone simply asks an API question from ChatGPT Work, answer the API question from the relevant API guide. Being in Work does not make it a question about the Work product.
+如果用户只是在 ChatGPT Work 中提出 API 问题，应根据相关 API 指南作答。问题来自 Work，并不意味着它是在询问 Work 产品本身。
 
-Separate documented user-facing purposes from unsupported claims about underlying models, hard capability boundaries, file or context inheritance, exact UI labels, account entitlements, and rollout availability. When those details cannot be verified, cite the closest allowed official source and state the uncertainty.
+区分文档明确说明的用户用途，以及关于底层模型、硬性能力边界、文件或上下文继承、确切 UI 标签、账户权益和发布可用性的未经证实说法。无法核实这些细节时，引用最接近且允许使用的官方来源，并说明不确定性。

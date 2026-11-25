@@ -1,29 +1,28 @@
-# Words
+# 文案
 
-Copy is the first design decision. A headline that needs four lines cannot be rescued by typography,
-and a page of slogans cannot be rescued by layout. Write the page as plain text before any markup.
+文案是第一项设计决策。需要四行的标题无法靠字体排版挽救，满是口号的页面也无法靠布局挽救。开始编写标记前，先用纯文本写出页面内容。
 
-## Contents
+## 目录
 
-1. Write the argument first
-2. The two-line headline (with the character budget)
-3. Headline shapes that work
-4. Supporting line, body, buttons
-5. Proof without inventing it
-6. Things that read as generated
-7. Micro-typography
+1. 先写清论述逻辑
+2. 两行标题（含字符数预算）
+3. 有效的标题形式
+4. 补充文案、正文和按钮
+5. 提供真实依据，不要编造
+6. 看起来像生成内容的文案
+7. 微排版
 
-## 1. Write the argument first
+## 1. 先写清论述逻辑
 
-Answer in one line each, in a scratch note:
+在草稿中逐项用一句话回答：
 
-- Who is reading, and what do they already know?
-- What is this, said the way its maker would say it to a friend?
-- What single thing should the reader believe after one screen?
-- What would make them believe it (a picture of the thing, a number, a name, a demonstration)?
-- What do they do next?
+- 谁会阅读？他们已经了解什么？
+- 用创作者向朋友介绍时的说法，这是什么？
+- 读者看完一个屏幕后，应该相信哪一件事？
+- 什么能让他们相信？（产品图片、数字、名称、演示？）
+- 接下来要他们做什么？
 
-Then list the page as claims, one per section, each with its proof:
+然后将页面内容按论点列出，每个分区一个论点，并附上相应依据：
 
 ```
 1. It is a three-legged oak stool, made to order.             → the stool, large
@@ -32,18 +31,13 @@ Then list the page as claims, one per section, each with its proof:
 4. It costs 240 and is delivered by the maker.                → price, button
 ```
 
-A section with no claim is filler; delete it. This is also how you escape the stock order of
-hero, logos, features, testimonial, pricing, call to action: the order of the argument is the order of
-the page.
+没有论点的分区就是填充内容，应删除。这也能帮助你摆脱“主视觉、Logo、功能、推荐语、定价、行动号召”这一套固定顺序：论述的顺序就是页面的顺序。
 
-## 2. The two-line headline
+## 2. 两行标题
 
-A headline is a title. It is held in one glance. On the studied gallery sites the hero headline has a
-median of 5 words and 70% sit on one or two lines at desktop width. Every headline on your page, at
-every viewport, fits in **two lines or fewer**. `inspect.mjs` measures this at 1440, 768 and 390 pixels
-and fails the page otherwise.
+标题就是标题，应该一眼读完。受研究的作品展示网站中，主视觉标题的中位数为 5 个词；桌面宽度下，70% 的标题占一到两行。页面上的每个标题在所有视口宽度下都必须控制在**两行以内**。`inspect.mjs` 会在 1440、768 和 390 像素宽度下测量，否则页面会被判为失败。
 
-The constraint is arithmetic, so do it before you fall in love with a sentence:
+这是可以计算的限制，因此应在爱上某句话之前先算清楚：
 
 ```
 characters per line ≈ line width in px ÷ (font size in px × k)
@@ -53,7 +47,7 @@ k ≈ 0.50  most grotesks and serifs at display size, tight tracking
 k ≈ 0.58  wide / extended faces, all-caps settings
 ```
 
-| Where | Line width | Size | Per line | Two-line budget |
+| 场景 | 行宽 | 字号 | 每行字符数 | 两行字符预算 |
 | --- | --- | --- | --- | --- |
 | Phone 390, 20px gutters | 350px | 44px | ~16 | **~32 characters** |
 | Phone 390, 20px gutters | 350px | 34px | ~21 | ~42 characters |
@@ -61,117 +55,81 @@ k ≈ 0.58  wide / extended faces, all-caps settings
 | Desktop, 12-col measure | 1100px | 104px | ~21 | ~42 characters |
 | Desktop, half width | 620px | 72px | ~17 | ~34 characters |
 
-So a hero headline of **about 32 characters or fewer** (four to six words) survives everywhere at a
-confident size. Up to about 42 works if the phone size comes down to the mid-30s. Past that you are
-writing a sentence; move the rest into the supporting line.
+因此，主视觉标题最好**不超过约 32 个字符**（四到六个词），这样在各种视口上都能保持有力字号。若手机端字号降至 30 多像素，标题最多可放约 42 个字符。超过这个长度就变成了句子，应将其余内容移至补充文案。
 
-Controlling the break:
+控制换行：
 
-- Give the headline a `max-width` in `ch` so it breaks where you intend, and add
-  `text-wrap: balance` so two lines come out even.
-- Where the break matters (it usually does), author it: `Stools for<br> small kitchens`. Check the
-  phone screenshot; if an authored line wraps there, hide the `<br>` under a breakpoint or shorten.
-- Never fix a long headline only by shrinking it. A timid 28px headline of nine words is worse than
-  five words at 64px.
-- Avoid a single orphan word on line two. Rebalance by cutting a word, not by nudging the width.
+- 为标题设置以 `ch` 为单位的 `max-width`，控制换行位置；添加 `text-wrap: balance`，让两行长度更均衡。
+- 换行位置通常很重要，应手动指定：`Stools for<br> small kitchens`。检查手机截图；若手动指定的行在手机上又发生换行，应在断点处隐藏 `<br>`，或缩短文案。
+- 绝不要只靠缩小字号来修复过长标题。九个词、28px 的软弱标题，不如五个词、64px 的标题。
+- 避免第二行只剩一个孤词。应删词重新平衡，不要靠微调宽度解决。
 
-Section headings follow the same rule and are shorter: two to five words.
+分区标题也遵循相同规则，且应更短：两到五个词。
 
-**A statement is not a headline.** An intro sentence or a quotation set large (the manifesto line
-after the hero, a testimonial) is a paragraph: mark it up as `<p>` or `<blockquote>`, keep it to about
-25 words, and set it at statement size, which the inspector takes as 36px or less on desktop, 32px on
-a tablet and 24px on a phone. It may then run to about three lines (four on a phone). Set larger than
-that, or marked up as a heading, or placed as the main line of the first screen, it is a headline and
-gets two lines. In blind judging, a sentence set big over three or more lines was read as a long
-headline every time, whatever its markup; if the words matter that much, cut them to a two-line
-headline instead.
+**陈述句不等于标题。** 放大显示的介绍句或引文（主视觉之后的宣言、用户评价）仍是段落：标记为 `<p>` 或 `<blockquote>`，控制在约 25 个词以内，并使用陈述字号。检查器将桌面端 36px 及以下、平板端 32px、手机端 24px 视为陈述字号。这样的陈述可占约三行（手机端四行）。字号更大、标记为标题，或作为首屏主标题时，它就是标题，必须控制在两行以内。盲测中，任何放大到三行或更多的句子，无论标记为何，都会被看作过长标题；如果这些文字很重要，就改写成两行标题。
 
-## 3. Headline shapes that work
+## 3. 有效的标题形式
 
-All seen repeatedly on the gallery sites. Pick the plainest one that is true.
+这些形式在作品展示网站中反复出现。选择最直白且真实的一种。
 
-- **The name.** The brand or the person, set very large, with a one-line description elsewhere.
-  Strongest when the name is short and the subject is visual (studios, restaurants, hotels, people).
-- **What it is.** "A vinyl shelf in your pocket." "Furniture for small rooms." Category, stated with
-  one specific word.
-- **The claim.** "Your bank won't do this." One sentence a competitor could not sign.
-- **The instruction.** "Understand your money." Verb first, short.
-- **The place or the moment.** "Antarctica." "Lisbon, since 1984." For hospitality, events, travel.
+- **名称。** 将品牌或人物名称放大显示，并在其他位置用一句话说明。名称简短且主题具有视觉特点时效果最佳（工作室、餐厅、酒店、人物）。
+- **它是什么。** "A vinyl shelf in your pocket."（口袋里的黑胶架。）"Furniture for small rooms."（为小空间设计的家具。）用一个具体词说明类别。
+- **主张。** "Your bank won't do this."（你的银行做不到这一点。）写出竞争对手无法认领的一句话。
+- **指令。** "Understand your money."（看懂你的钱。）动词开头，保持简短。
+- **地点或时刻。** "Antarctica."（南极。）"Lisbon, since 1984."（自 1984 年起，里斯本。）适用于酒店、活动和旅行。
 
-Shapes to avoid, because they are the average of every landing page:
+避免使用以下形式，因为它们是各类落地页的平庸平均值：
 
-- The mad-lib: "The AI-powered platform for modern teams".
-- The tricolon: "Fast. Simple. Secure." or "Plan. Build. Ship."
-- The correction: "It's not just a tool, it's a workflow". Also "More than a …".
-- "X, reimagined / redefined / made simple". "Welcome to …". "Meet …" for a product nobody has met.
-- A question the reader did not ask.
-- A headline that needs its colon: "Ledgerly: invoicing for freelancers". Drop the name, it is in the
-  navigation.
-- One word of the headline styled differently (italic, serif, coloured, underlined, in a pill).
+- 填空式套话："The AI-powered platform for modern teams"（面向现代团队的 AI 平台）。
+- 三段式排比："Fast. Simple. Secure." 或 "Plan. Build. Ship."
+- 先否定再转折："It's not just a tool, it's a workflow"。也包括 "More than a …"。
+- "X, reimagined / redefined / made simple"、"Welcome to …"，以及为无人知晓的产品写 "Meet …"。
+- 读者并未提出的问题。
+- 必须带冒号才说得清的标题："Ledgerly: invoicing for freelancers"。删除名称，因为它已出现在导航中。
+- 将标题中的一个词单独设为不同样式（斜体、衬线、彩色、下划线或药丸标签）。
 
-Sentence case. No full stop unless the direction's voice uses them everywhere.
+使用句首字母大写格式。除非设计方向规定全站都加句号，否则标题末尾不加句号。
 
-## 4. Supporting line, body, buttons
+## 4. 补充文案、正文和按钮
 
-**Supporting line.** One sentence, at most about 22 words, that says concretely what the thing is and
-who it is for. It is where the detail cut from the headline goes. It never repeats the headline in
-other words.
+**补充文案。** 用一句话（最多约 22 个词）具体说明产品是什么、适用于谁。它用于承接标题删去的细节，不能换种说法重复标题。
 
-**Body.** Short paragraphs of plain statements. Prefer the specific noun and the real number: "ships
-in a week" over "fast delivery"; "38 seats" over "intimate". Read every sentence and ask whether a
-different company could print it unchanged; if so, sharpen it or cut it.
+**正文。** 使用简短、直白的陈述段落。优先使用具体名词和真实数字：写 "ships in a week"，不要只写 "fast delivery"；写 "38 seats"，不要只写 "intimate"。逐句检查：其他公司能否原封不动地使用这句话？如果能，就把它写得更具体，或直接删掉。
 
-**Buttons.** Name the action or the thing: "Book a table", "See the plans", "Download for Mac".
-One to three words. The primary action keeps one name everywhere on the page. One primary button per
-screen; a second action is a plain text link. No arrow glyph on every link and button; at most one
-arrow, on the primary action, if the direction uses arrows at all.
+**按钮。** 用操作或对象命名："Book a table"、"See the plans"、"Download for Mac"。控制在一到三个词。主操作在页面各处始终使用同一个名称。每个屏幕只放一个主按钮；第二个操作使用普通文本链接。不要在每个链接和按钮上加箭头符号；如果设计方向确实使用箭头，最多只在主操作上出现一个。
 
-**Navigation.** The wordmark, up to five plain links, one action. Link labels are single nouns.
+**导航。** 包含字标、最多五个普通链接和一个操作。链接标签使用单个名词。
 
-## 5. Proof without inventing it
+## 5. 提供真实依据，不要编造
 
-Never invent customers, quotes from named people, press logos, user counts, ratings or benchmarks.
-Invented proof is both dishonest and a recognised tell.
+绝不要编造客户、具名人物引言、媒体 Logo、用户数、评分或基准测试。虚构依据既不诚实，也是公认的生成感特征。
 
-When the brief supplies no proof, use what is true by construction:
+设计需求没有提供证明材料时，使用设计本身就能证实的内容：
 
-- Show the thing itself, large. A real demonstration outranks any quote.
-- State how it works, specifically.
-- Use facts from the brief (price, place, year, materials, what is included).
-- If a testimonial or logo section is explicitly requested and no real ones exist, build the section
-  with plainly fictional sample content and say so in your final report so it is replaced before
-  launch. Do not put real company names or real people in it.
+- 放大展示产品本身。真实演示胜过任何引言。
+- 具体说明产品如何运作。
+- 使用设计需求中的事实（价格、地点、年份、材料、包含内容）。
+- 如果用户明确要求推荐语或 Logo 分区，但没有真实素材，可使用明确标注为虚构的示例内容构建分区，并在最终报告中说明上线前必须替换。不要使用真实公司或人物名称。
 
-**Sample details are different from proof, and they are expected.** Where the brief gives the shape of
-the content but not every detail (six rooms "from €140", "a short menu", twelve speakers), write the
-full set of plausible details: each room with a name, a bed, a view and its own rate; each dish with
-its price; each speaker with a talk title. A design can only be judged at its real density, and a page
-that shows one rate where six rooms exist looks unfinished. List every sample detail in the report so
-the client confirms or replaces it.
+**示例细节不等于证明材料，而且通常需要补齐。** 设计需求规定了内容类型，却未提供全部细节时（如六间客房，“€140 起”，一份简短菜单，十二位演讲者），应补全合理的详细内容：每间客房提供名称、床型、景观和价格；每道菜提供价格；每位演讲者提供演讲主题。只有呈现真实的信息密度，才能评判设计；明明有六间客房却只展示一个价格，会显得未完成。在报告中列出所有示例细节，供客户确认或替换。
 
-## 6. Things that read as generated
+## 6. 看起来像生成内容的文案
 
-`lint.mjs` flags most of these.
+`lint.mjs` 会标记以下大部分内容。
 
-- Verbs and adjectives of the genre: unlock, unleash, supercharge, elevate, empower, streamline,
-  seamless, effortless, robust, cutting-edge, next-generation, world-class, all-in-one, blazing fast.
-- Labels pretending to be editorial: "Field notes", "The details", "Our philosophy", "Quietly trusted
-  by". A section heading can simply be "Pricing".
-- Furniture text: locale or time strips, "Est. 2024", coordinates, version stamps, "Scroll", "(Scroll
-  to explore)", fake photo credits, status lines such as "Available for work" with a dot, strings of
-  words separated by middle dots or slashes.
-- The em dash as a habit. One or two on a page read as writing; ten read as a model. Use a full stop.
-- Explainer captions that narrate the design: "A clean, minimal layout for…".
-- Step labels that duplicate numbers: "Step 1", "Phase 02".
-- Three parallel items everywhere: three features, three stats, three steps. Use the number the
-  content has.
+- 行业惯用动词和形容词：unlock、unleash、supercharge、elevate、empower、streamline、seamless、effortless、robust、cutting-edge、next-generation、world-class、all-in-one、blazing fast。
+- 假装具有编辑感的标签："Field notes"、"The details"、"Our philosophy"、"Quietly trusted by"。分区标题直接写 "Pricing" 即可。
+- 装饰性信息：地区或时间条、"Est. 2024"、坐标、版本标记、"Scroll"、"(Scroll to explore)"、虚构照片署名、带圆点的 "Available for work" 等状态行，以及用间隔圆点或斜杠分隔的词串。
+- 滥用 em dash。页面中出现一两次像自然写作，出现十次就像模型生成。改用句号。
+- 解释设计本身的说明文字："A clean, minimal layout for…"。
+- 重复数字的步骤标签："Step 1"、"Phase 02"。
+- 到处都用三项并列：三个功能、三个数据、三个步骤。内容实际有几项，就写几项。
 
-## 7. Micro-typography
+## 7. 微排版
 
-- Curly quotes and apostrophes (“ ” ’), a real ellipsis (…), an en dash for ranges (9–5).
-- Non-breaking space between a number and its unit, and before the last short word of a headline
-  when it would otherwise orphan (`&nbsp;`).
-- `font-variant-numeric: tabular-nums` where numbers line up in columns (prices, tables).
-- `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
-- No all-caps for anything longer than three words; if you set caps, add 0.02–0.06em tracking.
-- No text under 13px. No centred paragraphs longer than three lines. No justified text.
+- 使用弯引号和弯撇号（“ ” ’）、规范省略号（…），以及表示范围的 en dash（9–5）。
+- 数字与单位之间使用不换行空格；标题末尾的短词可能孤行时，也在该词前加入不换行空格（`&nbsp;`）。
+- 价格、表格等纵向对齐数字的位置使用 `font-variant-numeric: tabular-nums`。
+- 标题使用 `text-wrap: balance`，段落使用 `text-wrap: pretty`。
+- 超过三个词的内容不要全部大写；确需使用全大写时，增加 0.02–0.06em 字距。
+- 不使用小于 13px 的文字。居中段落不得超过三行。不要两端对齐正文。

@@ -1,12 +1,12 @@
-# Model selection
+# 模型选择
 
-Use this route for model recommendations, comparisons, and latest/current/default choices when the user is not requesting a migration or prompting guidance.
+用户没有要求迁移或提示指导，而是询问模型推荐、比较或最新/当前/默认选择时，使用此流程。
 
-1. Search current official OpenAI documentation for the exact requested workload and any explicitly named model; then open or fetch the relevant official page. For current or latest family guidance, use `https://developers.openai.com/api/docs/guides/latest-model`.
-2. Use any available official documentation or first-party-domain search. Read the actual source; do not make a recommendation from a search snippet, guessed default, or bundled snapshot.
-3. Match the documented model to the user's requested modality, quality, latency, cost, context, and workload. Distinguish flagship, balanced, high-throughput, coding, audio, image, or other specialized roles only when the fetched current documentation supports the distinction.
-4. Preserve an explicitly requested model or existing target. Cite the current official page and state uncertainty about availability, pricing, limits, or account access.
+1. 针对用户请求的确切工作负载和任何明确指定的模型，搜索 OpenAI 当前官方文档；然后打开或获取相关官方页面。查询当前或最新系列指南时，使用 `https://developers.openai.com/api/docs/guides/latest-model`。
+2. 使用可用的官方文档或第一方域名搜索功能，并阅读实际来源；不要根据搜索摘要、猜测的默认值或随附快照给出推荐。
+3. 根据用户要求的模态、质量、延迟、成本、上下文和工作负载匹配文档所述模型。只有当前获取的文档支持这种区分时，才区分旗舰、均衡、高吞吐、编程、音频、图像或其他专用角色。
+4. 保留用户明确指定的模型或现有目标。引用当前官方页面，并说明可用性、价格、限制或账户访问方面的不确定性。
 
-Pure model selection does not require migration metadata. **Do not run the resolver.**
+纯粹的模型选择不需要迁移元数据。**不要运行解析器。**
 
-Read `references/latest-model.md` only when fetched current official sources cannot answer the question. Disclose that bundled fallback guidance was used and may be outdated.
+只有在已获取的当前官方来源无法回答问题时，才阅读 `references/latest-model.md`。如使用随附的备用指南，应说明它可能已过时。

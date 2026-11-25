@@ -1,979 +1,517 @@
-# App screens
+# 应用屏幕
 
-Dashboards, admin, analytics, settings, inboxes, wallets and builders: the screens people work in.
-Read this file whole before you start one. The page run in `workflow.md` does not apply to them.
+仪表盘、管理后台、分析、设置、收件箱、钱包和构建器：这些都是用户日常操作的屏幕。开始设计前请通读本文。`workflow.md` 中的页面流程不适用于这些屏幕。
 
-A generated dashboard is the average of every dashboard template: a dark or tinted sidebar with a
-coloured pill on the active item, "Welcome back" and a waving hand, four KPI cards each with an icon
-in a tinted circle, a green "+12.5%" and a sparkline, a gradient area chart, a zebra table under
-uppercase headers. Nothing in it is wrong and none of it was decided.
+生成式仪表盘就是各种模板的平均产物：深色或染色侧栏、彩色药丸形当前项、“欢迎回来”和挥手表情、四张 KPI 卡片（每张都配染色圆形图标）、绿色“+12.5%”和迷你趋势图、渐变面积图，以及全大写表头下的斑马纹表格。这里没有明显错误，但也没有任何经过认真选择的设计。
 
-This chapter is distilled from a study of 23 real product screens chosen by the owner: 17 products,
-17 light screens and 6 dark, all at desktop width (1440 or 1512px). Each screen was measured from its
-pixels and noted for what works and what fails; the numbers below are those measurements and their
-medians. The products are not named. What separates these screens from the generated kind, in order
-of how much it shows:
+本章提炼自所有者挑选的 23 个真实产品屏幕：涵盖 17 款产品，其中浅色屏幕 17 个、深色 6 个，均为桌面宽度（1440 或 1512px）。研究根据像素测量每个屏幕，并记录有效做法和问题；下方数字为测量结果及其中位数。产品名称不予公开。与生成式屏幕的主要区别如下，按影响程度排序：
 
-1. **Colour goes on data, not chrome.** The median screen has about 3% coloured pixels; 17 of 23 stay
-   at 5% or less. 12 have no filled primary button at all.
-2. **KPIs are type, not tiles.** No screen puts an icon in a coloured circle on a KPI, and none draws a
-   sparkline on one.
-3. **Surfaces are flat.** 17 of 23 give their cards no shadow; separation is a 1px line or one tone
-   step.
-4. **There is no hero header.** 9 screens have no heading over 16px; where there is one, its median is
-   24px.
-5. **Charts carry almost no chrome.** A single series has no legend; gridlines are 3-7 faint lines or
-   none.
-6. **Navigation recedes.** The active item is a neutral grey pill or a change of text colour; a
-   coloured left bar appears once.
-7. **Tables are rules and alignment.** No zebra striping, no header bands, numbers right-aligned.
-8. **Data states are honest.** Zeros print as zeros, missing values as a grey dash, and an empty
-   section keeps its frame.
+1. **颜色用于数据，而非界面装饰。**屏幕中彩色像素的占比中位数约为 3%；23 个屏幕中有 17 个不超过 5%。12 个屏幕完全没有填充色的主按钮。
+2. **KPI 用文字呈现，不做成瓷砖卡片。**没有屏幕在 KPI 上放彩色圆形图标，也没有屏幕在 KPI 上绘制迷你趋势图。
+3. **表面保持扁平。**23 个屏幕中有 17 个不给卡片加阴影；依靠 1px 细线或一级色阶差进行区分。
+4. **没有主视觉式大标题。**9 个屏幕的标题字号不超过 16px；有标题的屏幕，标题字号中位数为 24px。
+5. **图表几乎没有装饰。**单系列图表不显示图例；网格线为 3-7 条浅线，或完全省略。
+6. **导航退居次要。**当前项用中性灰色药丸或文字颜色变化表示；仅有一个屏幕使用彩色左侧条。
+7. **表格依靠分隔线和对齐。**不使用斑马纹或色带表头；数字右对齐。
+8. **如实呈现数据状态。**零值显示为零，缺失值显示为灰色短横线，空分区仍保留其框架。
 
-Taking the template's devices away is half the job, as it is on a page. The other half is substance:
-the product's real data, a screen that answers its one question first, and a grid whose arithmetic
-closes.
+移除模板化装饰只是第一步，与网站页面设计一样。另一半是内容本身：产品真实数据、优先回答一个核心问题的屏幕，以及数据计算严密的网格布局。
 
-**A warning learned in testing.** In the first blind round, screens built with this chapter were
-clean, quiet and correct, and they lost to richer screens built without it. The judges' reasons were
-the same every time, and each is now a rule below:
+**测试中的警示。**首轮盲测中，按本章构建的屏幕整洁、克制且正确，却输给了未使用本章设计的内容更丰富的屏幕。评审理由每次都相同，因此现已纳入下方规则：
 
-- **The first screen was thin.** One large chart of a flat line filled it, and half the blocks the
-  brief asked for started below the fold. On a 1440×900 screen, every block the brief names shows its
-  header and its first rows (§2.2).
-- **The product was missing.** No name, no workspace, no mark: the screen could have belonged to
-  anyone. The shell names the product and the scope (§3.2).
-- **Restraint hid meaning.** A latency rise and a request rise were the same grey. Colour on a change
-  says good or bad, not up or down (§5).
-- **There was nothing to do.** No control for the job the screen exists for. The most frequent job is
-  one click from the first screen (§2.2).
-- **Rows ended ragged** and **a style's move was over-applied** (a tray around every card, an icon
-  rail where people needed labels). Keep the move to where it carries meaning.
+- **首屏内容单薄。**首屏被一张平直的大图表占满，需求中一半分区都落在首屏以下。在 1440×900 屏幕上，需求列出的每个分区都应至少显示标题和首批数据行（§2.2）。
+- **缺少产品身份。**没有名称、工作区或品牌标记，屏幕可能属于任何产品。应用外壳应说明产品名称和当前范围（§3.2）。
+- **过度克制掩盖含义。**延迟上升和请求量上升都显示为同一种灰色。颜色应用于表达变化好坏，而非单纯表示上升/下降（§5）。
+- **没有可执行操作。**缺少此屏幕应支持的工作控件。最常见任务应能从首屏一步到达（§2.2）。
+- **表格行边缘参差不齐，**且**风格手法用得过多**（每张卡都套面板、用户需要文字标签时却只放一列图标）。只在风格手法有助于表达含义的位置使用。
 
-Quiet is the starting point, not the goal. A screen that a person would trust shows more of the
-product than a template does: its people, its objects, its numbers and the one thing to do next.
+克制是起点，不是目标。值得信任的屏幕应比模板展示更多真实产品信息：产品中的人物、对象、数据，以及下一步可执行的操作。
 
-**Give the product a face.** After four rounds the judges' top complaint was the same on most
-screens: "a well-applied kit, not a product with its own identity" (stock Geist or Inter, a #f8f8f8
-ground, white 12px cards, lime on black). The style's tokens make a screen correct; these make it
-this product's, and choosing them is a step of the run, not a finish (§2.3):
+**让产品拥有自己的面貌。**四轮测试后，评审对多数屏幕的首要意见都相同：“套件应用得不错，但产品本身没有身份”（默认 Geist 或 Inter 字体、#f8f8f8 底色、白色 12px 卡片、黑底荧光绿）。风格令牌能让屏幕符合规范，而下列做法能让它成为该产品独有的界面。这些选择属于设计流程的一步，不能留到收尾阶段（§2.3）：
 
-- **One face from the sheet, chosen before you build.** Each style lists two or three ways it takes a
-  face from the brief: a ground tinted from the product's world, a figure face with character, the
-  brand's hue on the main data element. Choose one, write it in your notes next to the screen's
-  question, and check that it shows on the first screenshot.
-- **The dealt typeface, really loaded.** A build that fell back to the default face landed on the
-  default look; the inspector now fails it.
-- **The product's mark and name** at the top of the shell, drawn for this product (a simple
-  monogram or symbol in the accent, from its name or its object), never a black square with a letter.
-- **One element only this product has**, built from its own things: an energy home's power flow, a
-  bakery's sell-out strip, a leave planner's cover against the minimum, the pace groups of a running
-  club as a unit chart, the couple as three lanes, a deploy's commit as the hero of the overview. The
-  sheet lists the library's signature elements whose words appear in the brief; otherwise invent one.
-  Name it in your notes next to the screen's question.
-- **The one chart hue on the main data element**: today's line, the booked bars, the current period,
-  the margin that breaks. A screen whose only hue is a delta reads as a kit, and the inspector warns
-  when a screen with charts carries no hue on its data (`no-data-hue`).
-- **Its people and objects as themselves**: each person gets a stable initial and a pale tint of their
-  own hue, with people listed next to each other at least 60 degrees apart. These tints are identity,
-  not data: they stay pale and out of the chart legends. Products show their thumbnails, cover art
-  shows the cover.
-- **Words of the trade** in labels and empty states ("Waiting on the customer", "Off sick", "Due
-  on the 28th"), never the generic noun of a template ("Items", "Records", "Status").
+- **先从设计表选择一种产品特征。**每种风格会列出两三种从需求中提炼产品身份的方法：从产品世界取色的背景、具有个性的数字字体、应用于主要数据元素的品牌色。选择一种，在屏幕核心问题旁记下，并确认它出现在首张截图中。
+- **确保抽取的字体真正加载。**若页面回退到默认字体，整体观感也会变成默认风格；检查器现在会将此类情况判失败。
+- **在应用外壳顶部显示产品标记和名称，**并为该产品量身设计（根据名称或对象制作简单首字母标志或强调色符号），不要用黑方块里放一个字母。
+- **设计一个只有该产品才有的元素，**并从其业务内容出发：能源家庭的用电流、面包店的售罄条、休假规划器的最低人手覆盖、跑步俱乐部用单位图表示配速组、情侣成员分为三条泳道、部署提交记录作为总览主视觉。设计表会列出素材库中与需求文字相关的标志性元素；否则自行设计一个，并在屏幕核心问题旁记录其名称。
+- **为主要数据元素选定一种图表强调色：**例如今日曲线、已预约柱状图、当前时段或亏损线。屏幕若只在数据变化值上使用颜色，会显得像模板；带图表的屏幕没有数据色时，检查器会发出 `no-data-hue` 警告。
+- **让产品中的人物和对象保持真实身份：**每个人使用稳定的姓名首字母和各自浅色调；相邻人物的色相至少相差 60 度。这些浅色代表身份而非数据，因此不要放进图例。产品展示缩略图，媒体产品展示封面图。
+- **标签和空状态使用行业用语**（“等待客户回复”“病假”“28 日到期”），不要用模板的通用名词（“项目”“记录”“状态”）。
 
-**Calendars and timelines** (house rule, from testing; the study has none). People down the left on a
-fixed 160-220px column, grouped under a team subheader rather than repeating the team on every row;
-days across with faint 1px day lines, weekends one tone step darker, and today marked by a 1px line
-in the one data hue with its date in ink. Bars are 20-24px tall at radius 4. One-line names sit on a
-32px pitch; a name with a subline (team, office) needs 40-44px, or the subline touches the next name.
-**Every kind of booking has its own mark**, so sickness reads apart from a holiday at a glance:
-holiday a pale fill, off sick a 1px diagonal hatch, long leave a darker grey step, working away an
-outline, a pending request a dashed outline. A style with a hue budget may add a 3px left edge in the
-hue for the kind the screen is about. Full colour is only for what needs a decision (a request that
-breaks cover). A label sits inside its bar; a bar too short for it shows the kind's code inside and
-the full label in its tooltip, or the label after the bar's end, never over the days before it.
-Holiday markers name their office in a multi-office product. Every swatch in the legend is the mark
-itself, scaled down, and lists only kinds on screen: `Charts.timeline(el, rows, kinds)` draws the bars
-and returns that legend from the same kinds map.
+**日历与时间线**（本项目规则，来自测试；原研究未涵盖）。左侧用固定的 160-220px 列显示人员，并按团队小标题分组，不要每行都重复团队名。横向显示日期，用浅色 1px 线区分日期；周末底色加深一级；今天用数据强调色 1px 线标记，日期文字使用主文字色。时段条高度 20-24px，圆角 4px。单行姓名按 32px 行距排列；带副标题（团队、办公室）的姓名需要 40-44px 高，否则副标题会碰到下一行姓名。
+**每种预约类型都必须有独立标记，**让人一眼区分病假和休假：休假使用浅色填充，病假使用 1px 斜线纹理，长期休假使用更深一级灰色，异地办公使用描边，待审批申请使用虚线描边。如果风格允许使用强调色，可用 3px 左边线标出当前屏幕关注的类型。只有需要用户决策的信息才使用完整颜色（如会导致人手不足的申请）。标签放在时段条内部；若条太短，则内部只放类型代码，并在工具提示中显示完整名称，或将名称放在时段条结束之后；不要放在开始之前。多办公室产品的休假标记需注明办公室。图例中每个色块都应缩小展示对应标记，并且只列出当前屏幕出现的类型：`Charts.timeline(el, rows, kinds)` 根据同一份类型映射绘制时段条并返回图例。
 
-## Contents
+## 目录
 
-1. When this applies
-2. The run for an app screen
-3. The shell
-4. The canvas and the page title
-5. KPIs
-6. Charts
-7. Tables and lists
-8. Forms and settings
-9. Type and colour
-10. Density
-11. Empty, zero, loading and error states
-12. The phone
-13. House rules for app screens
-14. Tells of generated dashboards
+1. 适用范围
+2. 应用屏幕设计流程
+3. 应用外壳
+4. 画布与页面标题
+5. KPI
+6. 图表
+7. 表格与列表
+8. 表单与设置
+9. 排版与色彩
+10. 信息密度
+11. 空数据、零值、加载与错误状态
+12. 手机端
+13. 应用屏幕设计规范
+14. 生成式仪表盘的典型特征
 
-## 1. When this applies
+## 1. 适用范围
 
-An app screen is worked in rather than read. This chapter covers:
+应用屏幕是供用户操作的界面，而非单纯阅读的页面。本章涵盖：
 
-- dashboards and overviews: a seller's day, a project's health, a publication's growth;
-- admin and back office: members, orders, events, a catalogue;
-- analytics and reports, including a generated report with no app around it;
-- settings and billing;
-- list screens to work through: inboxes, queues, tables with filters;
-- wallets and finance homes;
-- builders and editors: flow, form and page builders, canvases;
-- the detail page of one object: an event, a deployment, a customer.
+- 仪表盘和总览：销售员当日业绩、项目健康度、出版物增长情况；
+- 管理后台：成员、订单、活动、商品目录；
+- 分析和报告，包括独立生成、并非嵌在应用中的报告；
+- 设置和账单；
+- 待处理列表：收件箱、队列、带筛选条件的表格；
+- 钱包和财务首页；
+- 构建器和编辑器：流程、表单、页面构建器及画布；
+- 单个对象的详情页：活动、部署、客户。
 
-A product site that shows its interface is a page; the interface fragments on it follow these rules
-for their insides (mark each fragment's root with `data-ui`). When a request holds both, build each
-with its own run and share one palette and one typeface.
+展示产品界面的网站仍属于网页；其中的界面片段仅在内部遵循本章规则（在每个片段根元素上标记 `data-ui`）。用户同时要求网站和应用屏幕时，应分别按各自流程构建，并共享一套配色和一套字体。
 
-The study is 23 desktop screens. It has no phone screens, no loading or error states, one settings
-page, no inbox and no dense operations table (the densest screen shows about 120 data points). Where a
-rule below goes past the study, it says **house rule**.
+研究包含 23 个桌面屏幕，不包含手机屏幕、加载/错误状态；仅有一个设置页，没有收件箱和高密度操作表格（最密集的屏幕约展示 120 个数据点）。下文超出研究范围的规则会标记为**项目规范**。
 
-## 2. The run for an app screen
+## 2. 应用屏幕设计流程
 
-Do these in order. The first three steps decide whether the screen is any good.
+按顺序执行。前三步决定屏幕质量。
 
-### 2.1 Inventory the data and the jobs
+### 2.1 梳理数据与任务
 
-The page run inventories the subject's world; an app screen inventories its data. Write in your notes,
-in 8 to 12 lines:
+网页流程梳理主题所处的世界；应用屏幕流程梳理数据。用 8 到 12 行记录以下内容：
 
-- **the objects** the screen shows (deployments, invoices, members, events, conversations) and their
-  fields, with units;
-- **realistic magnitudes**: how many objects, a typical amount, the range of a rate, how values move
-  over a day, a month, a year, and for a new account how small they really are;
-- **the people**: who opens this screen, how often (a glance once a day, or an eight-hour session),
-  on what device;
-- **the jobs**: what they do next from here (approve, reply, pay, ship, invite), and which job comes
-  up most;
-- **the product's own things**: its name and mark, the workspace or account it is scoped to, the people
-  in it (two partners, a team of six, the club's members), and the objects people recognise by sight
-  (product photographs in a shop, cover art in a media tool, a map of the route). These are what make
-  a screen belong to this product instead of to a template; plan where each one appears.
+- **对象：**屏幕中展示什么对象（部署、发票、成员、活动、对话），各有哪些字段及单位；
+- **真实量级：**对象数量、典型金额、比例范围、数值在日/月/年间如何变化，以及新账户的真实小规模；
+- **用户：**谁会打开这个屏幕、打开频率如何（每天扫一眼，还是连续使用八小时）、使用什么设备；
+- **任务：**用户接下来会做什么（审批、回复、付款、发货、邀请），哪项任务最常见；
+- **产品专属内容：**产品名称与标记、当前工作区/账户范围、其中的人员（两位合伙人、六人团队、俱乐部成员），以及用户能通过视觉识别的对象（商店里的产品照片、媒体工具中的封面图、路线地图）。这些内容能让屏幕属于具体产品，而非套用模板；应提前规划各自的展示位置。
 
-Then write the data itself: a small dataset in a JSON or JS file that the screen renders from, with
-believable names, amounts that add up to their totals, dates in order and a unit on every figure.
-Totals are computed from the rows, never typed in separately. Small numbers stay small: the studied
-screens show new accounts with 1, 6 or 9 of something, drawn honestly at their real size. Write the
-figures that must agree as assertions in the data file (`console.assert(sold - cancelled === rsvps)`,
-the bins sum to the total, the parts to the whole) and read the console: in testing, a ticket table
-that did not reconcile with its own KPI cost a judge's trust in the whole screen. Checks that need
-computed values (allowance after a request, cover per day) go in the script that computes them.
+接着写出实际数据：在 JSON 或 JS 文件中准备少量数据集供屏幕渲染，包含可信姓名、与合计相符的金额、按顺序排列的日期，以及每个数值对应的单位。总数应由数据行计算得出，不要另行手填。小数值应保持真实规模：研究中的新账户只有 1、6 或 9 项数据，就按实际大小展示。将必须一致的数值写成数据文件中的断言（`console.assert(sold - cancelled === rsvps)`、各区间之和等于总数、各部分之和等于整体），并检查控制台。测试中，票务表与自身 KPI 不匹配会让评审失去对整个屏幕的信任。需要派生值的校验（如申请后的余额、每日覆盖人数）应放在计算这些值的脚本中。
 
-**Data that tells the truth** (house rules, from testing; judges checked every one of these):
+**准确呈现数据**（测试得出的项目规则；评审逐项检查）：
 
-- **A fact shown twice is one variable.** A time window, a total or a state that appears in two cards
-  (the battery full 13:30-16:30 in the KPI label, the shaded span and the battery card) is one value in
-  the data file, and the copy and the chart annotation are both built from it. Two cards that
-  disagree by half an hour cost more trust than a missing card.
-- **Totals and deltas come from the parts as shown.** Sum the rounded pennies the screen displays,
-  never round the unrounded total separately: £21.68 + £8.34 − £3.81 is £26.21, and a screen that
-  says £26.22 is caught. A change is the difference of the two values on screen (£5.28 against
-  £5.22 is +£0.06, not +£0.07).
-- **Every relative figure names its baseline** in the same phrase: "3 h 40 m before close", "45 m
-  earlier than last Sunday", "+5 on the usual Monday". "Early", "up" or a bare "+5" next to another
-  time or figure reads as measured against that one.
-- **One name per time.** Shops close at 15:00 and the tills are cashed up at 15:12; the header and
-  the card use the same words for the same moment, and an error state rewrites the status line.
-- **If a caption has to say which bars are which, encode it in the chart instead**: a marked period in
-  a second tone with its own legend entry, a signed axis, a label on the mark.
+- **同一事实只用一个变量。**在两张卡片中重复展示的时间段、总数或状态（如 KPI 标签、阴影区间和电池卡都显示 13:30-16:30 充满电）应只在数据文件中保存一个值，文字和图表注释都引用它。两张卡片相差半小时，比漏掉一张卡片更损害信任。
+- **总数和变化值由展示出来的部分计算。**应对屏幕显示的四舍五入后金额求和，不要单独对未舍入总数再次取整：£21.68 + £8.34 − £3.81 = £26.21，若屏幕显示 £26.22 就会被发现。变化量也应使用屏幕上的两个数相减（£5.28 与 £5.22 相比增加 £0.06，而非 £0.07）。
+- **相对数值须在同一短语中标明基准：**“比打烊早 3 小时 40 分钟”“比上周日早 45 分钟”“比平常的周一多 5”。若旁边还有其他时间或数值，只写“早”“上升”或“+5”，容易被理解为与旁边数值比较。
+- **每个时间点的名称统一。**商店 15:00 关门，15:12 结账；标题和卡片须用相同措辞指代同一时刻，错误状态下也要同步更新状态行。
+- **如果图注必须解释柱子分别代表什么，就把信息编码进图表：**例如用第二种色调标出某个时段并加入图例，使用带正负号的坐标轴，或直接在图形标记上加标签。
 
-### 2.2 Name the screen's one question
+### 2.2 确定屏幕要回答的一个问题
 
-Every screen answers one question first: "Did today's sales come in?", "Which deploy broke?", "Who is
-waiting for a reply?", "How much of this month's plan is left?". Write it in one line. It decides
-three things:
+每个屏幕都应优先回答一个问题：“今天销售额达标了吗？”“哪个部署出故障了？”“谁在等待回复？”“本月预算还剩多少？”用一行写下这个问题。它将决定三件事：
 
-- **what is biggest.** In the study the largest block is always the one that carries the screen's
-  question, whatever form it takes (a chart, a plan, a ring, a list). The same holds for figures:
-  the largest figure on the screen answers the question the title row's sentence answers. In testing,
-  an 88% sun ratio at 32px out-shouted the 24px charging window the title led with;
-- **what comes first** in the reading order;
-- **what is left out.** The studied settings page shows three usage numbers and links to the
-  analytics screen instead of drawing a chart; four screens draw no chart at all because a few
-  numbers say it.
+- **哪个内容最大。**研究中的屏幕总是让回答核心问题的区块最大，无论它是图表、计划、环形图还是列表。数值也遵循同样原则：屏幕上最大的数值应回答标题行提出的问题。测试中，32px 的“太阳能占比 88%”盖过了标题想强调的 24px 充电时段；
+- **阅读顺序从哪里开始；**
+- **哪些内容可以省略。**研究中的设置页只展示三个用量数值，并链接到分析屏幕，而不是直接画图表；有四个屏幕完全不画图，因为少量数字已经足够表达。
 
-Then name the screen's **one finding**: the fact in today's data that most needs attention ("9 no-shows
-while 8 people waited for a place", "the 23:28 deploy doubled the error rate", "eating out is £36 over").
-Put it where it is read first, as the line under the title or the subline of the headline figure,
-next to the action it drives. In testing, the finding that mattered sat in a 14px caption at the
-bottom of a card and the screen read as flat.
+然后确定屏幕的**一个关键发现**：今日数据中最需要关注的事实（“8 人候补时有 9 人未到场”“23:28 的部署令错误率翻倍”“外食支出超出 £36”）。将它放在最先会被阅读的位置，例如标题下方或主数值的副标题，并紧邻它所驱动的操作。测试中，重要发现藏在卡片底部 14px 的小字中，导致整个屏幕显得平淡。
 
-**Do not rebuild a studied screen.** When the product is of the same kind as a screen in the study (a
-finance home, a deploy overview), its arrangement is the trap: judges recognised the copies at once.
-Take the structure from the product's own things instead: for a couple's budget, Mia, Joint and Tom
-as three columns running through accounts, plan and bills; for a running club, the pace groups.
+**不要重制研究中出现过的屏幕。**如果产品类型与研究屏幕相同（如财务首页、部署总览），直接复用其布局就容易掉入模板陷阱；评审很快就能认出抄袭。应从产品自身内容提炼结构：例如情侣预算可将 Mia、共同账户和 Tom 设计为三列，贯穿账户、预算和账单；跑步俱乐部可使用配速组。
 
-Then list the screen's blocks as the answers to its next questions, one line each, the way the page
-run lists claims. A block with no question is deleted. This is how you avoid the stock order of KPI
-row, big chart, two small charts, table.
+然后像网页流程列出论点那样，将屏幕各区块分别列为后续问题的答案，每项一行。无法回答任何问题的区块应删除。这样可以避免套用“KPI 行、大图表、两张小图表、表格”的固定顺序。
 
-Three more lines, each tested:
+另外三条经过测试的规则：
 
-- **Everything the brief names is on the first screen.** At 1440×900, every block the brief asks for
-  shows its header and its first rows or its figure. Size the headline block to the question (about
-  200-360px tall), cap long lists at 4-6 rows with "View all", and put time-sensitive blocks (bills
-  due, SLAs running out, a failed deploy) before long tables. A chart whose line is flat for most of
-  the window does not get the full width: give it two-thirds and put the next answer beside it.
-- **The most frequent job is one click away.** Name it ("pack the orders due today", "reply to the
-  oldest breach", "redeploy the failed build") and put its control where the answer shows: a primary
-  button in the title row, an action on the row that needs it, a "View logs" on the failed item. A
-  screen with no control for its main job reads as a report, not as a tool.
-- **Show the evidence beside the answer.** A judge trusts "Error rate 0.28%" more with its spike
-  annotated ("peaked at 3.9% after the 23:28 deploy, reverted") than with the number alone. One line
-  of explanation on the event that matters is worth more than a second chart.
+- **需求中提到的所有内容都要出现在首屏。**在 1440×900 屏幕上，每个需求区块都至少显示标题及首批行/数值。根据核心问题决定主区块高度（约 200-360px）；长列表限制为 4-6 行，并提供“查看全部”；到期账单、即将违反 SLA、部署失败等有时效性的区块应排在长表格前面。若图表曲线大部分时间都很平，就不要占满全宽：使用三分之二宽度，把下一个答案放在旁边。
+- **最常见任务一步可达。**明确该任务（如“打包今天到期的订单”“回复最早的违约项”“重新部署失败的构建”），并将控件放在答案所在位置：标题行放主按钮，需要处理的表格行放操作按钮，失败项旁放“查看日志”。没有主任务控件的屏幕看起来像报告，而非工具。
+- **在答案旁展示证据。**相比单独显示“错误率 0.28%”，同时注明峰值（“23:28 部署后升至 3.9%，随后已回滚”）更值得信任。为关键事件添加一句解释，胜过再增加一张图表。
 
-### 2.3 Choose a style
+### 2.3 选择风格
 
 ```bash
 node <skill>/scripts/draw.mjs --app --kind <kind> --brief "<one line about the product>" \
   --screens <screens> [--theme light|dark] [--keep palette,type] --options 3
 ```
 
-This deals up to three styles from `library/app.json` (fewer when only two suit the kind and the
-theme). `draw.mjs --app --list kinds` (or `styles`, `screens` or `signatures`) prints the choices; the
-screens are `overview`, `analytics`, `list`, `detail`, `settings`, `wallet`,
-`builder`, `inbox`, `home` and `report`. The library holds seven styles, each distilled from the
-studied screens that share its move:
+此命令会从 `library/app.json` 抽取最多三种风格（若该产品类型和主题只匹配两种，则返回更少选项）。运行 `draw.mjs --app --list kinds`（也可用 `styles`、`screens` 或 `signatures`）查看选项。屏幕类型为 `overview`、`analytics`、`list`、`detail`、`settings`、`wallet`、`builder`、`inbox`、`home` 和 `report`。素材库有七种风格，分别从具有相似设计手法的研究屏幕中提炼而来：
 
-| Style | Theme | For | The move |
+| 风格 ID | 主题 | 适用场景 | 核心手法 |
 | --- | --- | --- | --- |
-| `achromatic-ledger` | light | money homes, reports, settings with usage | No colour in the chrome; charts in ink; one small signal where a figure changed |
-| `framed-sheet` | light | B2B analytics, developer platforms, builders | One tinted L-frame; the page on a white sheet inset 8px, no shadow |
-| `accent-ladder` | light | creator and small-business admin with plans | The full hue on small marks only; its pale tints on every area |
-| `editorial-greeting` | light | team and personal homes | The greeting as the h1 in a centred 12-column column; every figure at regular weight |
-| `pastel-consumer` | light | wallets, budgeting | Pale same-hue tiles under one large radius; quiet money polarity |
-| `true-black-flat` | dark | community, events, media | Elevation by lightness alone; colour only on data |
-| `data-terminal` | dark | markets, monitoring | Every selection is the same 1px accent line; signs, not colour, on numbers |
+| `achromatic-ledger` | light | 财务首页、报告、用量设置 | 界面框架不使用颜色；图表用墨色；仅在数字变化处显示小型信号 |
+| `framed-sheet` | light | B2B 分析、开发者平台、构建器 | 单一染色 L 形框架；页面放在向内缩进 8px 的白色纸面上，不加阴影 |
+| `accent-ladder` | light | 创作者和带订阅计划的小企业后台 | 仅小型标记使用完整色相；各区域使用浅色调 |
+| `editorial-greeting` | light | 团队和个人首页 | 问候语作为居中 12 列中的 h1；所有数值使用常规字重 |
+| `pastel-consumer` | light | 钱包、预算管理 | 使用大圆角和同色系浅色块；以克制方式表达财务状态正负 |
+| `true-black-flat` | dark | 社区、活动、媒体 | 仅通过明度表现层级；颜色只用于数据 |
+| `data-terminal` | dark | 市场、监控 | 所有选中态都使用相同的 1px 强调色线；数字用正负符号而非颜色表达 |
 
-Choose by how the product is used (long sessions or a quick look, money or media, a team or one
-person, day or night), not by what is most familiar, and write one line on why. Then deal the sheet:
+根据产品使用方式选择（长时间使用还是快速查看、财务还是媒体、团队还是个人、白天还是夜间），不要只选最熟悉的风格，并用一句话记录理由。然后抽取风格方案：
 
 ```bash
 node <skill>/scripts/draw.mjs --app <the same arguments, without --options> --style <id>
 ```
 
-The sheet gives the style's tokens and type, its shell and one pattern for each screen you named.
-Keep the style's one move intact and take every other value from the defaults in this file. Redraw
-(`--redraw style | shell | screen:<name>`) only for a reason you can state: it contradicts the brand,
-or the product is used in a way the style does not suit. With an existing brand, pass
-`--keep palette,type`, map its colours onto the roles in §9 and keep the style's colour budget.
+方案会列出风格令牌和字体、应用外壳，以及你指定的每种屏幕各一个布局模式。保留风格的核心手法，其他值使用本文件中的默认值。只有能明确说明原因时才重新抽取（`--redraw style | shell | screen:<name>`）：例如与品牌冲突，或产品使用方式不适合此风格。已有品牌时传入 `--keep palette,type`，按 §9 将品牌颜色映射到语义角色，并遵守该风格的用色预算。
 
-**Then choose its face, before any markup.** The sheet's "Its face" list gives two or three ways this
-style takes a face from the brief, and "Signature elements" lists the library's elements whose words
-appear in the brief (a power flow for an energy home, a sell-out strip for a bakery, a cover matrix
-and a kind-encoded timeline for a leave planner). Write in your notes, next to the screen's question:
-the face you chose, the signature element (from the sheet, or your own built from the product's
-things), and where each appears on the first screen. A style dealt to two products must not give them
-the same face: in four rounds, the screens that skipped this step were scored as the same kit.
+**接着先选择产品特征，再写标记。**方案中的“Its face”会列出两三种从需求中体现产品身份的方法；“Signature elements”会列出素材库中与需求相符的标志性元素（如能源首页的功率流、面包店的售罄条、休假规划器的封面矩阵和按类型编码的时间线）。在屏幕核心问题旁记录所选特征、标志性元素（可从方案中选，也可根据产品内容自创）及其在首屏的展示位置。同一种风格分配给两款产品时，不能让它们拥有相同特征：四轮测试中，跳过此步骤的屏幕都被评为同一套模板。
 
-### 2.4 Build the shell
+### 2.4 构建应用外壳
 
-Build the frame first, empty: the sidebar or rail, the top bar if the shell has one, the canvas with
-its gutters, the title row (§3 and §4). `<skill>/assets/app.css` is a neutral start for all of it:
-copy it into the project and put the sheet's tokens in its `:root`. Look at it at 1440 and at 390 before any data goes in. Do the
-grid arithmetic now and write it in a comment: the column count, the gutter, and the sum that proves
-the cards land on the canvas edges.
+先搭建空白框架：侧栏或图标栏、外壳中若有的顶部栏、带内边距的画布、标题行（§3 和 §4）。`<skill>/assets/app.css` 是中性起始样式：复制到项目中，并将方案令牌放入其 `:root`。在填入任何数据前，先检查 1440 和 390 宽度下的呈现。现在就完成网格计算并写入注释：列数、间距，以及证明卡片边缘与画布对齐的总宽计算。
 
-### 2.5 Put in the data
+### 2.5 填入数据
 
-Render every block from the dataset; draw the charts from it too, with `<skill>/assets/charts.js`
-(`Charts.line`, `Charts.bars`, `Charts.diverging`, `Charts.ring`, `Charts.barList`, `Charts.plan`,
-`Charts.bullet`, `Charts.timeline`, `Charts.matrix`, `Charts.timeStrip`; the file's header lists their
-options) or your own SVG to the rules of §6, never a chart library's defaults and never a picture of a
-chart. The newer helpers return `{ svg, legend }`: put that legend in the card's header rather than
-drawing your own, so each swatch is the mark it explains. Format every figure by §7.4: separators, fixed decimals per
-metric, a sign on every change, units as smaller grey suffixes, tabular figures, right alignment in
-columns. Use the product's own words for labels. No placeholder data: the inspector fails lorem ipsum,
-Acme, John Doe and their kind. Proof is not invented here either: no vanity totals, no "+12%" on an
-account that is a week old.
+所有区块都从数据集渲染；图表也从同一数据集生成。可使用 `<skill>/assets/charts.js`（`Charts.line`、`Charts.bars`、`Charts.diverging`、`Charts.ring`、`Charts.barList`、`Charts.plan`、`Charts.bullet`、`Charts.timeline`、`Charts.matrix`、`Charts.timeStrip`；参数选项见文件头部），或按 §6 规则自行编写 SVG。不要使用图表库默认样式，也不要放图表截图。新版辅助函数会返回 `{ svg, legend }`：将其图例放在卡片标题栏中，不要另画图例，这样每个色块都能对应其解释的图形标记。每个数值按 §7.4 格式化：加千位分隔符；每项指标的小数位固定；每个变化值带正负号；单位用较小的灰色后缀；数字使用等宽数字；列中右对齐。标签使用产品自己的用语。不要使用占位数据：检查器会判 lorem ipsum、Acme、John Doe 等为失败。证明材料同样不能编造：不要伪造虚荣总数，也不要给注册仅一周的账户标注“+12%”。
 
-### 2.6 Build the states
+### 2.6 构建状态
 
-For every block, build its empty, zero, loading and error state (§11); for every row and control, its
-hover, selected, focus and disabled state. Look at each one in the browser. A screen that only works
-with full data is half built.
+为每个区块实现空数据、零值、加载和错误状态（§11）；为每行和控件实现悬停、选中、聚焦和禁用状态。逐一在浏览器中检查。屏幕只有在数据完整时才可用，就等于只完成了一半。
 
-### 2.7 The check
+### 2.7 检查
 
 ```bash
 node <skill>/scripts/lint.mjs --app <source files or folder>
 node <skill>/scripts/inspect.mjs --app <url or path/to/index.html>
 ```
 
-A sheet dealt with `--app` switches both tools to the app rules by itself. The inspector opens the
-screen at 1440, 768 and 390 and measures what this chapter asks for: an h1 (and reports it as the
-screen's hero); a sidebar that folds on the phone; the canvas used to its right edge; panel shadows
-and borders; the number of corner radii; cards in one row that end apart, where a column of cards
-stacked with the gutter counts as one block (`ragged-row`); a blank band inside a card of over 40px,
-or over 64px before a new section's heading (`panel-void`); icons in tinted squares; numeric alignment and tabular figures; chart hues; colour
-share, and a screen with charts but no hue on its data (`no-data-hue`); placeholder data; text under
-11px; and the page rules that still hold (contrast, gradients, the banned palettes, emoji). Fix every
-`FAIL`. Treat each `WARN` as wrong unless you can defend it to a designer in one sentence.
+使用 `--app` 抽取的方案会自动将两个工具切换为应用规则。检查器会在 1440、768 和 390 宽度下打开屏幕，并测量本章规定的项目：h1（作为屏幕主视觉标题报告）；手机端是否折叠侧栏；画布是否延伸到右边缘；面板阴影和边框；圆角半径数量；同一行卡片是否底边不齐（在单列中上下堆叠且间距正确的卡片按一个区块计，标记为 `ragged-row`）；卡片内部空白带是否超过 40px，或新分区标题上方空白是否超过 64px（`panel-void`）；染色方块中的图标；数字对齐和等宽数字；图表强调色；色彩占比；图表数据没有色彩提示（`no-data-hue`）；占位数据；小于 11px 的文字；以及仍适用的页面规则（对比度、渐变、禁用配色、Emoji）。修复所有 `FAIL`。每条 `WARN` 都应视为问题，除非你能用一句话向设计师解释其合理性。
 
-Then look at the screenshots, every width, and answer these in writing. This is the critique for an
-app screen: the caps in `critique.md` for pictures, motion and the page's live element are page rules
-and do not apply here.
+然后检查每个宽度的截图，并书面回答以下问题。这是应用屏幕评审：`critique.md` 中有关图片、动效和页面可交互元素的分数上限属于网页规则，不适用于此处。
 
-1. Is the screen's question answered by the biggest thing on it, and is that read first? Is the
-   largest figure the one that answers the title row's sentence?
-2. Does every block share the screen's edges? Is there a dead strip on one side, a card stopping
-   short, an orphan cell, a stretched card with a blank band (a legend pinned to its foot, four rows
-   in a card kept at its neighbour's height)?
-3. Is colour only on data, on status and on the one primary action, and does the main data element
-   carry the one hue? Does the face you chose show on the first screen?
-4. Do the numbers add up, and do they line up digit for digit? List every fact that appears twice
-   and check that the copies agree; recompute each total and change from the values as displayed;
-   check that every relative figure names what it is against.
-5. Does every zero look like a zero and every missing value like a dash? Does every count badge sit
-   on a queue that needs action, with its noun clear from the label?
-6. Does every legend swatch match the mark it explains, and does any caption have to say which bars
-   are which (then encode it in the chart)? Does any label collide with a line or another label?
-7. On the phone, is the navigation folded away, and does each block still answer its question?
+1. 屏幕中的最大元素是否回答了核心问题，并且最先被读到？最大数值是否对应标题行提出的问题？
+2. 所有区块是否与屏幕边缘对齐？一侧是否有空白带、卡片是否提前结束、是否出现孤立单元格、卡片是否被拉高并留下空白（例如图例贴在底部，或为了和邻卡同高而强行拉伸四行内容）？
+3. 颜色是否只用于数据、状态和唯一主操作？主要数据元素是否使用了指定的唯一色相？所选产品特征是否出现在首屏？
+4. 数字是否计算正确且逐位对齐？列出所有重复显示的事实并核对是否一致；根据屏幕显示的数值重新计算合计与变化；检查每个相对数值是否说明了对照基准。
+5. 每个零值是否显示为 0，缺失值是否显示为短横线？计数徽标是否只出现在需要处理的队列上，并通过标签明确说明计数对象？
+6. 图例色块是否与它说明的图形标记匹配？是否需要通过图注来解释柱子代表什么（若需要，应将信息编码到图表中）？标签是否与线条或其他标签碰撞？
+7. 手机端是否折叠了导航？每个区块是否仍能回答自身问题？
 
-Fix the worst three, inspect again, look again. Three rounds at most. Judge the pictures: if a problem
-shows in a screenshot, it is real, whatever the code says.
+修复最严重的三个问题，再检查一次并重新评审。最多三轮。以截图为准：问题只要出现在截图中，就是真实问题，不论代码看起来如何。
 
-### 2.8 Report
+### 2.8 报告
 
-Tell the user, briefly: the style dealt (name and seed) and any redraws with their reasons; the face
-you chose and the signature element; each screen's one question; any check you allowed and why (for example `--allow icon-chips` for node-type
-tiles in a builder); and the sample data that must be replaced with real data, listed so it can be
-found.
+简要告知用户：抽取的风格（名称和 seed）及重新抽取的项目与理由；所选产品特征和标志性元素；每个屏幕要回答的一个问题；放行的检查项及原因（例如构建器中的节点类型块使用 `--allow icon-chips`）；以及必须替换为真实数据的示例数据，并逐项列出以便查找。
 
-App screens have no motion floor. Motion is feedback: press, hover, focus, a menu or a sheet opening,
-a row arriving. Nothing on the screen performs an entrance (house rule).
+应用屏幕没有最低动效数量要求。动效用于反馈：按下、悬停、聚焦、菜单/面板展开、表格行出现。屏幕中的内容不要做入场动画（本项目规则）。
 
-## 3. The shell
+## 3. 应用外壳
 
-### 3.1 Five archetypes
+### 3.1 五种典型结构
 
-| Shell | In the study | What it is |
+| 外壳类型 | 研究中的数量 | 形式 |
 | --- | --- | --- |
-| **Open plane** | 5 screens | A labelled sidebar on the page ground (or within 1-2% of it), separated by nothing or by one 1px hairline. No top bar: the header and the cards sit on the ground. The canvas is fluid with a 24-64px gutter, or a centred column. |
-| **Tinted frame, white sheet** | 8 screens | Sidebar and top bar share one tinted ground (#f6f6f6-#f9fbfc) with no rule between them; the page sits on a white sheet inset 8px from the window's right and bottom edges, radius 10-16 (median 16), a 1px #eaeaea-#ededed edge and no shadow. Variants: a flush L-frame, the inset sheet, and floating panels inset 8-12px with a 12px gap. |
-| **Ruled T-frame** | 4 screens | A 210-240px sidebar and a 64px top bar on one ground, divided only by 1px rules. The workspace switcher sits at the top bar's right end behind a full-height divider. Three of the four are dark. |
-| **Icon rail** | 3 screens | An unlabelled rail 50-60px wide (median 55); 15-18px icons on a 34-49px pitch; the active item marked by colour or by a 2% tint band; groups split by 20px hairlines. It saves about 180px of width. |
-| **No sidebar** | 3 screens | A 46-48px top bar over a centred 1088-1208px column with 152-212px gutters; the logo sits on the column's left edge. For reports, viewers and products with few destinations. |
+| **开放画布** | 5 个屏幕 | 带标签的侧栏直接放在页面底色上（或色差不超过 1-2%），不加分隔或仅用一条 1px 细线分隔。没有顶部栏，页眉和卡片直接置于底色上。画布使用 24-64px 边距的流式布局，或居中列。 |
+| **染色边框、白色纸面** | 8 个屏幕 | 侧栏和顶部栏共用一种染色底（#f6f6f6-#f9fbfc），中间不加分隔线；页面置于白色纸面上，距窗口右侧和底部边缘内缩 8px，圆角 10-16（中位数 16），边缘用 1px #eaeaea-#ededed 细线，不加阴影。变体包括齐平的 L 形框、内缩纸面，以及内缩 8-12px、间距 12px 的浮动面板。 |
+| **线框 T 形结构** | 4 个屏幕 | 210-240px 侧栏和 64px 顶栏共用一种底色，仅用 1px 细线分隔。工作区切换器位于顶栏右侧，后方有一条全高分隔线。四个屏幕中有三个为深色。 |
+| **图标栏** | 3 个屏幕 | 无文字标签的图标栏宽 50-60px（中位数 55）；图标 15-18px，间距 34-49px；当前项用颜色或 2% 染色带标出；分组间使用 20px 细线。可节省约 180px 宽度。 |
+| **无侧栏** | 3 个屏幕 | 46-48px 顶栏下方为居中列，宽 1088-1208px，边距 152-212px；Logo 与内容列左缘对齐。适用于报告、查看器和目标页面较少的产品。 |
 
-All six dark screens use one ground everywhere, divided by 1px rules of #161616-#232323 or by nothing.
-No screen in the study puts a dark or saturated sidebar against a light canvas (0 of 17).
+六个深色屏幕全页使用同一底色，以 #161616-#232323 的 1px 线分区，或完全不加分隔线。研究中的浅色画布上没有深色/高饱和侧栏（0/17）。
 
-### 3.2 Sidebar
+### 3.2 侧栏
 
-- **Width.** Labelled sidebars run 210-292px; the median is 230 and most sit at 224-240. One floating
-  sidebar card appears (280px wide, 40px in from the window edge).
-- **Rows.** A 32px hit area on a 34px pitch is the mode (7 screens); the roomy versions run 40-52px on
-  a 42-60px pitch. Icons are 14-20px, median 16, outline at about 1.5px stroke on 14 of 16 screens.
-  Labels are 14px at 400 on 12 of 16, in ink or in a grey of #4b4d4f-#63666e, about 8-10px after the
-  icon, with the label column at x 36-48.
-- **Active item.** A neutral grey pill with the label unchanged, on 8 screens: radius 4-16 (median 8),
-  inset 8-14px from the sidebar's edges, a fill of about #e9e9e9-#ededed. On dark, brightness alone:
-  the label goes from #bbb to #fff (3 screens). Colour alone on the icon or label (3, all of them
-  rails or a floating card). A tinted accent fill (3). A left accent bar once in 23. The weight
-  changes on 2. Default: the grey pill on light, brightness on dark.
-- **Groups.** Sentence-case grey labels at 12-13px, never uppercase (9 screens), with 22-56px of air
-  above and 13-33px to the first item; or hairlines instead (4). Utilities such as settings and help
-  pushed to the bottom (5).
-- **Top and bottom.** The workspace or account switcher at the top of the sidebar (7 screens), at its
-  bottom (2), or in the top bar. The bottom holds a user row (8) or one upsell (8); one of those
-  upsells is a filled accent button.
-- **The product is named** (house rule, from testing). The product's mark and name sit at the top of
-  the sidebar or rail, and the scope (workspace, team, project, account) is shown as a switcher or a
-  breadcrumb. A screen whose product cannot be named from the screenshot reads as a template.
-- **Counts on nav items** (house rule, from testing). A count appears only on a queue that needs
-  action, and its noun is clear from the label: "Requests 5", "Price changes 3". A bare "Range and
-  prices 9" left the judge asking nine of what.
-- **Labels by default.** A labelled sidebar unless the product has five destinations or fewer and the
-  screen needs the width (a research or monitoring view); an icon rail always carries the product's
-  mark at the top, a tooltip and an accessible name on every icon. Nav items are other screens, never
-  anchors into the current page (a sidebar that scroll-spies one long page was marked down twice).
+- **宽度。**带文字标签的侧栏宽 210-292px；中位数为 230px，多数在 224-240px 之间。研究中有一个浮动侧栏卡片（宽 280px，距窗口边缘 40px）。
+- **行高。**最常见的是 34px 行距、32px 点击区域（7 个屏幕）；宽松样式为 42-60px 行距、40-52px 点击区域。图标为 14-20px（中位数 16px）；16 个屏幕中有 14 个使用约 1.5px 描边图标。16 个屏幕中有 12 个将标签设为 14px、字重 400，颜色为文字色或 #4b4d4f-#63666e 灰色；距图标约 8-10px，标签列起点位于 x=36-48。
+- **当前项。**8 个屏幕使用中性灰药丸，标签文字不变：圆角 4-16px（中位数 8），距侧栏边缘内缩 8-14px，填充色约为 #e9e9e9-#ededed。深色模式仅改变亮度：标签由 #bbb 变为 #fff（3 个屏幕）。另有 3 个屏幕只改变图标或标签颜色（都为图标栏或浮动卡片），3 个使用染色强调色填充；23 个屏幕中仅 1 个使用左侧强调色条，2 个改变字重。默认做法：浅色模式用灰色药丸，深色模式只改变亮度。
+- **分组。**使用 12-13px 句首大小写灰色标签，绝不全大写（9 个屏幕）；标签上方留白 22-56px，距首个项目 13-33px；或改用细线分隔（4 个）。设置、帮助等辅助功能置于底部（5 个）。
+- **顶部和底部。**工作区/账户切换器放在侧栏顶部（7 个屏幕）、底部（2 个）或顶栏。底部放一行用户信息（8 个）或一个升级推荐（8 个）；其中一个升级推荐使用填充色强调按钮。
+- **明确显示产品名称**（测试得出的项目规则）。产品标记和名称放在侧栏/图标栏顶部；工作区、团队、项目、账户等当前范围通过切换器或面包屑展示。截图中无法辨认产品名称的屏幕看起来像模板。
+- **导航项只在待处理队列上显示数量**（测试得出的项目规则），并通过标签明确计数对象：“申请 5”“价格变更 3”。只写“范围与价格 9”会让评审追问“9 个什么”。
+- **默认显示文字标签。**除非产品目的地不超过五个且屏幕确实需要这部分宽度（如研究或监控视图），否则使用带标签侧栏。图标栏始终要在顶部显示产品标记，每个图标都应有工具提示和可访问名称。导航项应指向其他屏幕，不能作为当前页面内的锚点（侧栏滚动侦测单个长页面的做法曾两次被扣分）。
 
-### 3.3 Top bar
+### 3.3 顶栏
 
-14 of 23 screens have one; the default is none. Heights fall into two groups: 44-51px (median about
-48) on light chrome, and 64px, usually with a 1px rule. A top bar must hold something real: search,
-the workspace switcher, or the page or object name. Search sits centred on the window at 548x32 with
-a shortcut hint (2 screens), or at 457-537x36 in a no-sidebar bar. The right cluster is inset 24-46px
-from the edge. Two screens leave about 1070px of their top bar blank; both are flagged for it.
+23 个屏幕中有 14 个设置顶栏；默认不加。顶栏高度分为两类：浅色界面为 44-51px（中位数约 48px），另一类为 64px，通常带 1px 细线。顶栏必须承载实际功能：搜索、工作区切换器、页面名称或对象名称。两个屏幕的搜索框位于窗口中央，尺寸 548x32，并提示快捷键；无侧栏顶栏中的搜索框尺寸为 457-537x36。右侧控件组距边缘内缩 24-46px。有两个屏幕的顶栏约 1070px 区域为空，因此均被标记。
 
-### 3.4 Right rail and pinned columns
+### 3.4 右侧栏与固定列
 
-One screen has a right rail: a fixed 384px column in a `1fr 384px` grid with a 24px gap, starting
-level with the first card rather than with the title, its section headings outside the cards and 8px
-above each. Use one only for a stable secondary stream: recent items, the details of the selected
-object, share links. A pinned left column appears once: a 306px accounts card at the viewport height
-minus 72px, so net worth stays in view while the rest of the screen scrolls.
+一个屏幕使用右侧栏：在 `1fr 384px` 网格中设置固定 384px 列，间距 24px；其顶部与第一张卡片对齐，而非与标题对齐；栏内分区标题放在卡片外，并在其上方留 8px。有稳定的次级信息流时才使用右侧栏，例如最近项目、所选对象详情或分享链接。研究中有一个屏幕使用固定左列：账户卡片宽 306px、高度为视口高度减 72px，使净资产保持可见，其余内容可滚动查看。
 
-Five screens float a button (24-56px), and one of those buttons covers the content it sits on and is
-flagged. House rule: no floating button unless it is the screen's one primary action and covers
-nothing at any width.
+5 个屏幕使用浮动按钮（24-56px），其中一个遮挡了下方内容，因此被标记。项目规则：只有当浮动按钮是该屏幕唯一主操作，且在任何屏幕宽度下都不遮挡内容时，才允许使用。
 
-## 4. The canvas and the page title
+## 4. 画布与页面标题
 
-### 4.1 Width and gutters
+### 4.1 宽度与边距
 
-- **Fluid** (14 screens): side padding 17-64px, median 29, with 24 and 36-40 the common values;
-  content 1120-1312px wide, median about 1204.
-- **Centred** (8 screens): 624, 864, 1088, 1100, 1152, about 1190 and 1208px; median about 1126.
-  Data pages land at 1100-1250 either way. Only two personal homes go narrow (624 and 864), and both
-  are flagged for wasting the width.
-- **Top offset**, from the canvas top to the title: 20-88px, median about 36. Tools sit at 20-36;
-  greeting homes at 50-88.
-- **One gutter.** Use one gap value horizontally and vertically. Mixed gutters (12 against 16, 20
-  against 24, 16 against 12) are flagged on 8 screens.
+- **流式布局**（14 个屏幕）：侧边内边距 17-64px，中位数为 29px，常用 24px 和 36-40px；内容宽度 1120-1312px，中位数约 1204px。
+- **居中布局**（8 个屏幕）：宽度分别为 624、864、1088、1100、1152、约 1190 和 1208px；中位数约 1126px。数据页面无论采用哪种布局，宽度都在 1100-1250px。只有两个个人首页较窄（624 和 864px），但都因浪费空间而被标记。
+- **顶部偏移**：从画布顶部到标题为 20-88px，中位数约 36px。工具类页面为 20-36px；问候式首页为 50-88px。
+- **间距统一。**水平和垂直方向都使用同一间距值。混用间距（如 12 对 16、20 对 24、16 对 12）会在 8 个屏幕上触发标记。
 
-### 4.2 One left edge, one right edge
+### 4.2 左右边缘对齐
 
-The strongest screens run a single left edge from the header to the last row. One indents its page
-header by the cards' 24px padding, so the title, the card titles, the numbers and the chart all start
-on one line. Row rules may bleed 7-8px past the text column while the text stays on it.
+优秀屏幕从页眉到最后一行都沿用同一左边缘。有一个屏幕将页面标题按卡片的 24px 内边距缩进，因此总标题、卡片标题、数值和图表都从同一竖线开始。表格行分隔线可比文字列多延伸 7-8px，但文字本身仍与列对齐。
 
-The grid's arithmetic closes: 3 x 372 + 2 x 17 = 2 x 568 + 16 = 1152; 12 x 77 + 11 x 16 = 1100;
-4 x 144 + 3 x 16 = 624; a second-row card exactly as wide as the two cards above it
-(251 + 24 + 515). Write your sum down.
+网格计算必须闭合：3 x 372 + 2 x 17 = 2 x 568 + 16 = 1152；12 x 77 + 11 x 16 = 1100；4 x 144 + 3 x 16 = 624；第二行卡片宽度应恰好等于其上方两张卡片宽度之和（251 + 24 + 515）。将计算结果写下来。
 
-Failures to avoid, all from the study: cards stopping 120px short of the sheet's right edge; a 0px
-right gutter against a 40px left one; a column centred on the window instead of on the area beside
-the sidebar (204px on its left, 444px on its right); a medallion 108px off the column's axis. The
-inspector warns when the content stops well short of the right edge.
+应避免的研究中实际问题：卡片比白色纸面右缘短 120px；右边距为 0px 而左边距为 40px；内容列按整个窗口居中而非按侧栏旁的区域居中（左侧 204px，右侧 444px）；圆形徽章偏离内容列轴线 108px。内容未延伸到右侧边缘时，检查器会发出警告。
 
-**Dead space from a grid that does not fit the data** is the commonest failure in the study (10
-screens): four KPI tiles in a three-column grid, orphaning the fourth; one card alone in a
-three-column row beside 810px of nothing; a card stretched to its neighbour's height with 250px of
-blank under its legend. Choose the column count from the number of items, let a lone card span, and
-do not stretch a card's frame over empty space.
+**网格与数据不匹配而造成的空白**是研究中最常见的缺陷（10 个屏幕）：三列网格放四个 KPI，第四个落单；三列中仅一张卡，旁边留下 810px 空白；卡片被拉至与相邻卡同高，图例下方却空出 250px。列数应依据项目数量决定；单张卡可横跨多列；不要为了填满网格而拉伸卡片框架。
 
-**Cards that share a row share a bottom edge.** In testing, rows whose cards stopped 26-190px apart
-were marked down every time, by judges and by the inspector (`ragged-row`). Balance the row by its
-content first: move a list's rows so the two columns hold the same number, cap both lists at the same
-count, or pair blocks of similar height. Two cards stacked in one column beside a tall card count as
-one block: they balance when the column ends level. Only when the contents cannot balance, stack the
-two blocks, or let the shorter card fill the row height with its content top-aligned and the footer
-action (a "View all", a total) pinned to its bottom so the extra height is not a hole.
+**同一行卡片的底边应对齐。**测试中，两张卡片底边相差 26-190px 时，每次都会被评审和检查器（`ragged-row`）扣分。先按内容平衡高度：调整列表行数让两列数量相同、限制两边列表为相同行数，或配对高度相近的区块。高卡片旁边一列上下堆叠的两张卡片算作一个区块，只要整列底边齐平即可。内容无法自然平衡时，可将两块上下堆叠，或让较矮卡片填满行高、内容顶对齐，并将页脚操作（如“查看全部”或合计）固定在底部，避免多余高度变成空洞。
 
-**A stretched card stretches only when it has content to fill.** Only an action or a total may be
-pinned to a stretched card's foot; a legend or a note stays directly under its chart. In testing, a
-cover card stretched to its neighbour with its legend pinned to the bottom left 60px of blank under
-the last row, and a sell-out card left 45px above its links. When the content is short, let the card
-keep its own height (`align-items: start` on the row), move its footer link into its header, or give
-the row a block of similar height. A filtered block shrinks to its rows, or keeps a fixed number of
-rows with one sentence in the empty ones; four rows over 270px of empty card is a hole. The inspector
-warns on a blank band of over 40px inside a card (`panel-void`).
+**只有存在填充内容时才拉伸卡片。**拉伸卡片的底部只可固定操作或合计；图例或说明应紧跟图表。测试中，有张封面卡被拉伸至与邻卡同高，最后一行下方留出 60px 空白并把图例钉在最底部；售罄卡的链接上方空出 45px。内容较少时，让卡片保持自身高度（行上设置 `align-items: start`），将页脚链接移至标题栏，或与高度相近的区块配对。筛选后的区块应根据行数缩小；或保持固定行数，并在空行显示一句提示。四行内容下方留出 270px 空白就是空洞。卡片内部空白带超过 40px 时，检查器会发出 `panel-void` 警告。
 
-**Narrow blocks do not span the canvas.** A table of five columns or fewer, or a list of six rows or
-fewer, runs to about 760px at 1440 and pairs with the next block; stretched to 1300px it leaves
-400-600px voids between a name and its first figure.
+**窄区块不要横跨整个画布。**五列及以下的表格或六行及以下的列表，在 1440 宽度下控制在约 760px，并与相邻区块并排；若拉伸到 1300px，名称与首个数值间会留下 400-600px 空洞。
 
-### 4.3 The title
+### 4.3 标题
 
-- **Every screen has one h1**; the inspector fails a screen without one. 14 screens set it in the
-  canvas at 18-48px, median and mode 24, at 600-700 (700 on 8). The rest have nothing over 16px: a
-  breadcrumb or the top bar names the page. Then the breadcrumb's last item is the h1, at 16px, and
-  the screen's name is still the first thing read.
-- **A noun, not a greeting**: "Analytics", "Overview", the project's or the object's name. 3 of 23
-  greet, and one adds an emoji, which goes. A greeting suits a personal or team home only.
-- **An optional second line**: one 14-16px grey sentence about the data or the object (the finding,
-  the period, the scope), never about the interface ("the filters narrow every block…", "this page
-  shows…" read as instructions, not a product), or a 12px line
-  naming the data's source.
-- **Right of the title**: actions only when they are real (10 screens); otherwise nothing. A freshness
-  stamp ("Updated Jul 27, 4:09 PM", with a refresh button) on 6.
-- **The primary action.** 12 of 23 have no filled primary button; 5 make it near-black (#1d1f20,
-  #1f2937) or inverted white on dark; 4 fill it with the brand hue. One primary per screen.
+- **每个屏幕都设置一个 h1**；没有 h1 时检查器会判失败。14 个屏幕将 h1 放在画布中，字号 18-48px，中位数和众数均为 24px，字重 600-700（其中 8 个为 700）。其余屏幕没有超过 16px 的标题，而是由面包屑或顶栏标明页面名称；这时将面包屑最后一项设为 16px 的 h1，确保屏幕名称仍最先被读到。
+- **使用名词，不用问候语：**如“分析”“总览”、项目名或对象名。23 个屏幕中有 3 个使用问候语，其中一个还加了 Emoji，应删掉。只有个人或团队首页适合使用问候语。
+- **可选副标题：**用一行 14-16px 灰色文字描述数据或对象（关键发现、时间段、范围），不要介绍界面（“筛选器会缩小每个区块范围…”、“此页面显示…”听起来像操作说明，而非产品内容）；也可用一行 12px 文字标明数据来源。
+- **标题右侧：**只有确有实际用途时才放操作（10 个屏幕）；否则留空。6 个屏幕显示数据更新时间（如“更新于 7 月 27 日 4:09 PM”）并配刷新按钮。
+- **主要操作。**23 个屏幕中有 12 个没有填充色主按钮；5 个使用近黑色（#1d1f20、#1f2937）或深色模式下的反白按钮；4 个使用品牌色填充。每屏只设一个主操作。
 
-### 4.4 Tabs, filters and the date range
+### 4.4 标签、筛选和日期范围
 
-- **The date range** at page level (7 screens) or on each card (7), never both. A card that states its
-  own period puts it in its header, right-aligned, in grey.
-- **Underline tabs** (8 screens) always sit on a full-width 1px rule; the indicator is 1-4px (median
-  2), as wide as the label or running 8-11px past it.
-- **A segmented track** once: 48px, #f3f4f6, a white 36px active pill, and the date select inside its
-  right end, so tabs and range read as one row. A segmented control is as wide as its options, and full
-  width only below about 480px: three options spread across a 680px tablet card read as a progress bar.
-- **Control height** in title and filter rows: 28-40px, median 34, clustering at 32 and 36.
-- **Order**: scope on the left (the date first, then the filters), utility and refresh on the right.
-- **Compound filters** that read as a sentence ("Date | Jun 14 - Jul 13 | Daily"), 28px tall and 8px
-  apart, once.
-- **To the first card**: 13-64px, median 24.
+- **日期范围**要么放在页面级别（7 个屏幕），要么放在每张卡片上（7 个），不可两处同时出现。卡片如需标明自身时间段，应放在标题栏右侧并使用灰色文字。
+- **下划线标签页**（8 个屏幕）应置于全宽 1px 分隔线上；选中指示线厚 1-4px（中位数 2），宽度与标签相同，或超出 8-11px。
+- **一例分段轨道：**高度 48px，底色 #f3f4f6，选中药丸为白色、高 36px；日期选择器置于轨道最右端，使标签和日期范围成为一行。分段控件宽度应匹配选项总宽，只有约 480px 以下才铺满全宽；三个选项平铺在 680px 平板卡片上会像进度条。
+- **标题行和筛选行中的控件高度**为 28-40px，中位数 34px，常见 32 和 36px。
+- **顺序：**左侧放范围（先日期，再筛选）；右侧放辅助操作和刷新。
+- **组合筛选器**（如“日期 | 6 月 14 日 - 7 月 13 日 | 每日”）只出现一处，高 28px，项间距 8px。
+- **与第一张卡片的间距：**13-64px，中位数 24px。
 
-## 5. KPIs
+## 5. KPI
 
-- **No tile of its own.** 11 of the 20 screens with headline numbers give a KPI no tile: bare text on
-  the page or on a card (5), or one container split by 1px hairlines (6). 9 use one card per KPI,
-  61-147px tall (median about 108). The default is one container split by 1px dividers into equal
-  columns. 7 screens have no KPI row at all and put each headline number in the card that explains
-  it, which is often better.
-- **Count.** 1-6 per row, median 3-4. The count matches the grid: four KPIs get four columns.
-- **Size.** Values 16-40px, median 26, mode 24. Values in their own tile run larger (median 30) than
-  in a shared strip (median 24). Nothing at 48px or over. Labels 12-16px, median 14; the value is
-  about 1.7 times the label.
-- **Weight.** An even split: 400 on 8 screens, 600 on 6, 700-800 on 6. A large number at regular
-  weight under a semibold label is the common pattern. Bold for money only.
-- **Order.** Label above the value on 14 screens; labels grey (#6b6b6b-#aaa) on 13; sentence case.
-- **Nothing else.** No icon in a coloured circle (0 of 23), no sparkline (0 of 23), no tinted tile.
-  An info icon beside the label is fine (5 screens). Units are a smaller grey suffix: "5 mins" at 24
-  over 14, "2 m 24 s", "5 /10".
-- **The answer figure leads.** When one figure is the screen's answer (a balance, net worth, the
-  portfolio's value), it is 30-36px and at least 1.3 times its sibling figures (those at 18-24px). In
-  testing, a 24px portfolio value beside two 24px figures left the screen without a lead. No other
-  figure on the screen is larger: the biggest number answers the title row's sentence, so a
-  secondary ratio in another card stays at the siblings' size.
-- **One figure, one place.** A figure shown in the strip is not repeated in a legend beside it, and a
-  KPI strip whose every cell names a panel below (RSVPs, then an RSVPs panel) is dropped: lead each
-  panel with its own number instead.
-- **A second job.** KPIs may be the chart's series tabs or the list's type filter (the selected card
-  takes a 1.5px border). As tabs, the selected one carries a 2px rule or the active fill and an ink
-  label; the others keep a grey label and their value in ink, at 400 against the selected one's 500.
-  A grey value reads as disabled: in testing, three shops' takings set in grey because they were tabs
-  read as secondary, though they were the brief's first ask. When the tabs are the per-entity
-  breakdown the brief asks for, grey nothing and let the rule alone mark the selection. On a phone the
-  tabs become a 2-up grid with the selected cell filled, or a row that scrolls sideways; never an
-  underline floating inside the grid (`app.css` does both).
+- **不要为 KPI 单独套卡片。**20 个展示主数值的屏幕中，有 11 个不为 KPI 单独加卡片：5 个直接将文字放在页面或已有卡片上，6 个在一个容器中用 1px 细线分隔。9 个屏幕每个 KPI 使用一张卡片，高度为 61-147px（中位数约 108px）。默认做法是使用一个容器，以 1px 分隔线划分为等宽列。7 个屏幕完全没有 KPI 行，而是将每个主数值放在解释它的卡片中，这通常更好。
+- **数量。**每行 1-6 个，中位数为 3-4 个。数量应匹配网格：四个 KPI 就用四列。
+- **字号。**数值为 16-40px，中位数 26px，众数 24px。独立卡片中的数值更大（中位数 30px），共用条带中的数值较小（中位数 24px）。不要使用 48px 或更大的数值。标签为 12-16px，中位数 14px；数值字号约为标签的 1.7 倍。
+- **字重。**字重分布较平均：8 个屏幕使用 400，6 个使用 600，另 6 个使用 700-800。常见做法是大号常规字重数值搭配半粗标签。只有金额使用粗体。
+- **顺序。**14 个屏幕将标签放在数值上方；13 个使用灰色标签（#6b6b6b-#aaa）；标签使用句首大小写。
+- **避免额外装饰。**23 个屏幕中没有一个使用彩色圆形图标或迷你趋势图，也没有染色 KPI 卡片。标签旁可放信息图标（5 个屏幕）。单位使用较小的灰色后缀，例如主数值 24px、单位 14px 的“5 分钟”，或“2 分 24 秒”“5 /10”。
+- **核心答案数值应最突出。**当某个数值是屏幕答案（如余额、净资产、投资组合价值），应设为 30-36px，至少是同组其他数值（18-24px）的 1.3 倍。测试中，24px 的投资组合价值与两个同为 24px 的数值并列，导致屏幕缺乏重点。屏幕上不得有比它更大的其他数值：最大数值应回答标题行的问题，其他卡片中的次要比例应与同组数值一样大。
+- **每个数值只出现一次。**条带中出现的数值不要在旁边的图例重复；如果 KPI 条带的每个单元都对应下方卡片（如 RSVP 总数和 RSVP 卡片），就删除 KPI 条带，让每张卡片用自己的数值开头。
+- **兼任第二种用途。**KPI 可作为图表系列标签，或列表类型筛选器（选中卡片加 1.5px 边框）。作为标签页时，选中项使用 2px 指示线或填充色，并配主文字色标签；其他项用灰色标签、主文字色数值，字重 400，选中项为 500。灰色数值会被看作禁用：测试中，三家商店将销售额设置为灰色标签页，虽然这是需求最关注的数据，却显得像次要信息。若标签页展示的是需求要求的实体分类，不要把任何数值变灰；仅用指示线标记选中项。手机端将标签页改成两列网格并填充选中单元，或改成可横向滚动的一行；不要让下划线悬浮在网格内（`app.css` 同时提供两种方案）。
 
-### Deltas
+### 变化值
 
-- Optional: 9 of the 20 KPI screens show one; 11 do not.
-- 10-15px (median 14), never larger than the label. Text or a small glyph on 6 screens; a pale pill
-  on 3.
-- **The window in words**: "vs prior 30 days", "in the last 90 days", "from 0 (last 4 weeks)" (7 of
-  the 9).
-- **Colour only the number**, or set the whole delta in grey.
-- **Colour says good or bad, not up or down** (house rule, from testing). Every metric has a good
-  direction: latency, error rate, cost, churn and time-to-reply are better when they fall. A change
-  in the bad direction puts `--negative` on the number (or a small down-pointing glyph in that
-  colour); a change in the good direction is `--positive` or grey. A judge read a 2.5× rise in errors
-  set in the same grey as a rise in visits as hiding the screen's only bad news.
-- **Zero or undefined change is grey.** The study's commonest KPI failure is a zero or undefined change
-  shown as a signal: three identical green "up 100%" pills grown from zero, a ">999%", a bold red
-  "0.00%", a green "+0". When the prior period was zero, write "+4 (new)"; when there is nothing to
-  compare, a short grey dash where the delta would be.
+- 可选：20 个含 KPI 的屏幕中有 9 个显示变化值，11 个没有。
+- 字号 10-15px（中位数 14px），不能大于标签字号。6 个屏幕用文字或小图形表示；3 个使用浅色药丸标签。
+- **用文字说明比较时间范围：**“与此前 30 天相比”“过去 90 天”“从 0 开始（过去 4 周）”（9 个变化值中有 7 个这样做）。
+- **只给数值上色，**或将整个变化值设为灰色。
+- **颜色表示好坏，而非单纯上升/下降**（测试得出的项目规则）。每项指标都有利好方向：延迟、错误率、成本、流失率和回复耗时都越低越好。一个变化
+  变化不利时，数值使用 `--negative`（或同色的小型向下箭头）；变化有利时使用 `--positive` 或灰色。评审将错误率上升 2.5 倍显示成与访问量上升相同的灰色，认为是在隐藏屏幕唯一的坏消息。
+- **零变化或未定义变化使用灰色。**研究中最常见的 KPI 错误，是把零变化或未定义变化当作信号：三个相同的绿色“上升 100%”药丸（其实由零增长产生）、“>999%”、加粗红色“0.00%”、绿色“+0”。前一周期为零时写“+4（新增）”；没有可比较数据时，在变化值位置放一条短灰线。
 
-## 6. Charts
+## 6. 图表
 
-### 6.1 Which chart for which question
+### 6.1 根据问题选择图表
 
-| Question | Form | In the study |
+| 问题 | 图表形式 | 研究中的数量 |
 | --- | --- | --- |
-| Is it moving over time? | One line; an area only with a fill of 15% or less | 9 screens |
-| How much per period? | Columns with square corners | 3 |
-| How is it distributed? | A histogram with equal bins | 1 (its unequal bins are flagged) |
-| Who ranks? | A sorted horizontal bar list, or the row's fill as the bar in a one-figure list | 3 |
-| What share? | A thin ring, or a 100% stacked bar with 2px seams; five parts at most | 5 |
-| How far to the target? | A progress bar, both ends labelled, the fill the true ratio | 4 |
-| How much of the plan is used? | A track as long as the plan, the spent part filled, what is already committed as a lighter segment, an overrun past the track's end in the negative colour (`Charts.plan`) | house rule |
-| Has it drifted from its target? | One row per part: the current share as a bar with a 1px tick at the target (`Charts.bullet`); never two stacked bars to compare | house rule |
-| Where? | A map with a list beside it; the list carries the magnitudes | 1 |
-| Per period, and the running total? | The two side by side at equal width, with the same dates | 1 |
-| Which way did it flow, and how much? | Columns above and below one zero line on one scale, the axis signed and captioned on each side ("Sold" above, "Bought" below), a marked period in a second tone with its own legend entry (`Charts.diverging`) | house rule |
-| Who is away when? | A timeline of people by day, each kind of booking its own mark (`Charts.timeline`) | house rule |
-| Is there enough cover? | A team-by-day matrix of slack against the minimum (+2, +1, 0, −1), one hue ramping toward the negative colour, the headcount on hover (`Charts.matrix`) | house rule |
-| When in the day, against last time? | One row per item on a shared opening-to-closing axis: a 2px grey track, an ink dot for today, a hollow tick for the comparison day (`Charts.timeStrip`) | house rule |
+| 随时间变化吗？ | 一条折线；面积图填充不超过 15% | 9 个屏幕 |
+| 每个周期是多少？ | 直角柱状图 | 3 个 |
+| 分布如何？ | 分箱宽度相同的直方图 | 1 个（分箱不均匀已标记） |
+| 排名如何？ | 排序后的横向柱状列表；或单指标列表中以行填充作为柱条 | 3 个 |
+| 占比多少？ | 细环图；或带 2px 分隔的 100% 堆叠条，最多五部分 | 5 个 |
+| 距离目标还有多远？ | 进度条，两端均标注，填充量按真实比例显示 | 4 个 |
+| 计划已使用多少？ | 长度对应总计划的轨道，已用部分填充，已承诺部分使用较浅区段；超出轨道部分使用负向颜色（`Charts.plan`） | 项目规则 |
+| 与目标偏离多少？ | 每个部分一行：当前占比用柱条表示，目标用 1px 刻度线标记（`Charts.bullet`）；不要用两根堆叠条进行比较 | 项目规则 |
+| 地点分布在哪？ | 地图旁配列表；列表展示具体数量 | 1 个 |
+| 每个周期和累计总量分别是多少？ | 两张图并排且等宽，使用相同日期 | 1 个 |
+| 流量方向和规模如何？ | 所有正负柱共用一条零线和一个刻度；坐标轴带正负号，两侧均有说明（上方“售出”，下方“买入”）；用第二种色调标记指定时段并加入图例（`Charts.diverging`） | 项目规则 |
+| 谁何时不在岗？ | 按天排列的人员时间线，每种预约使用独立标记（`Charts.timeline`） | 项目规则 |
+| 人手是否满足最低要求？ | 按团队/日期展示相对最低人数的余量矩阵（+2、+1、0、−1）；用单一色相渐变至负向颜色；悬停显示人数（`Charts.matrix`） | 项目规则 |
+| 当天某时刻与上次相比如何？ | 每个项目一行，共用营业起止时间轴：2px 灰色轨道、代表今天的墨色圆点、代表对比日期的空心刻度（`Charts.timeStrip`） | 项目规则 |
 
-Three more, from testing:
+另外三条经过测试的规则：
 
-- **The pair of per-period bars and the running total is used once per screen**, and only when the
-  total crosses a line that matters (capacity, a target). Three such pairs in six charts read as one
-  pattern stamped out.
-- **A series that is flat except for one event** gets at most two-thirds of the width and about 140px of
-  height, or a range capped at about twice its reference line with the off-scale peak labelled
-  (`Charts.line({ max })`). A full-width plot that is 85% empty was the biggest block on a first
-  screen and was marked down.
-- **A forecast is not a fact**: after today the line is dashed and the end value is labelled
-  (`Charts.line({ today, endLabel })`), with the gap to the target bracketed when there is one.
-- **What the brief asks to see over time is drawn on the first screen.** KPI cells may switch the chart
-  only between metrics the brief did not name.
+ - **每屏最多使用一次“周期柱状图 + 累计总量”组合，**且仅当累计值跨越重要阈值（容量、目标）时使用。六张图中出现三组此类组合，会显得像重复套用同一模板。
+- **除单个事件外其余都平稳的序列**最多占三分之二宽、高约 140px；或将坐标范围限制为参考线约两倍，并标注超出范围的峰值（`Charts.line({ max })`）。首屏曾出现全宽图表却有 85% 空白，因此被扣分。
+- **预测不是事实：**今天之后的曲线使用虚线，并标注终值（`Charts.line({ today, endLabel })`）；若存在目标，则用括号标出与目标的差距。
+- **需求明确要求展示时间变化时，必须在首屏画出来。**只有需求没有点名的指标，才允许通过 KPI 单元切换图表。
 
-When there are only a few numbers, draw no chart: four screens skip it, and the settings page links
-to the analytics screen with "View more".
+数字很少时不要画图表：研究中有四个屏幕省略图表；设置页通过“查看更多”链接到分析页面。
 
-### 6.2 One question, one series
+### 6.2 一个问题，一条数据系列
 
-One series per chart is the norm; three is the most any screen draws. To show another metric, switch
-it with a control (a segmented control, a dropdown, the KPIs as tabs) instead of overlaying lines.
-Plots run 112-264px tall (median about 195) and 316-1136px wide (median about 570), an aspect of 1.8
-to 5.2.
+每张图通常只展示一条数据系列；任何屏幕都不应超过三条。需要展示其他指标时，用控件切换（分段控件、下拉菜单或将 KPI 设为标签页），不要叠加多条折线。图表高度为 112-264px（中位数约 195px），宽度为 316-1136px（中位数约 570px），宽高比为 1.8 到 5.2。
 
-### 6.3 Axes and gridlines
+### 6.3 坐标轴与网格线
 
-- **Gridlines** run horizontally only on 7 of the 12 cartesian charts, both ways on 3, and not at all
-  on 2. Use 3-5 (the study runs 3-7, median 4-5): 1px, solid, about #e5e5e5 on light (range
-  #cfcfd2-#f2f2f2), #2b2b2b on #111. Dashed lines are allowed in chart grids (4 screens: 3/3, 4/4,
-  3/2.5) and nowhere else on the screen.
-- **No y-axis line.** The baseline is the one heavier line (2px on two screens, 1px on one); full axes
-  on one.
-- **Y ticks**: 4-7, median 5, at 11-16px (median 12) in grey (#5f5f5f-#6c6c6c), on the left (8
-  screens) or the right (2). Round, even steps (0/5/10/15%; 0-600 by 150), the top tick above the
-  maximum, integers for counts, and zero as the baseline for bars and counts.
-- **Never without a scale.** Two screens draw no y-scale and show magnitude only on hover; both are
-  flagged. So are uneven ticks (0/3/6/10), a 0.8 tick on a count, a top tick equal to the maximum so
-  the line hits the plot's edge, and a cumulative axis that starts at 1.
-- **Axis text no larger than the data.** 15-16px ticks beside 14px values are flagged as louder than
-  the numbers.
-- **X labels**: 4-8 per chart, flat, never rotated (40 degrees is flagged), the first and last pulled
-  inside the plot, on one step all the way: a forced closing label after 14:00 on a 90-minute step
-  left a short last gap that a judge measured. Choose a step that lands on the end (hourly from 08:00
-  to 15:00) or leave the end unlabelled. Labelling only the two ends hides when things happened. Irregular dates on a
-  categorical axis are flagged: time goes on a time scale.
+- **网格线**：12 个笛卡尔图表中，7 个只显示水平网格线，3 个横纵均有，2 个完全没有。使用 3-5 条（研究范围为 3-7 条，中位数 4-5）：1px 实线，浅色模式约 #e5e5e5（范围 #cfcfd2-#f2f2f2），深色模式在 #111 底色上使用 #2b2b2b。虚线只允许用于图表网格（4 个屏幕：3/3、4/4、3/2.5），屏幕其他位置禁止使用。
+- **不要画 y 轴线。**基线是唯一较粗的线（两个屏幕使用 2px，一个屏幕使用 1px）；只有一个屏幕绘制了完整坐标轴。
+- **Y 轴刻度：**4-7 个，中位数为 5；字号 11-16px（中位数 12），颜色为灰色（#5f5f5f-#6c6c6c）；放在左侧（8 个屏幕）或右侧（2 个）。刻度应为均匀整数步长（0/5/10/15%；0-600 每 150 一格）；顶部刻度须高于最大值；计数用整数；柱状图和计数图以零作为基线。
+- **不能没有刻度范围。**两个屏幕完全没有 y 轴刻度，只在悬停时显示数值，因此都被标记。刻度不均匀（0/3/6/10）、计数刻度使用 0.8、顶部刻度等于最大值导致折线撞到图表边缘，以及累计轴从 1 开始，也都会被标记。
+- **坐标轴文字不能比数据更显眼。**14px 数据旁使用 15-16px 刻度文字，会显得刻度比数值更突出，因此会被标记。
+- **X 轴标签：**每图 4-8 个，水平显示，绝不旋转（旋转 40 度会被标记）；首尾标签放在图表内部；整个轴使用一致步长。研究中有一例在 90 分钟步长下强行添加 14:00 后的结束标签，导致末尾间隔过短，评审测出了问题。应选择能准确落在终点的步长（如 08:00 到 15:00 每小时一格），否则不标终点。只标两端会掩盖事件发生时间。分类轴上的日期间隔不规则也会被标记：时间数据应使用时间刻度。
 
-### 6.4 Marks
+### 6.4 图形标记
 
-- **Lines** 1-3px, median 2, in straight segments. Four screens smooth their lines, and one smoothed
-  curve invents values between daily totals (flagged), so draw straight segments. No point markers,
-  except a hover dot (8px on one screen).
-- **Fill**: none on 7 of 10 time charts. At most a flat tint of about 14%, or a fade from the line to
-  transparent over 150-200px.
-- **Bars** have square corners (4 screens), or at most a 4px top radius with a square bottom on the
-  baseline. Stacked segments are split by a 1-2px seam.
-- **Colour.** One hue per chart. The accent touches only data on 8 screens, and data ink is under 3%
-  of the pixels on most. Neutral series are fine and often better: a near-black line that turns pale
-  grey after the cursor; a white line against a red one; signs instead of colour ("+$24,000,000").
-  But the one hue, when the style has one, goes on the screen's main data element (today's series,
-  the booked bars, the current period, the margin that breaks), not on a secondary chart or a delta:
-  in testing, an all-ink screen with no hue on any of its data read as a kit.
-  One subject keeps one hue across the screen: the same subscribers drawn pink in one chart and indigo
-  in the next is flagged. Unrelated hues on one screen (three, five) are flagged every time. Status
-  colours are for status. The inspector warns over four hues and fails over six.
-- **Legends.** None for a single series (9 charts): the title or the dropdown names it. Otherwise five
-  items at most, as a 5-8px dot with a 12-14px grey label in the card's header, or as a small table
-  (dot, name, value, change) that makes the legend carry data. Never list a series that has no data
-  (flagged). Every swatch is the mark it explains, scaled down: the legend dot is the line's colour,
-  a hatched bar's swatch is hatched. A swatch drawn separately from the mark drifted from it in testing
-  (a black outline with a red edge explaining a red outline); the helpers return the legend built from
-  the same style object as the marks.
-- **Rings** only for three to five parts of a whole that are not already listed beside them (a ring
-  redrawing the spent, due and left figures of the tile next to it was marked redundant). Never
-  labelled on the slices; the total sits in the centre or beside the ring. The
-  screens noted for their rings use thin strokes: 3-5px on a 90-154px ring, 8px on 182px. Two others
-  use 28 and 37px.
-- **Progress bars** are 4-24px tall (median 8), fully rounded, with both ends labelled ("Skilled 200"
-  and "Expert 2,000"); the fill is the true ratio, so 303 on that scale fills 22px of 392. A zero has
-  no stub (a 6px stub at zero is flagged).
-- **Tooltips** are bare text or a plain box without an arrow: label and value on one line.
-- **Annotate the event that matters.** A step or a spike more than about three times the usual change
-  gets a 1px marker and a 12px label naming its cause ("Deploy a3f09c1", "Newsletter featured");
-  reference lines (a budget, an SLO, a start time) are 1px dashed with their label at the end. In
-  testing, an unexplained jump was the first thing a judge asked about. `Charts.line`,
-  `Charts.bars` and `Charts.diverging` take `annotations` and `reference`.
-- **Labels never collide.** Annotation labels sit in rows above the plot, each beside the top of its
-  own leader line, and no leader line runs through another label; the rows are reserved only when a
-  label exists, so a chart without one has no dead band above it. The "Now" label of a forecast goes
-  on whichever side of its line the series does not cross. Lay labels out after the fonts load, or
-  the label set changes between loads (it did in testing). The helpers do all of this; give a label
-  that may not fit a `short` form.
-- **Use the helper, then extend it.** Draw charts with `assets/charts.js` and add what a chart needs to
-  it, rather than writing new axis code: in testing, every chart written from scratch on a phone put
-  its y labels on top of its line.
-- **Short and empty histories are drawn honestly**: a flat zero line with one spike, missing bars for
-  empty periods, no padded y-range, no "No data" picture. Do not give one point the screen's largest
-  plot, though: a lone dot in a full-size grid reads as barren (flagged once).
+- **折线**宽 1-3px，中位数为 2px，使用直线段。四个屏幕将折线平滑处理，其中一个平滑曲线在每日总数之间虚构了数据（因此被标记）；应使用直线段。不要显示数据点标记，悬停圆点除外（有一个屏幕为 8px）。
+- **填充：**10 张时间图中有 7 张没有填充。最多使用约 14% 不透明度的纯色，或在 150-200px 范围内从折线渐变至透明。
+- **柱条**使用直角（4 个屏幕），最多仅在顶部采用 4px 圆角，底部必须与基线齐平。堆叠区段之间用 1-2px 细线分隔。
+- **颜色。**每张图只用一种色相。8 个屏幕仅在数据上使用强调色；多数屏幕的数据色像素低于 3%。中性色系列通常也很合适，甚至更好：如近黑折线在光标经过后变为浅灰、白线与红线对照，或用符号代替颜色（“+$24,000,000”）。但风格指定的唯一色相应放在屏幕主要数据元素上（今日系列、已预约柱、当前周期、关键利润率），而不是次级图表或变化值。测试中，所有数据都使用墨色、完全没有色相提示的屏幕看起来像模板。
+  同一主题在单屏中保持同一色相：例如同一批订阅用户在一张图中为粉色，另一张图中为靛蓝，会被标记。每屏出现多种无关色相（三种、五种等）也会被标记。状态色仅用于表达状态。超过四种色相时检查器警告，超过六种则判失败。
+- **图例。**单系列图表不需要图例（9 张图），由标题或下拉框说明系列即可。多系列图表最多五项：在卡片标题栏中使用 5-8px 圆点和 12-14px 灰色文字，或改用包含圆点、名称、数值和变化量的小表格，让图例本身承载数据。绝不要列出没有数据的系列（会被标记）。每个色块都应是其所解释图形标记的缩小版：折线的图例点使用同一颜色，斜线柱条的图例也应带斜线。测试中，单独绘制的色块会与图形标记脱节（如用红边黑框解释红色轮廓）；辅助函数会从同一个样式对象生成图形标记和图例。
+- **环形图**仅用于展示三到五个整体组成部分，且这些数据未在旁边列出（若环形图重复展示邻近卡片中的已用、到期和剩余数值，会被视为冗余）。不要在扇区上直接标注；总数放在环形中央或旁边。研究中受关注的环形图使用细描边：90-154px 直径时为 3-5px，182px 时为 8px。另有两个使用 28px 和 37px 描边。
+- **进度条**高 4-24px（中位数 8px），使用全圆角，并标注两端（“熟练 200”“专家 2,000”）；填充长度对应真实比例，因此 392px 长的轨道上，数值 303 应填充 22px。零值不得出现短条（零值显示 6px 短条会被标记）。
+- **工具提示**使用纯文字或不带箭头的简洁方框，一行显示标签和值。
+- **标注关键事件。**变化幅度超过平常约三倍的阶跃或峰值，应使用 1px 标记和 12px 标签说明原因（“部署 a3f09c1”“Newsletter 推荐”）；参考线（预算、SLO、起始时间）使用 1px 虚线，并在末端标注。测试中，评审首先会追问无法解释的跳变。`Charts.line`、`Charts.bars` 和 `Charts.diverging` 支持 `annotations` 与 `reference`。
+- **标签不能碰撞。**注释标签按行放在图表上方，并靠近各自引导线的顶端；引导线不得穿过其他标签。仅存在标签时才预留标签行，避免无注释图表上方出现空白带。预测图的“现在”标签放在折线不会穿过的一侧。字体加载后再布局标签，否则不同加载过程中标签位置可能变化（测试中确实发生过）。辅助函数会处理布局；可能较长的标签应提供 `short` 短标签。
+- **先用辅助函数，再扩展。**使用 `assets/charts.js` 绘制图表，并按需扩展，而不是从零编写坐标轴代码：测试中，所有手机端从头编写的图表都让 y 轴标签压在线条上。
+- **诚实呈现短期或空历史数据：**零值基线配一个峰值、空周期缺少对应柱条、不扩张 y 轴范围、不用“无数据”占位图片。但不要让单个数据点占据整屏最大图表：全尺寸网格中只有一个点会显得空荡（有一次被标记）。
 
-## 7. Tables and lists
+## 7. 表格与列表
 
-### 7.1 Rows
+### 7.1 行
 
-- Single-line data rows: 36-53px, median 45.
-- Two-line rows with media: 56-92px, median 72. The pitch is the media's height plus 24-32px
-  (48 + 24, 48 + 32, 50 + 30).
-- Key-value and legend rows inside cards: 21-32px.
-- In a two-line cell, line 2 sits about 21px below line 1 (19-23), one size smaller (12-14px) and
-  grey. Two-line labels need a 40-44px pitch at least: on a 32px pitch a subline nearly touched the
-  next row's name and the list ran together (house rule, from testing).
-- Overview lists show 2-5 rows.
+- 单行数据行：36-53px，中位数为 45px。
+- 带媒体的双行数据行：56-92px，中位数为 72px。行距为媒体高度加 24-32px（48 + 24、48 + 32、50 + 30）。
+- 卡片内键值对和图例行：21-32px。
+- 双行单元格的第二行位于第一行下方约 21px（19-23px），字号小一级（12-14px）且颜色为灰色。双行标签的行距至少 40-44px：使用 32px 行距时，副标题几乎会碰到下一行名称，使列表粘连（测试得出的项目规则）。
+- 总览列表显示 2-5 行。
 
-### 7.2 Header
+### 7.2 表头
 
-- 11-14px, median 12, mostly regular weight, grey, sentence case (9 of the 11 headed tables). The one
-  uppercase header in the study is flagged as louder than the data.
-- **No fill band** (0 of 11) and **no rule under it** on 8 of 11. Where there is a rule, it is the
-  strongest line in the table (#e5e7eb over #f3f4f6 row rules).
-- Header row 36-40px.
-- Numeric headers are right-aligned and flush with their values; a header that stops 15px short of
-  its column is flagged. A header over a control aligns with the control it labels (centred over a
-  column of steppers), and a delta beside a stepper gets its own narrow unlabelled column; three
-  alignments in one header row were flagged.
-- A sort glyph on the active column only.
+- 字号 11-14px，中位数为 12px；大多使用常规字重、灰色和句首大小写（11 个带表头的表格中有 9 个如此）。研究中唯一的全大写表头被标记为比数据更突出。
+- **不加填充色带**（11 个中 0 个），且 11 个表格中有 8 个**不在表头下加分隔线**。若使用分隔线，应是表格中最明显的一条（#e5e7eb；行分隔线为 #f3f4f6）。
+- 表头行高为 36-40px。
+- 数值表头右对齐，并与数值列边缘齐平；表头比列内容短 15px 会被标记。控件上方的表头应与控件对齐（例如位于微调控件列中央）；微调控件旁的变化值应单独放在窄小的无标题列中。同一表头行出现三种对齐方式会被标记。
+- 只在当前排序列显示排序图标。
 
-### 7.3 Dividers
+### 7.3 分隔线
 
-- **No zebra striping** (0 of 23).
-- No row dividers on about half the lists; they rely on a 61-92px pitch or on 2-8px gaps between
-  filled rows.
-- When present: 1px, 3-7% darker than the surface (#ededed-#f4f4f4 on white; #161616 on #000,
-  #1b1a1f on #131217).
-- Extent: bleeding 8-9px past the text edge; starting at the text column and skipping the media; or
-  the full inner width. Pick one per screen.
+- **不使用斑马纹**（23 个屏幕中为 0）。
+- 约一半列表没有行分隔线；靠 61-92px 行距或填充行之间的 2-8px 间距区分。
+- 使用分隔线时：宽 1px，比表面深 3-7%（白底用 #ededed-#f4f4f4；#000 底色用 #161616；#131217 底色用 #1b1a1f）。
+- 分隔线可比文字边缘多延伸 8-9px、从文字列起始并绕过媒体，或铺满整个内宽。每个屏幕选一种方式。
 
-### 7.4 Figures and alignment
+### 7.4 数值与对齐
 
-- **Numbers right-aligned**, in tabular figures or a monospace. Every left-aligned numeric column and
-  every column of proportional digits in the study is flagged (durations "00:00:12" and "00:00:04"
-  that jitter, cents that drift).
-- **Fixed decimals per metric**: money 2, percentages 1 or 2, counts none. Thousands separators
-  everywhere ("$16,531.54"); abbreviate only in a capacity line ("12.7k of 20.0k"). A sign on every
-  change ("-$0.09", "+10,100 (+0.20%)"). No space after the currency sign (one screen's "$ 89.00"
-  beside "$15.00" is flagged).
-- **The identity column gets the most width**, about a third to a half of the table, and it is never
-  the one cut off at desktop width: shorten names editorially first (drop the issuer every row
-  shares, the share class, "Ltd") and use the same short name at every width.
-- **One right edge per row or card**: every right-aligned figure inside a card or row ends on the same
-  padding line (a days-in-stage figure 18px short of the value above it reads as a second edge).
-- **Two measures stack in one cell** rather than taking two columns: a count over its 12px grey
-  percentage, a date over its time, a money value over the amount in units, both lines on one right
-  edge.
-- **Dates** in ISO form and right-aligned where rows are compared ("2024-02-15"); in words for
-  recency ("Today", "Yesterday", "6 days").
-- **IDs** in a monospace at body size, truncated to about 8 characters with an ellipsis and a copy
-  icon 12px after.
-- Truncate to one line with an ellipsis; never break inside a word.
-- **A breakdown in a narrow card** ("Headingley 6 · Chapel Allerton 5 · Meanwood 3") goes in fixed
-  mini-columns, or each item is `nowrap` with its separator attached to the next item, so no line ends
-  on a dangling "·".
-- **An edited cell shows that it changed** (house rule, from testing). In an editable grid a changed
-  value carries a mark (a dot, a tinted border), and the column header or a caption names the
-  baseline ("vs the usual Monday"); a bare grey "+5" beside a stepper was read as noise.
+- **数值右对齐**，使用等宽数字或等宽字体。研究中所有左对齐数字列和比例数字列都被标记（例如“00:00:12”和“00:00:04”宽度变化导致抖动，金额的小数位也无法对齐）。
+- **每种指标固定小数位：**金额保留 2 位，百分比保留 1 或 2 位，计数不保留小数。所有大数都使用千位分隔符（“$16,531.54”）；只有容量说明中可缩写（“12.7k / 20.0k”）。所有变化值都带正负号（“-$0.09”“+10,100（+0.20%）”）。货币符号后不要留空格（研究中“$ 89.00”与“$15.00”并列，被标记）。
+- **身份列最宽，**约占表格宽度的三分之一到一半；桌面端绝不能被截断。应先精简名称（删除每行重复的发行方、股份类别、“Ltd”等），并在所有屏幕宽度下保持同一简称。
+- **每行/卡片保持同一右边缘：**卡片或行中的右对齐数值都应落在同一内边距线上（某天数值比上方数值短 18px，会看成另一条边缘）。
+- **两个度量放在同一个单元格内上下排列，**不要拆成两列：如 12px 灰色百分比上方放计数、时间上方放日期、金额上方放换算单位，两行共用同一右边缘。
+- **日期**在行间比较时使用 ISO 格式并右对齐（“2024-02-15”）；表示最近时间时使用文字（“今天”“昨天”“6 天前”）。
+- **ID**使用正文大小的等宽字体，截断至约 8 个字符并显示省略号，后方留 12px 放复制图标。
+- 截断为单行并加省略号；绝不要在词语中间换行。
+- **窄卡片中的分项说明**（“Headingley 6 · Chapel Allerton 5 · Meanwood 3”）使用固定微型列；或为每项设置 `nowrap`，并将分隔符与后一项绑定，避免行尾单独留下“·”。
+- **编辑过的单元格应明确显示变更**（测试得出的项目规则）。可编辑网格中，已修改的值应加标记（圆点、染色边框）；列标题或图注应说明对比基准（“与常规周一相比”）。微调控件旁单独放一个灰色“+5”会像噪声。
 
-### 7.5 Ink inside rows
+### 7.5 行内文字颜色
 
-- Only the identity and the key number get the primary ink; everything else is grey ("5" in ink,
-  " /10" in grey).
-- A missing value is a grey dash; a real zero is printed ("$0", "0.00%", "0% (0)").
-- The sign lives in the text, not in the colour: income green with a "+", expenses in ink, no red on
-  every negative.
-- Link colour on the name cell only, with no underline.
+- 只有身份信息和关键数值使用主文字色；其他内容使用灰色（数字“5”用主文字色，“/10”用灰色）。
+- 缺失值用灰色短横线；真实零值应直接显示（“$0”“0.00%”“0% (0)”）。
+- 正负含义由文字中的符号表达，而非颜色表达：收入使用绿色并带“+”，支出使用主文字色，不要所有负数都标红。
+- 仅名称单元格使用链接色，不加下划线。
 
-### 7.6 Status pills
+### 7.6 状态标签
 
-- 15-28px tall (median 20), text 9-14px in the study (median 12) at 500; nothing under 11px here. A
-  full pill or a 3-5px tag.
-- A pale tint with dark text of the same hue, optionally a 1px border one step darker: #dcfae5 with
-  #04250e, #ffedea with #831c1e.
-- Neutral states are monochrome chips with a glyph ("Public" with a globe).
-- A state machine uses one hue at three intensities: grey for off, the full hue for the call to
-  action, a dark tint for running. A saturated fill with white text only for that one call to action,
-  and only while it is rare: when more than about a fifth of the visible rows carry it, it becomes a
-  stripe of black blobs louder than the data (marked down in testing); use the pale pair or a 6px dot
-  with an ink label instead.
-- **One status mark per row.** A tag and a badge that say the same thing are flagged.
-- **A chip is never squeezed.** Tags and pills are `flex: none; white-space: nowrap`: in testing a
-  table column collapsed an environment chip to a 12px box with its word spilling out.
+- 高 15-28px（中位数 20px），研究中的文字为 9-14px（中位数 12px）、字重 500；本项目不得小于 11px。使用完整药丸或 3-5px 高的标签条。
+- 使用浅色同色系底纹搭配深色文字，可选用深一级色值加 1px 边框：#dcfae5 搭配 #04250e，#ffedea 搭配 #831c1e。
+- 中性状态使用单色标签并配图形符号（如地球图标旁的“公开”）。
+- 状态机使用同一色相的三种强度：关闭为灰色、主操作使用完整色、运行中使用深色调。饱和底色配白字只用于唯一主操作，且仅在该状态少见时使用：若约五分之一的可见行都带此状态，就会形成比数据更抢眼的黑色条带（测试中因此扣分）；此时改用浅色搭配，或 6px 圆点加主文字色标签。
+- **每行只用一个状态标记。**表达相同内容的标签和徽标同时出现会被标记。
+- **不要挤压标签。**标签和药丸设置为 `flex: none; white-space: nowrap`。测试中，表格列曾将环境标签挤成 12px 宽，文字溢出框外。
 
-### 7.7 Media
+### 7.7 媒体素材
 
-16px logos in dense rows; 24-32px avatars; 48-50px in two-line rows. Circles for people, tokens and
-companies; a 2-3px radius for artwork and flags; 8px for photographs. One fixed media slot down the
-list so the text starts on one edge (a 50px slot with the text 16px after it). Media-to-text gap
-10-16px, median 12.
+密集行中的 Logo 为 16px；头像为 24-32px；双行行高时为 48-50px。人物、Token 和公司使用圆形；艺术品和旗帜使用 2-3px 圆角；照片使用 8px 圆角。列表中的媒体槽位固定宽度，使文字统一从同一边缘开始（例如 50px 槽位，后方间距 16px）。媒体和文字间距为 10-16px，中位数为 12px。
 
-### 7.8 Actions and paging
+### 7.8 操作与分页
 
-- **No pagination on an overview** (0 of 23). Cap the rows and link out: "View all" in the section
-  header, a 30px outlined button under the list, a full-width 32px bar. State the total ("3 tracks").
-- Row actions: none on 9 screens; otherwise one kebab at the far right. Reserve a trailing action
-  column only when most rows carry the action; otherwise the action is an ink text action on the
-  row's second line and the figures stay flush to the card edge. When a row needs doing
-  (a bill to pay, an order to pack, a failed deploy), its action is a visible ghost button or an ink
-  text action in one fixed trailing column, at the same pitch for every row; never muted grey text,
-  and never stacked under the amount so the rows change height.
-- Checkboxes only where bulk actions exist (one screen: 18px, 2px stroke, 3px radius).
-- Hover and selected: a 1px outline at 6px radius overhanging the panel by 1px, or a darker border
-  with a 1px ring. No hover that changes the fill was seen. In a list that drives a detail pane (an
-  inbox, a queue), the selected row takes the `--active` fill of the nav pill instead, so it cannot be
-  mistaken for a focus ring or a hover (house rule, from testing).
-- Toolbar: one search, 30-36px tall (256x30, 252x36, 316x32).
-- **A full list screen** (house rule; the study has none): state the total above the table, keep the
-  header row in view while scrolling, and page or load more at the end with the range shown
-  ("1-50 of 1,284").
+- **总览页不做分页**（23 个屏幕中为 0）。限制行数并提供跳转：“查看全部”放在分区标题栏中；或在列表下方使用 30px 高的描边按钮、全宽 32px 操作条。注明总数（如“3 条赛道”）。
+- **行操作：**9 个屏幕没有行操作；其他屏幕在最右侧放一个 kebab 菜单。只有大多数行都需要该操作时才预留操作列；否则将文字操作放在行的第二行，数字仍与卡片边缘对齐。需要处理的行（待付账单、待打包订单、失败部署）应有清晰的 ghost 按钮，或放在所有行位置统一的最右操作列；不要使用浅灰文字，也不要将操作堆在金额下方导致行高变化。
+- 只有支持批量操作时才显示复选框（研究中有一例：18px、2px 描边、3px 圆角）。
+- **悬停和选中：**可使用 6px 圆角、超出面板 1px 的 1px 描边，或加深边框并套 1px 环。研究中未见悬停时改变填充色的做法。驱动详情窗格的列表（如收件箱、队列）中，选中行改用导航药丸的 `--active` 底色，避免被误认为焦点环或悬停（测试得出的项目规则）。
+- 工具栏只放一个搜索框，高 30-36px（256x30、252x36、316x32）。
+- **完整列表屏幕**（项目规则；研究未涵盖）：在表格上方注明总数，滚动时保持表头可见，并在底部提供分页或加载更多，同时显示范围（“1-50 / 1,284”）。
 
-### 7.9 Lists that carry data
+### 7.9 承载数据的列表
 
-- **The row fill is the bar**: the row's rounded background (radius 8) as wide as its share of the
-  largest share; 44px rows, 2px gaps. Only in a one-figure ranking list (a label and one value): in a
-  row with several columns or two lines, the fill's edge cuts through the words (failed in testing).
-  Planned against spent is a separate 6-8px track under the label (`Charts.plan`).
-- **Bar list**: a 64px pitch, a label line, then a 10px pill bar with the value 5px after its end; the
-  longest bar about 88% of the width; one colour, no track.
-- **Inline bars in a list are thin and grey** unless they are the screen's main series: 2-3px at
-  most. A ranked list of money in a narrow card carries a 2px proportional bar under each label, grey
-  with the top item in ink (`Charts.barList(el, rows, { thin: true })`), so "most costly first" is
-  seen and not only read. In testing, six 4px black bars were the loudest marks on the screen.
-- **A timeline draws its comparison.** When the brief asks "against last Sunday", the comparison is a
-  mark on the same axis (`Charts.timeStrip`: an ink dot for today, a hollow tick for the comparison
-  day), not only a line of text.
-- **Legend as table**: dot, name, pill, value and change on a 57px pitch.
-- **Key-value well**: a tinted well, radius 8, 32px rows, label left, figure right.
-- **Feed as row cards**: 63px tall, 8px gaps, radius 14, a fill one step lighter and a border one step
-  darker than the panel, a relative date on the right.
-- **Tree**: no dividers, 8px of indent per level, ink against grey by level, a pitch of about 30px,
-  about 45px between groups.
+ - **以行背景表示比例：**行使用圆角 8 的背景填充，宽度与其占最大值的比例一致；行高 44px，行间距 2px。仅用于每行只有一个数值的排名列表（一个标签加一个数值）；若行内有多列或两行文字，背景边缘会穿过文字（测试中失败）。计划值与已用值之间的差异，应在标签下方单独使用 6-8px 轨道（`Charts.plan`）。
+- **柱条列表：**行距 64px，先放一行标签，再放 10px 药丸形柱条；数值距柱条末端 5px。最长柱条约占宽度的 88%；使用单一颜色，不加底轨。
+- **列表中的内嵌柱条应细且为灰色，**除非它是屏幕主要数据系列：最多 2-3px。窄卡片中的金额排名列表，可在每个标签下方显示 2px 比例条；默认灰色，最高项用主文字色（`Charts.barList(el, rows, { thin: true })`），让“成本最高”一目了然。测试中，六条 4px 黑柱是屏幕上最抢眼的标记。
+- **时间线应直接画出对比。**需求问“与上周日相比”时，应在同一坐标轴上用标记表示对比（`Charts.timeStrip`：今天用墨色圆点，对比日用空心刻度），不要只写一句文字。
+- **表格形式的图例：**圆点、名称、药丸标签、数值和变化值，行距 57px。
+- **键值面板：**染色底板、圆角 8、行高 32px，标签靠左、数值靠右。
+- **动态信息流行卡片：**高 63px、间距 8px、圆角 14；填充比面板浅一级、边框比面板深一级；右侧显示相对日期。
+- **树形列表：**不加分隔线；每级缩进 8px；文字按层级使用主文字色/灰色；行距约 30px，组间距约 45px。
 
-## 8. Forms and settings
+## 8. 表单与设置
 
-The study holds forms on three screens and one settings page, so this section rests on little. It is
-enough for the defaults.
+研究中只有三个屏幕带表单、一个设置页，因此此部分数据较少，仅作为默认参考。
 
-### 8.1 Fields
+### 8.1 字段
 
-- **Label above the field**, 14px at 500, 8-10px gap. No floating labels and no placeholder standing
-  in for a label.
-- **Inputs** 38-40px in forms (radius 8-10); toolbar and filter controls 28-40px, median 32. One
-  control height per context.
-- Inputs stay white with a 1px #e5e7eb-#e8e8e8 border even on a grey panel; filter and select
-  controls take a border one step darker (#cdcfcf-#d1d5db).
-- A leading icon at 14px, 13px in from the edge, with the text starting at 38px.
-- **Spacing**: 24px from a description to the first label, 16px between fields, 16px to the Save
-  button.
-- **A joined input and action** (a read-only link and its Copy button) share a border and square
-  their inner corners.
-- **Toggles** 28x16 to 33x20. The on colour is a semantic green or near-black, not the brand accent.
-- **Disabled** controls stay legible and say why they are disabled: the study's disabled Save
-  (#cecece on #f4f4f4, about 1.4:1) and its plan-locked panel at 30% opacity are flagged as
-  unreadable.
+- **字段标签放在输入框上方，**字号 14px、字重 500，间距 8-10px。不要使用浮动标签，也不要用占位符替代标签。
+- **输入框：**表单字段高 38-40px（圆角 8-10）；工具栏和筛选控件高 28-40px，中位数为 32。每种使用场景内保持统一控件高度。
+- 即使放在灰色面板上，输入框仍使用白底和 1px #e5e7eb-#e8e8e8 边框；筛选和选择控件使用深一级边框（#cdcfcf-#d1d5db）。
+- 前置图标为 14px，距边缘 13px；文字从 x=38px 开始。
+- **间距：**说明文字到首个标签 24px，字段之间 16px，字段到保存按钮 16px。
+- **组合输入框和操作按钮**（如只读链接及其复制按钮）共用一个外框，并将相邻内侧圆角改为直角。
+- **切换开关**尺寸为 28x16 至 33x20。开启色使用语义化绿色或近黑色，不用品牌强调色。
+- **禁用控件**仍须清晰可读，并说明禁用原因：研究中禁用的“保存”（#cecece 文字置于 #f4f4f4 底色，对比度约 1.4:1）以及不透明度为 30% 的计划锁定面板都被判为不可读。
 
-### 8.2 Settings layout
+### 8.2 设置页面布局
 
-- Each section is a row: a label column (about 450px: a 16/500 title and a 14px grey description)
-  beside a panel (about 700px, #fafafa, radius 16, padding 16, no border, no shadow). The title's cap
-  top aligns with the panel's first line, 6-8px below the panel's top.
-- Sections are split by a full-width 1px rule with 32px above and below.
-- A switch row: a 14/500 title, a status badge 8px after it, a 14px grey description, and the toggle
-  on the right, 16px from the edge and centred on the title line.
-- A plan-gated feature: a 48px tinted strip with a 32px button directly above the locked panel; the
-  panel stays readable.
-- Narrow containers stack: label, 10px, field, then 26px to the next pair.
-- Do not leave the label column empty beside a tall panel (a 250px void is flagged): put the section's
-  help or a summary of its current values there, or narrow the column.
-- **Destructive actions** (house rule; none in the study) go last, in a section of their own, as a
-  text or outlined button in the negative colour, with the consequence in words and a confirmation
-  that names the object.
-- **One view per area** (house rule, from testing). When settings span several areas (general,
-  members, billing, notifications), each sidebar item opens its own view (a hash route is enough in
-  a static build), with the area's name as the h1. One long page of every area, with the sidebar
-  scrolling to anchors, put the first area the brief named four screens down and was marked down.
-- **One save model per view**: every control saves itself and shows a quiet "Saved" stamp, or one
-  Save per panel at the panel's bottom right. Never a mix of both on one view.
-- **Show what the setting produces.** Beside the control that changes it, a small preview of the
-  result (the invite email, the notification as it will arrive, the plan's next invoice) is the
-  product-specific substance a settings screen otherwise lacks.
-- A settings view opens with a usage strip only when usage is its question (a plan or quota view),
-  and its figures stay smaller than its h1.
+- 每个分区排成一行：左侧为标签列（约 450px，含 16px/500 标题和 14px 灰色说明），右侧为面板（约 700px，#fafafa、圆角 16、内边距 16、无边框和阴影）。标题大写字母顶部与面板首行对齐，距面板顶边 6-8px。
+- 分区之间使用全宽 1px 分隔线，上下各留 32px。
+- 开关行包含 14px/500 标题、其后 8px 的状态徽标、14px 灰色说明；开关在右侧，距边缘 16px，并与标题行垂直居中。
+- 受计划等级限制的功能：锁定面板正上方放 48px 染色提示条和 32px 按钮；面板内容仍须可读。
+- 窄容器改为纵向堆叠：标签、间隔 10px、输入框，然后与下一组间隔 26px。
+- 高面板旁不要让标签列空着（250px 空洞会被标记）：可在此放该分区的帮助信息或当前值摘要，或缩窄标签列。
+- **破坏性操作**（本项目规则，研究中未出现）放在最后的独立分区中，使用危险色文字按钮或描边按钮，以文字说明后果，并要求确认具体对象。
+- **每个设置区域使用独立视图**（测试得出的项目规则）。设置分为多个区域（常规、成员、账单、通知）时，每个侧栏项都应打开独立视图（静态构建中使用 hash 路由即可），并以区域名称作为 h1。曾有一个长页面包含所有区域，侧栏只滚动至锚点，导致需求首先提到的区域落在四屏之后，因此被扣分。
+- **每个视图只采用一种保存模式：**要么每个控件自动保存并显示低调的“已保存”提示，要么每个面板右下角提供一个“保存”按钮。不要在同一个视图中混用两种模式。
+- **展示设置的实际效果。**在改变设置的控件旁，显示结果预览（邀请邮件、实际收到的通知、计划的下一张账单），补足设置页常缺少的产品专属内容。
+- 只有当使用量本身就是该视图要回答的问题（计划或配额视图）时，才在设置视图顶部放用量条；其数值应小于 h1。
 
-### 8.3 Buttons
+### 8.3 按钮
 
-Controls run 27-40px tall (median 34; 32 is the commonest), with a 6-8px radius in the tight styles
-and full pills in the soft ones. One filled primary per screen, usually near-black; a secondary is
-white with a 1px border; a tertiary is text. The controls in one row share one height.
+控件高度为 27-40px（中位数 34px，最常见 32px）；紧凑风格使用 6-8px 圆角，柔和风格使用全圆角药丸。每屏一个填充色主按钮，通常为近黑色；次级按钮为白底 1px 描边；第三级按钮为纯文字。同一行控件高度一致。
 
-## 9. Type and colour
+## 9. 排版与色彩
 
-### 9.1 Type
+### 9.1 排版
 
-- **One grotesk.** All 23 screens use a neo-grotesk, and 14 use that one family alone. A second face
-  always has one job: a monospace for every number or for IDs only, a serif for one greeting, a brand
-  face kept to the wordmark or the switcher. Never three. Axis ticks, chart notes and labels stay in
-  the text face even when IDs are in a monospace.
-- **App type is not display type.** The h1 stays at 18-32px and no figure reaches 48px: in testing, a
-  50px serif title and a 76px balance made a budgeting screen read as a landing page (the inspector
-  warns at 34px and 48px).
-- **Sizes**:
+- **一套无衬线字体。**23 个屏幕均使用新式无衬线字体，其中 14 个只使用这一套字体。若加入第二套字体，应赋予明确用途：可用于所有数字或仅用于 ID 的等宽字体、问候语使用的衬线字体，或只用于字标/切换器的品牌字体。最多两套。即使 ID 使用等宽字体，坐标刻度、图表说明和标签仍使用正文字体。
+- **应用排版不等于展示排版。**h1 保持在 18-32px，所有数值都不超过 48px：测试中，50px 衬线标题和 76px 余额让预算屏幕看起来像落地页（检查器分别在 34px 和 48px 发出警告）。
+- **字号：**
 
-| Role | Range in the study | Median |
+| 角色 | 研究范围 | 中位数 |
 | --- | --- | --- |
-| Page title | 14-48 | 24 |
-| KPI value | 16-40 | 24 |
-| Card title (500-600) | 14-24 | 16 |
-| Body, nav, cells | 13-16 | 14 |
-| Labels, meta | 11-14 | 12 |
-| Axis ticks | 11-16 | 12 |
-| Pills, badges | 9-14 | 11-12 (house floor 11) |
+| 页面标题 | 14-48 | 24 |
+| KPI 数值 | 16-40 | 24 |
+| 卡片标题（500-600） | 14-24 | 16 |
+| 正文、导航、单元格 | 13-16 | 14 |
+| 标签、元数据 | 11-14 | 12 |
+| 坐标刻度 | 11-16 | 12 |
+| 药丸标签、徽标 | 9-14 | 11-12（本项目下限 11） |
 
-  A screen uses 4-9 sizes, median 6. The cleanest scales in the study are 12/14/18/24, 12/14/16/30
-  and 12/14/16/24.
-- **Weights**: a median of 3 per screen; 10 of 23 never go above 600; 700 does one job per screen
-  (money, the greeting or the title).
-- **Figures**: tabular on every number in a table, in a KPI, or anywhere it updates. Check that the
-  face really has tabular figures: `font-variant-numeric: tabular-nums` must change its digit widths;
-  if it does not, take another face.
-- **Case**: sentence case on about 19 of 23; uppercase content labels on 4 only. Tracking 0, and
-  negative only on large type (-0.02em at 32px). Line height 20px for 14px text, 24px for 16px.
-- **Dark** screens set body at 13px on three, and titles at 18-20/600 or 26-28/700.
+一个屏幕使用 4-9 种字号，中位数为 6。研究中较清爽的字号阶梯有 12/14/18/24、12/14/16/30 和 12/14/16/24。
+- **字重：**每屏使用字重的中位数为 3；23 个屏幕中有 10 个最高不超过 600；每屏仅有一项内容使用 700（金额、问候语或标题）。
+- **数字：**表格、KPI 和动态更新位置中的所有数字都使用等宽数字。核实字体确实支持等宽数字：`font-variant-numeric: tabular-nums` 应改变数字宽度；若无变化，则更换字体。
+- **大小写：**23 个屏幕中约有 19 个使用句首字母大写格式，仅 4 个用全大写标签。字距为 0；只有大字号使用负字距（32px 时为 -0.02em）。14px 文字的行高为 20px，16px 文字为 24px。
+- 深色屏幕中有三个使用 13px 正文；标题使用 18-20px/600 或 26-28px/700。
 
-### 9.2 Colour on light screens
+### 9.2 浅色屏幕配色
 
-- **Ground models**: white cards on an off-white ground (10 screens; #f3f5f7 to #fdfdfd, median
-  #f9f9f9-#f9fafb); grey panels on white (6); a framed sheet (7).
-- **The sidebar is never dark or saturated** (0 of 17): it matches the page, sits 1-3 levels off it,
-  or is white on a grey page.
-- **Lines in three steps.** Card edges median #eaeaea, the working band #e5e7eb-#ededed (about 1.2:1 on
-  white). Row rules one step lighter, #efefef-#f4f4f4. Control borders one step darker, median
-  #d1d5db. #cbcecd on cards reads heavy; #f5f5f5 disappears.
-- **Text in three tiers.** Primary about #111 (range #000 to a tinted #272446). Secondary about #606060
-  (#3a3b3b-#8e8e8e). Tertiary in the study runs #969696-#9f9d9b and placeholders #9ca3af-#b0b2b6,
-  which is 2.5-3:1 on white and under the house floor. House rule: every tier that carries words
-  reaches 4.5:1 on the surface it sits on, placeholders included; #6b6b6b is about the lightest grey
-  that holds on white and on #f9fafb.
-- **Accent placement**: on data only with greyscale chrome (4 screens), on actions only (2), or no
-  accent at all (2). The primary button is usually near-black. Every screen with more than one accent
-  family is flagged.
-- **Status**: positive greens in the study run #16a34a-#40a670, which is under 4.5:1 as text; use a
-  darker green such as #247b50 (5.2:1) for text, and the pale pairs for pills: positive #dcfae5 with
-  #04250e, negative #ffedea with #831c1e, a notice #fffbeb with a #fde68a border and #92400e text, a
-  count badge #c4242a-#dc3532.
+- **底色方案：**白卡片置于米白底色（10 个屏幕；#f3f5f7 至 #fdfdfd，中位数 #f9f9f9-#f9fafb）；白底上的灰面板（6 个）；框式纸面（7 个）。
+- **侧栏绝不使用深色或高饱和色**（17 个中为 0）：应与页面底色一致，仅差 1-3 个色阶，或在灰底页面上使用白色侧栏。
+- **分三级线条。**卡片边缘色中位数为 #eaeaea；工作区色带为 #e5e7eb-#ededed（白底上约 1.2:1）。行分隔线再浅一级，使用 #efefef-#f4f4f4。控件边框再深一级，中位数为 #d1d5db。卡片上的 #cbcecd 显得过重；#f5f5f5 则几乎看不见。
+- **文字分三级。**主文字约为 #111（范围 #000 至带色调的 #272446）。次级文字约为 #606060（#3a3b3b-#8e8e8e）。研究中的第三级文字为 #969696-#9f9d9b，占位符为 #9ca3af-#b0b2b6；白底对比度仅为 2.5-3:1，低于本项目下限。项目规则：所有承载文字的层级，包括占位符，与所在表面的对比度均至少为 4.5:1；白色和 #f9fafb 上能满足要求的最浅灰色约为 #6b6b6b。
+- **强调色位置：**4 个屏幕只在灰度界面框架中将强调色用于数据；2 个只用于操作；2 个完全不使用强调色。主按钮通常为近黑色。每屏出现多组强调色都会被标记。
+- **状态色：**研究中的正向绿为 #16a34a-#40a670，作为文字时对比度低于 4.5:1；文字应使用较深的绿色，如 #247b50（5.2:1），药丸标签则用浅色配对：正向 #dcfae5 配 #04250e，负向 #ffedea 配 #831c1e，提示 #fffbeb 配 #fde68a 边框和 #92400e 文字，计数徽标用 #c4242a-#dc3532。
 
-### 9.3 Colour on dark screens
+### 9.3 深色屏幕配色
 
-- **Ground**: #000 (3 screens), #111 (2), #171719 (1). No navy and no slate.
-- **Surfaces**, three ways: a lighter step with no border (#111 on #000, nested panels at
-  #222-#2a2a2a); the ground's own fill with a 1px line (#2e2e2e on #111); darker than the ground with
-  a soft shadow (once: #131217 on #171719 with 0 12px 28px rgba(0,0,0,.2)).
-- **Lines**: structural lines 22-31 levels above the ground (#1a1a1a on #000, #2e2e2e on #111,
-  #222224 on #171719); interactive outlines brighter, #373737-#4c4c4c, so an outlined button reads as
-  clickable without a fill.
-- **Text**: #fff; secondary about #aaa (#82848a-#bbb); tertiary about #888. #4c4c4f (about 2:1) is
-  flagged. The house floor of 4.5:1 holds here too. Two greys at most, and far enough apart to read
-  as two: about #b4b4b4 for secondary text and #949494 for meta (in testing, #aaaaaa, #969696 and
-  #bbbbbb on one screen read as one grey used three ways).
-- **Accent** on data only, or on one selected state. Active nav by brightness. Emphasis without
-  colour: an inverted white pill, a grey-filled button (#212121), an outline.
-- **Status** as a hue on a dark tint of itself: #3fc07a on #172a1d; #44a282 on #1b2828. **When the
-  accent is green or yellow-green, `--positive` is the accent** (a lime accent: lime on a dark lime
-  tint), or the sign carries the meaning in neutral ink; a mint "+£3.81" beside a lime "Sold" read as
-  two greens. The same holds on light screens.
-- **Colour share** at or under 3% on all six.
+- **底色：**#000（3 个屏幕）、#111（2 个）、#171719（1 个）。不使用藏青或蓝灰。
+- **表面有三种做法：**使用浅一级色且不加边框（#000 上用 #111，嵌套面板用 #222-#2a2a2a）；使用与底色相同的填充并加 1px 线（#111 上用 #2e2e2e）；或使用比底色更暗的表面并加柔和阴影（仅一例：#171719 上的 #131217，阴影为 0 12px 28px rgba(0,0,0,.2)）。
+- **线条：**结构线应比底色亮 22-31 个亮度等级（#000 上用 #1a1a1a，#111 上用 #2e2e2e，#171719 上用 #222224）；交互描边应更亮，使用 #373737-#4c4c4c，让无填充描边按钮看起来可点击。
+- **文字：**主文字 #fff；次级约 #aaa（#82848a-#bbb）；第三级约 #888。#4c4c4f（约 2:1）会被标记。此处也遵守 4.5:1 的项目下限。最多使用两种灰色，且需有足够差异：次级文字约 #b4b4b4，元数据约 #949494（测试中，同屏的 #aaaaaa、#969696、#bbbbbb 被看成一种灰色的三种写法）。
+- **强调色**只用于数据或一个选中状态。当前导航项通过亮度变化表示。无彩色强调方式包括：反白药丸、灰色填充按钮（#212121）、描边。
+- **状态色**使用自身深色调底色上的同色相：例如 #172a1d 上的 #3fc07a，#1b2828 上的 #44a282。**若强调色为绿色或黄绿色，则 `--positive` 就使用该强调色**（如青柠绿强调色配深色青柠绿底色）；也可改用中性文字色并由正负号表达含义。薄荷绿“+£3.81”旁边再配青柠色“已售出”，会显得用了两种绿色。浅色屏幕也适用此规则。
+- **六个深色屏幕的颜色占比**均不超过 3%。
 
-### 9.4 Surfaces, radius, icons, spacing
+### 9.4 表面、圆角、图标与间距
 
-- **Edges.** A 1px border separates surfaces on 12 of the 17 light screens; three use a fill step
-  alone and one a shadow alone. A border or a shadow, never both. The shadows that exist are faint
-  (alpha .06 or less at 0 2px 8px; once 0 1px 4px at .12). Real shadows are for what floats: a menu,
-  a popover, a tooltip, a composer.
-- **Radius is bimodal**: tight, 4-8px (9 screens, plus square cards on one), or soft, 16-24px (10);
-  11-12px on only 3. Controls follow the cards: 6px with tight cards, full pills with soft ones.
-  Nested radii step down (20, 10, 8, 5, 4). The inspector warns over three panel radii.
-- **Group, don't box.** A set of KPIs is one card split by 1px dividers, or a bare strip with 48-52px
-  vertical dividers.
-- **Icons**: outline on 22 of 23; nav icons 14-20px (median 16) at about 1.5px; inline icons 12-14px;
-  about 10px to the label; grey (#454545-#73737f in a light nav, white or #81858a-#999 on dark). Never
-  in a saturated circle (0 of 23). A container, if any, is neutral (a #f0f0f0 disc) or codes a node
-  type in a builder.
-- **Spacing** on a 4px base: card gap 6-24px (median 16); card padding 12-34px (median 20); section
-  gap 24-64px; control height 27-40px (median 34).
+- **边缘。**17 个浅色屏幕中有 12 个用 1px 边框分隔表面；3 个只用色阶差，1 个只用阴影。边框和阴影二选一，不能同时使用。已有阴影都很淡（alpha 不超过 .06，参数 0 2px 8px；仅一例使用 0 1px 4px、alpha .12）。真实阴影只用于悬浮元素：菜单、弹出层、工具提示、编辑器。
+- **圆角呈两极分布：**紧凑型 4-8px（9 个屏幕，另有 1 个使用直角卡片），或柔和型 16-24px（10 个）；只有 3 个使用 11-12px。控件圆角应跟随卡片：紧凑卡片搭配 6px，柔和卡片搭配全圆角药丸。嵌套圆角逐层减小（20、10、8、5、4）。面板圆角超过三种时，检查器会警告。
+- **分组而非套框。**一组 KPI 使用一张卡片，并以 1px 细线分隔；或直接使用一条带，配 48-52px 高的竖向分隔线。
+- **图标：**23 个屏幕中有 22 个使用线框图标；导航图标 14-20px（中位数 16px），描边约 1.5px；内嵌图标 12-14px；图标距标签约 10px；颜色为灰色（浅色导航用 #454545-#73737f，深色用白色或 #81858a-#999）。23 个屏幕都没有把图标放入高饱和圆形。若使用容器，应为中性色（如 #f0f0f0 圆片）或在构建器中用于编码节点类型。
+- **间距：**以 4px 为基准；卡片间距 6-24px（中位数 16px）；卡片内边距 12-34px（中位数 20px）；分区间距 24-64px；控件高度 27-40px（中位数 34px）。
 
-### 9.5 Default tokens
+### 9.5 默认令牌
 
-Each style in `library/app.json` carries its own tokens. These are the study's medians for anything a
-style does not set, with the greys moved to pass 4.5:1.
+`library/app.json` 中的每种风格都有自己的令牌。以下是研究中未指定令牌的中位值，并将灰色调整到满足 4.5:1 对比度。
 
-The names match the sheet `draw.mjs --app` prints and `assets/app.css`, a neutral start set to these
-defaults (shell, title row, panels, the divided KPI strip, tables, pills, controls, tabs, empty states
-and the phone fold). `assets/charts.js` draws the charts of §6 in SVG from your data (line, bars,
-diverging columns, ring, bar list, plan, bullet, timeline, cover matrix and time strip), with these
-rules built in and its colours read from these tokens.
+令牌名称与 `draw.mjs --app` 打印的方案及 `assets/app.css` 一致。该 CSS 是使用以下默认值的中性起始模板，涵盖应用外壳、标题行、面板、分隔式 KPI 带、表格、药丸标签、控件、标签页、空状态和手机端折叠。`assets/charts.js` 会根据数据生成 §6 中的 SVG 图表（折线、柱状、正负柱、环形图、柱条列表、计划、子弹图、时间线、覆盖矩阵、时间带），内置这些规则，并从这些令牌读取颜色。
 
 ```css
 :root {
@@ -1007,193 +545,127 @@ rules built in and its colours read from these tokens.
 td.num, th.num { text-align: right; }
 ```
 
-## 10. Density
+## 10. 信息密度
 
-- The studied screens hold 6 to about 120 data points, median about 25.
-  - **Sparse** (6-25): homes, settings, a single object. Card padding 20-24px, rows 56-92px, body
-    14-16px.
-  - **Medium** (25-50): analytics overviews, finance homes, list screens. Rows 44-56px, padding
-    16-24px.
-  - **Dense** (about 120, one screen): research and monitoring, read in long sessions. A 13px body,
-    28px list rows and 42px table rows, framed with generous air: 100px gutters, 64px between bands,
-    32px of card padding.
-- Density is three settings moved together: row pitch, padding and type size. Do not shrink the type
-  and keep the padding.
-- **Placed space reads as calm; leftover space reads as unfinished.** In the study, emptiness looks
-  deliberate when it comes from a fixed grid and repeated gaps, and accidental when it comes from a
-  grid that does not fit the data, a column that is empty in every row (a 300px dead band), a mostly
-  empty top bar, or a card stretched to its neighbour's height.
-- **Design for the data the account has as well as the data it will have.** Several studied screens
-  were built for a busy account and show a new one: a 673x240 plot for a line that sits on zero for
-  two thirds of its length. Keep the honest drawing, but size the block to the question, not to the
-  data the product hopes for.
+- 受研究屏幕展示的数据点数量为 6 至约 120，中位数约 25。
+  - **稀疏**（6-25）：首页、设置、单个对象详情。卡片内边距 20-24px，行高 56-92px，正文 14-16px。
+  - **中等**（25-50）：分析总览、财务首页、列表屏幕。行高 44-56px，内边距 16-24px。
+  - **密集**（约 120；研究中仅一个屏幕）：适用于需要长时间阅读的研究与监控界面。正文 13px，列表行高 28px，表格行高 42px；同时保留宽松留白：边距 100px、色带间距 64px、卡片内边距 32px。
+- 信息密度由三项共同调整：行距、内边距和字号。不要只缩小字号却保留原内边距。
+- **有意留白显得从容；剩余空白显得未完成。**研究中，固定网格和重复间距产生的空白会显得有意设计；若来自不适配数据的网格、每行都空着的列（300px 空带）、几乎空白的顶栏，或为配邻卡而拉伸的卡片，则显得意外。
+- **既要适配账户当前数据，也要适配未来数据。**研究中有些屏幕按活跃账户设计，但展示的是新账户数据：673x240 图表中的折线有三分之二长度贴在零线上。保留真实图表，但应按问题确定区块尺寸，而不是按产品期望的未来数据来定尺寸。
 
-## 11. Empty, zero, loading and error states
+## 11. 空数据、零值、加载与错误状态
 
-- **A real zero** is printed in the normal style: "$0", "0", "0%", "0.00%", "0% (0)" (10 screens). A
-  zero may be dimmed to grey when the caption beside it becomes the next step ("$0.00", then
-  "Automate your savings with up to 3.50% APY").
-- **Missing or not applicable** is a grey dash: an em dash, a "-", a 6x2px mark. Never a dash at full
-  value size: "--" at 24px reads as loading (flagged).
-- **Counts follow the view, and so does the frame.** Counts shown in scope (tabs, KPI tiles, "12
-  open") are computed from the rows in the current view or filter and recomputed on every switch. A
-  filtered block shrinks to its rows and its row-mate aligns to the top, or the block keeps a fixed
-  number of rows with one empty-state sentence; each view's subline is computed for that view.
-- **An empty side card fills with the reference data**, not one dashed box in 400px of white: before
-  anything has sold out, last Sunday's sell-out times as a quiet list under "Nothing has sold out yet
-  today".
-- **Red is a signal, not a texture**: one red mark per object at most, on the overdue or failing fact;
-  thirteen red strings on one board read as noise, and a list of deals needing attention does not
-  repeat the same flags on the board beside it.
-- **An empty section keeps its frame and its header** and adds one sentence spanning the block (in a
-  row grid, `grid-column: 1 / -1`; a message squeezed into one 34px column broke word by word in
-  testing): a 1px dashed box, radius
-  8, about 38px tall ("No channel usage in this range."), or a bordered box with an add link
-  ("+ Liability account"). In a builder, an empty slot is a dashed 1px box on the canvas colour.
-- **An empty chart is drawn**: the zero line, missing bars for empty periods, no padded range, no
-  picture.
-- **First run** (the whole screen empty): keep the frame and the title, and put the first action where
-  the data will appear, with a setup progress at its true percentage if there are steps (one screen
-  shows "Complete your setup" at 67%; another a four-cell getting-started strip above its tables).
-- **Loading** (house rule; not in the study): the final layout with each value replaced by a flat grey
-  bar at its real size (a 24px value gets a 24px-tall bar; rows keep their pitch), labels and headers
-  shown at once, no shimmer gradient, and no shift of the layout when the data lands. A refresh of
-  data already on screen keeps the old values and updates the freshness stamp.
-- **Error** (house rule; not in the study): inside the block that failed, never as a full-screen
-  banner. One sentence saying what failed and when the data was last good ("Couldn't load
-  deployments. Last updated 09:14."), and a Retry text button. The negative colour only on a small
-  icon or in the pill pair.
-- **Stale or static data**: a freshness stamp with a refresh button (6 screens). A snapshot that
-  cannot refresh says so in one quiet notice (once: #fffbeb, a 1px #fde68a border, 12px #92400e
-  text). A notice tint is never a ground; the inspector reads a pale amber ground as cream.
-- **Limits and usage**: a bar at the true ratio with both ends labelled ("12.7k of 20.0k").
+- **真实零值**按常规样式显示：“$0”“0”“0%”“0.00%”“0% (0)”（10 个屏幕）。若旁边的说明引导用户进行下一步操作，零值可以淡化为灰色（如“$0.00”下方写“自动储蓄，年利率最高 3.50%”）。
+- **缺失或不适用值**显示灰色短横线：em dash、“-”或 6x2px 短线。绝不要用数值字号显示短横线：“--”以 24px 显示会被误认为加载状态（因此会被标记）。
+- **计数必须匹配当前视图，框架也要随之适配。**标签、KPI 卡片或“打开 12 项”等范围计数，应根据当前视图/筛选中的数据行计算，并在每次切换时重新计算。筛选后区块应收缩到实际行数，并与相邻区块顶部对齐；或保留固定行数，在空行显示一句空状态说明。每个视图的副标题也应根据该视图计算。
+- **空白侧卡应填入参考数据，**不要在 400px 白色区域里只放一个虚线框：尚无商品售罄时，可在“今天还没有商品售罄”下方以低调列表显示上周日的售罄时间。
+- **红色用作信号，不是纹理：**每个对象最多一个红色标记，且只标注逾期或失败事实；一块板上出现十三条红字会显得像噪声，旁边若已有待处理交易列表，就不要在主板重复显示相同标记。
+- **空分区仍保留框架和标题，**并添加一句横跨区块的提示（行网格中使用 `grid-column: 1 / -1`；测试中，将提示挤进单个 34px 列会导致逐词换行）：例如带 1px 虚线边框、圆角 8、高约 38px 的提示框（“此日期范围内没有渠道使用情况。”），或带边框和添加链接的方框（“+ 添加负债账户”）。构建器中的空插槽使用与画布同色的 1px 虚线框。
+- **空图表仍应绘制：**显示零值基线、空周期省略柱条；不扩展坐标范围，不放图片。
+- **首次使用**（整个屏幕为空）：保留框架和标题，将首个操作放在数据未来显示的位置；若设置流程有多个步骤，则按真实比例显示进度（一个屏幕显示“完成设置”，进度 67%；另一个在表格上方放四格的新手引导条）。
+- **加载状态**（本项目规则，研究未涉及）：保留最终布局，将每个数值替换为真实尺寸的纯灰色条（24px 数值使用 24px 高占位条；行距保持不变）；标签和表头立即显示；不要使用闪烁渐变，数据加载后布局也不得跳动。刷新已经显示的数据时，保留旧值并更新数据新鲜度提示。
+- **错误状态**（本项目规则，研究未涉及）：只在发生错误的区块内提示，绝不使用全屏横幅。用一句话说明加载失败的内容和最近一次成功更新时间（“无法加载部署数据。上次成功更新于 09:14。”），并提供文字版“重试”按钮。危险色只用于小图标或成对浅色药丸标签。
+- **陈旧或静态数据：**提供数据新鲜度时间戳和刷新按钮（6 个屏幕）。快照无法刷新的情况应通过一条低调提示说明（有一例使用 #fffbeb 底色、1px #fde68a 边框、12px #92400e 文字）。提示色不能作为大面积底色；检查器会将浅琥珀色背景判为奶油色。
+- **限额和用量：**使用真实比例的进度条，并标注两端（“12.7k / 20.0k”）。
 
-## 12. The phone
+## 12. 手机端
 
-The study has no phone screens. This section is house rule, built from the skill's phone rules
-(`layout.md` §9) and from what the desktop screens imply. The inspector fails a sidebar that still
-takes more than 30% of a phone's width.
+本研究不含手机屏幕。本节为项目规则，根据本技能的手机端要求（`layout.md` §9）和桌面屏幕规律制定。若侧栏在手机上仍占宽度的 30% 以上，检查器会判失败。
 
-- **Navigation folds.** The sidebar becomes a 48px top bar with the screen's name, a menu button that
-  opens a full-screen sheet (nav, workspace switcher, account) and at most one action; or a bottom
-  bar of four or five destinations with short labels. An icon rail becomes that bottom bar.
-- **Margins** 16-20px; touch targets at least 44px tall; data and labels at 14px, sublines no smaller
-  than 12px.
-- **The title stays**, at 20-24px. Header actions move into a kebab, except the one primary.
-- **Filters** collapse into one row of chips or a Filters sheet; tabs scroll sideways inside their own
-  row, never the page. The first list row starts in the top 60% of the phone screen: three rows of
-  filter controls above it pushed the list off the first screen in testing.
-- **KPIs**: a divided container becomes a 2-column grid, or a list with the label on the left and the
-  value on the right. Never four squeezed columns. In a 2-column grid the count after any full-width
-  lead is even; otherwise use three narrow columns or a divided list, or let the last cell take the
-  full width (`app.css` does that for an odd count). A lone "Sold 3.18 kWh" beside an empty half-row
-  was flagged.
-- **At most one row of controls above a chart**: an office select and a week switch share one row.
-  Two stacked full-width segmented controls pushed the data down in testing.
-- **Charts** go full width, 160-200px tall, with 3-4 x labels and a legend of dots above, set in a
-  2-column grid (or behind a "Key" disclosure) when it would wrap to three lines. The y ticks keep
-  their own lane at the left (or move to the right edge); a tick label never sits on the line.
-- **Row actions on a phone** are text actions or one compact trailing button, with one filled bulk
-  action for the list ("Approve 3 that fit"); five 44px grey Approve blocks turned a list into a stack
-  of buttons.
-- **When a strip collapses, drop the item least relevant to the screen's main action**, not the last
-  in source order: the live price stays on an energy screen whose plan depends on it.
-- **Tables become lists of two-line rows below about 640px**: the identity and the key number on line
-  1, the other fields the brief names in 13px grey on line 2 ("fra1 · 1m 38s"), the one action at the
-  right. Fields move to line 2; they are never dropped. A table that must stay a table scrolls inside
-  its own frame with its first column fixed; the page never scrolls sideways.
-- **The tablet (641-1100px) is its own band**: the sidebar folds to the top bar, but tables keep four
-  or five columns with secondary fields as sublines, two narrow panels stack once either would be
-  under about 340px, and the identity column is never the one truncated while another has room.
-- **Blocks that carry an action move up, not down**: a right rail with an action (low stock and its
-  Reorder, bills due and Pay) becomes a one-line summary row above the list ("5 items low · Review"),
-  never a block under twenty orders.
-- **Several panes** (a list and its detail, an inbox): one region at a time. Choosing a row pushes the
-  detail; back returns to the list at its scroll position.
-- **Settings**: the label column stacks above its panel.
-- **A right rail** moves under the main column or into a tab.
-- **Builders** show the work read-only, with the palette as a bottom sheet if editing stays.
-- Check 390px in the inspector's screenshots every round.
+- **折叠导航。**侧栏折叠为 48px 顶栏，显示屏幕名称和菜单按钮；菜单按钮打开全屏面板（含导航、工作区切换器和账户），并且最多再保留一个操作。也可使用包含四或五个短标签目的地的底部栏。图标栏改为底部栏。
+- **边距：**16-20px；触控目标高度至少 44px；数据和标签字号 14px，副标题不小于 12px。
+- **保留标题，**字号 20-24px。页眉其他操作移入 kebab 菜单，唯一主操作除外。
+- **筛选器**折叠成一行标签或“筛选”面板；标签页只在自身一行内横向滚动，不能带动整页。列表首行应位于手机屏幕上方 60% 区域内：测试中，列表上方三行筛选控件会将列表挤出首屏。
+- **KPI：**分隔容器改为两列网格，或改为标签靠左、数值靠右的列表。绝不要挤成四列。两列网格中，铺满全宽的主项之后应有偶数个单元；否则使用三列窄网格、分隔列表，或让最后一个单元铺满全宽（奇数个时 `app.css` 会这样处理）。曾有一个单独的“已售出 3.18 kWh”旁边留着半行空白，因此被标记。
+- **图表上方最多放一行控件：**办公室选择器和周切换器放在同一行。测试中，两行铺满全宽的分段控件会把数据挤到下方。
+- **图表**铺满全宽，高 160-200px，显示 3-4 个 x 轴标签，上方放圆点图例；若图例会折成三行，则改为两列网格，或放入“图例”展开区。y 轴刻度占据左侧独立区域（或移至右侧）；刻度标签不能压在线条上。
+- **手机端行操作**使用文字操作或一个紧凑的末尾按钮；列表可配一个填充色批量操作（“审批符合条件的 3 项”）。五个高 44px 的灰色“审批”按钮会让列表像一叠按钮。
+- **条带折叠时，应移除与屏幕主要操作最无关的项目，**而不是按源代码顺序删除最后一项：若能源计划依赖实时价格，则能源屏必须保留实时价格。
+- **宽度低于约 640px 时，表格改为双行列表：**第一行显示身份和关键数值；第二行用 13px 灰色显示需求中提到的其他字段（如“fra1 · 1m 38s”）；最右侧放一个操作。其他字段移到第二行，不能删除。若表格必须保持表格形式，则在独立容器内滚动并固定首列；整页不得横向滚动。
+- **平板端（641-1100px）是独立断点区间：**侧栏折叠进顶栏；表格保留四到五列，次要字段改为副行；两个窄面板中任一宽度低于约 340px 时就纵向堆叠；空间不足时，身份列永远不是被截断的那一列。
+- **带操作的区块应上移，而不是下沉：**若右侧栏包含操作（如库存不足及“重新订购”、待付账单及“付款”），就将其改成列表上方的一行摘要（“5 项库存不足 · 查看”），不要放在二十条订单之后。
+- **多窗格**（如列表与详情、收件箱）一次只显示一个区域。选择某行后推入详情页；返回时恢复列表原滚动位置。
+- **设置页：**标签列移到面板上方并纵向堆叠。
+- **右侧栏**移到主列下方或改为标签页。
+- **构建器**展示只读的工作内容；若仍需编辑，则将调色板放入底部面板。
+- 每轮都检查检查器生成的 390px 截图。
 
-## 13. House rules for app screens
+## 13. 应用屏幕设计规范
 
-The house rules in `workflow.md` were written for pages that are read once. An app screen is read every
-day, and part of what those rules ban is the structure of a working screen. These relax, with limits:
+`workflow.md` 中的项目规范针对只读一次的网页编写。应用屏幕需要每天使用，部分规范禁用的元素恰好是工作界面的必要结构。因此可以适度放宽，但需遵守限制：
 
-| Allowed on app screens | Limit |
+| 应用屏幕允许 | 限制 |
 | --- | --- |
-| **1px borders** on cards, panels, tables and controls | About 1.1-1.3:1 against the ground on light (#e5e7eb-#ededed on white); #1a1a1a on #000, #2e2e2e on #111. Controls one step stronger. A border or a shadow, never both. |
-| **Row rules** in tables and lists | 1px, 3-7% darker than the surface. No zebra, no header band. |
-| **Dashed lines** | In chart grids and empty slots only. |
-| **Small labels** above values | 12-14px, sentence case, grey at 4.5:1. Meta and axis text 11-12px. Nothing under 11px. At most one tracked uppercase label on a screen (a switcher's context label). |
-| **Rows of identical cards** | Peer metrics or peer objects only: 3-6 across, equal widths, one gap, no orphan, edges aligned across rows, no icon on top. Prefer one divided card; mixed spans beat a uniform grid. |
-| **Monospace** | IDs, keys and code; or every figure, as one style's decision. Otherwise tabular figures in the text face. |
-| **Pills** | Inside rows and beside a value only: 16-24px tall, a pale tint with dark text of the same hue. Never above a heading. |
-| **Index numbers** | Only as data: a rank ("1."), a node number. |
-| **Icons** | 14-20px outline, one set, grey: in the nav, before a label, or as a single affordance (kebab, chevron, info). A container only if it is neutral, or node-type tiles in a builder (pass `--allow icon-chips` and give the reason in the report). |
-| **Shadows** | On what floats: a menu, a popover, a tooltip, a composer, a dialog. A resting card gets at most a small blur under 8% black. |
-| **A second typeface** | With one job: a mono for IDs or figures, a serif for one greeting. |
-| **A gradient** | Only as an area fade under one line chart; a flat tint of about 14% is safer. |
+| **卡片、面板、表格和控件使用 1px 边框** | 浅色底上的对比度约 1.1-1.3:1（白底用 #e5e7eb-#ededed）；#000 底用 #1a1a1a，#111 底用 #2e2e2e。控件边框比结构边框深一级。边框和阴影二选一，不可同时使用。 |
+| **表格和列表行分隔线** | 1px，比表面深 3-7%。不用斑马纹或色带表头。 |
+| **虚线** | 仅用于图表网格和空插槽。 |
+| **数值上方的小标签** | 12-14px，句首大小写，灰色且对比度达到 4.5:1。元数据和坐标轴文字为 11-12px。不得小于 11px。每屏最多一个加字距的全大写标签（如切换器中的上下文标签）。 |
+| **重复卡片行** | 仅用于同类指标或对象：每行 3-6 个、等宽、间距一致、不留孤项、各行边缘对齐，卡片顶部不放图标。优先使用一张分隔式卡片；混合列跨度优于均匀网格。 |
+| **等宽字体** | 仅用于 ID、键名、代码；或根据风格决定所有数值统一使用。其他情况在正文字体中使用等宽数字。 |
+| **药丸标签** | 仅放在行内或数值旁：高 16-24px，使用浅色同色系底和深色文字。不得放在标题上方。 |
+| **索引编号** | 仅用于数据，如排名（“1.”）或节点编号。 |
+| **图标** | 14-20px 线框图标，全屏使用同一图标集和灰色；用于导航、标签前，或单个操作提示（kebab、箭头、信息）。仅可放入中性容器，或在构建器中使用节点类型方块（传入 `--allow icon-chips`，并在报告中说明原因）。 |
+| **阴影** | 仅用于悬浮元素：菜单、弹出层、工具提示、编辑器、对话框。静止卡片最多使用不透明度低于 8% 黑色的轻微模糊阴影。 |
+| **第二套字体** | 应只有一种明确用途：ID/数值用等宽字体，或问候语用衬线字体。 |
+| **渐变** | 只允许在线图下方做面积淡出；约 14% 不透明度的纯色填充更安全。 |
 
-Still banned, as on pages, and checked:
+仍与网页一样禁止，并且会进行检查：
 
-| Banned | Instead |
+| 禁止 | 替代做法 |
 | --- | --- |
-| Gradients on grounds, buttons, cards, text and KPI tiles (the study's two gradient buttons are flagged) | Flat fills |
-| Glows, glass, backdrop blur | Opaque surfaces one tone step from the ground |
-| An icon in a coloured circle or tinted square on every KPI or card (0 of 23) | A label and a number |
-| Rainbow charts: more than four hues, a hue per bar, one subject in two hues | One hue per chart, neutrals for the rest |
-| Sparklines on KPIs (0 of 23) | The trend in its own chart, or nowhere |
-| Emoji in greetings, labels, nav or empty states | Words |
-| Lorem ipsum, Acme, John Doe, "User 1"; vanity figures ("10,000+ teams"); totals that do not add up | Believable sample data computed from rows, listed in the report |
-| Status colour on a zero or undefined change | Grey, or the change in words ("+4 (new)") |
-| A dark or saturated sidebar on a light screen; a navy or slate dark theme | The page ground for the sidebar; true neutral darks |
-| The accent on chrome: a tinted nav row with a left bar, coloured tab pills, a brand fill on every button | The accent on data and at most one control; a near-black primary |
-| Uppercase tracked table headers, zebra rows, header bands | 12px grey sentence-case headers; rules or space |
-| Left-aligned numbers, proportional figures in columns | Right-aligned tabular figures |
-| A hero header, a greeting with an emoji, an illustrated welcome banner | A noun title at 24px |
-| Pagination under a five-row overview list | Capped rows, "View all", the total |
-| Violet and indigo accents; cream with terracotta | The dealt style's palette |
-| A landing-page title (over 32px) or a figure at 48px or more | An 18-32px title; figures at 16-40px |
-| Icons in boxes repeated down a list or on top of every peer card, tinted or neutral | One plain 16px icon where it helps, or none |
-| Every row a different hue, a "left" amount in green on every budget row | Grey for what is fine; colour only on the rows at risk or over |
-| A screen that names no product and offers no action | The product's mark and scope in the shell; its main job one click away |
+| 在底色、按钮、卡片、文字和 KPI 方块上使用渐变（研究中的两个渐变按钮都被标记） | 使用纯色填充 |
+| 光晕、玻璃效果、背景模糊 | 使用与底色相差一个色阶的不透明表面 |
+| 每个 KPI/卡片都放彩色圆形或染色方块图标（23 个屏幕中为 0） | 使用标签和数值 |
+| 彩虹图表：超过四种色相、每根柱子使用不同色相、同一对象跨图表变色 | 每张图表使用一种色相，其余使用中性色 |
+| KPI 上放迷你趋势图（23 个屏幕中为 0） | 将趋势单独放入图表，或不展示 |
+| 问候语、标签、导航或空状态中使用 Emoji | 使用文字 |
+| Lorem ipsum、Acme、John Doe、“用户 1”；虚荣数字（“10,000+ 团队”）；不一致的合计数 | 使用从数据行计算出的可信样例数据，并在报告中列出 |
+| 零值或未定义变化使用状态色 | 使用灰色，或用文字说明变化（“+4（新增）”） |
+| 浅色屏幕使用深色/高饱和侧栏；深色主题使用藏青或蓝灰 | 侧栏沿用页面底色；深色模式使用真正的中性色 |
+| 在界面装饰上使用强调色：染色导航行加左侧色条、彩色药丸标签页、每个按钮都用品牌填充色 | 强调色用于数据，最多再用于一个控件；主按钮使用近黑色 |
+| 表格表头全大写且加字距、斑马纹行、色带表头 | 使用 12px 灰色句首大小写表头；以分隔线或留白区分 |
+| 数值左对齐，列内使用比例数字 | 数值右对齐并使用等宽数字 |
+| 主视觉页眉、带 Emoji 的问候语、插画欢迎横幅 | 使用 24px 名词式标题 |
+| 五行总览列表下方分页 | 限制行数，提供“查看全部”和总数 |
+| 紫罗兰/靛蓝强调色；奶油色搭配陶土色 | 使用抽取风格的色板 |
+| 落地页式标题（超过 32px）或 48px 及以上数值 | 标题使用 18-32px；数值使用 16-40px |
+| 列表中每行或每张同类卡片顶部重复放置彩色/中性色方框图标 | 仅在确有帮助时放一个普通 16px 图标，否则不放 |
+| 每一行使用不同色相、每个预算行的“剩余金额”都用绿色 | 正常状态使用灰色；仅风险/超限行使用颜色 |
+| 屏幕不显示产品名称，也没有任何操作 | 在外壳中显示产品标记和当前范围；主要任务一步可达 |
 
-**On violet and indigo.** 10 of the 23 studied screens use violet or indigo, always as a data hue or a
-single control. The ban is the owner's taste, not a finding of the study: the library deals other
-hues for the styles that came from those screens, and the inspector's palette check stays on.
+**关于紫罗兰和靛蓝。**23 个研究屏幕中有 10 个使用紫罗兰或靛蓝，但始终只用于数据色或单个控件。本项目禁用它们是所有者的审美选择，并非研究结论：素材库会为源自这些屏幕的风格抽取其他色相，检查器也会继续执行配色检查。
 
-## 14. Tells of generated dashboards
+## 14. 生成式仪表盘的典型特征
 
-Each line sets a habit of generated dashboards against what the 23 screens do instead.
+下表逐项对比生成式仪表盘的惯用做法与 23 个研究屏幕采用的替代方案。
 
-| Tell | What replaces it |
+| 生成式套路 | 替代做法 |
 | --- | --- |
-| A dark navy or tinted sidebar with a coloured active pill and a left bar | The sidebar on the page ground; a neutral grey pill, or the label brightening on dark. A left bar appears once in 23. |
-| "Welcome back, Alex" with a waving hand and a subtitle | A noun title at 24/600. Three screens greet; the one emoji goes. |
-| Four KPI cards, each with an icon in a tinted circle | One container split by hairlines, label over value. No icons on any of the 23. |
-| A green "+12.5%" pill on every KPI | A delta on 9 of 20 screens, in words with its window; grey for zero; "+4 (new)" from zero. |
-| A sparkline on every KPI | None on any of the 23. The trend has its own chart. |
-| KPI values at 36-48px, bold, in the brand colour | 24-30px at 400-600 in ink; nothing at 48. |
-| A gradient area chart with a smoothed spline and a dot on every point | A 2px straight line, no fill on 7 of 10, no markers. |
-| A rainbow palette, a hue per bar or per chart | One hue per chart; the accent on data only; four hues at most on a screen. |
-| Gridlines every 20px, axis lines on both sides, a legend for one series | 3-5 faint lines, no y-axis line, no legend for a single series; round ticks above the maximum. |
-| A fat donut with labels on the slices and a big total in the hole | A thin ring, no slice labels, the legend as a table with the values. |
-| Cards with a 16-24px radius, a 1px border and a large soft shadow | A border or a tone step, no shadow; a tight or a soft radius, chosen once. |
-| A zebra table under uppercase tracked headers, with a checkbox, an avatar, a status chip and a kebab on every row | Rules and alignment: 12px grey headers, one status mark, one action where it is needed. |
-| Left-aligned numbers in proportional digits | Right-aligned tabular figures, fixed decimals, units in grey. |
-| Saturated status chips with white text | Pale tints with dark text of the same hue. |
-| The accent on every button, tab and link | No filled primary on 12 of 23; near-black where there is one. |
-| A top bar with search, a bell and an avatar on every screen, or one left mostly empty | No top bar on 9 of 23; when there is one, it carries search, the switcher or the object's name. |
-| Export, Share and a date picker clustered by the title | Actions only when they are real; a freshness stamp instead. |
-| Placeholder people and companies, round vanity totals, growth on a week-old account | The product's own data, small numbers at their real size, totals summed from the rows. |
-| Pagination under a short list | Capped rows and "View all". |
-| An equal four-up grid whatever the data, with orphan cells and stretched cards | A column count chosen by the item count; spans that change by row and land on the same lines. |
-| Neon on dark, glowing borders, glass | True neutral darks, lightness steps, colour on the data. |
-| The kit's own face: Geist or Inter on #f8f8f8 with white 12px cards and no hue on the data, or lime on black | One face taken from the brief (a ground from the product's world, a figure face with character, the brand's hue on the main data element) and one element only this product has. |
-| A coloured icon per category in a list | One grey icon set; colour, if any, on the numbers. |
-| An illustration and "No data yet" in an empty chart | The zero line drawn, and one sentence in the frame. |
+| 深藏青或染色侧栏，当前项使用彩色药丸并带左侧色条 | 侧栏沿用页面底色；使用中性灰药丸，深色模式下可提亮标签。23 个屏幕中仅有一个使用左侧色条。 |
+| “欢迎回来，Alex”加挥手表情和副标题 | 使用 24/600 名词式标题。研究中三个屏幕使用问候语，应删掉其中的 Emoji。 |
+| 四张 KPI 卡片各配一个染色圆形图标 | 使用一张由细线分隔的容器，标签在数值上方。23 个屏幕都没有 KPI 图标。 |
+| 每个 KPI 都带绿色“+12.5%”药丸 | 20 个屏幕中仅 9 个显示变化值，并用文字说明时间范围；零值用灰色；零基数增长写“+4（新增）”。 |
+| 每个 KPI 都带迷你趋势图 | 23 个屏幕都没有。趋势应单独放在图表中。 |
+| KPI 数值使用 36-48px 粗体品牌色 | 数值使用 24-30px、字重 400-600、主文字色；不得达到 48px。 |
+| 平滑曲线、每个点带圆点标记的渐变面积图 | 使用 2px 直线；10 个时间图中有 7 个无填充，不显示数据点标记。 |
+| 彩虹配色、每根柱/每张图都用不同色相 | 每张图使用一种色相；强调色仅用于数据；每屏最多四种色相。 |
+| 每 20px 一条网格线、两侧都画轴线、单系列也配图例 | 使用 3-5 条浅色网格线，不画 y 轴线；单系列不配图例；顶部刻度应高于最大值并采用整齐数值。 |
+| 粗环图在每个扇区上标标签，中间放大总数 | 使用细环图，不标扇区；将图例做成带数值的表格。 |
+| 卡片圆角 16-24px，同时有 1px 边框和大片柔和阴影 | 边框和色阶差二选一，不加阴影；每次只选择一种紧凑或柔和圆角风格。 |
+| 斑马纹表格、全大写加字距表头，每行都配复选框、头像、状态标签和 kebab | 依靠分隔线与对齐：12px 灰色表头；仅在需要的行显示一个状态标记和一个操作。 |
+| 数值左对齐，使用比例数字 | 数值右对齐并使用等宽数字；小数位固定，单位使用灰色。 |
+| 高饱和状态标签搭配白字 | 使用浅色同色系底色搭配深色文字。 |
+| 每个按钮、标签页和链接都使用强调色 | 23 个屏幕中有 12 个没有填充色主按钮；有主按钮时使用近黑色。 |
+| 每屏都有带搜索、铃铛和头像的顶栏，或有一条几乎空白的顶栏 | 23 个屏幕中有 9 个没有顶栏；有顶栏时应放搜索、切换器或对象名称。 |
+| 标题旁堆放导出、分享和日期选择器 | 只显示真实需要的操作；也可显示数据新鲜度时间戳。 |
+| 占位人物/公司、取整的虚荣总数、注册一周账户的增长数据 | 使用产品真实数据；小数值按真实规模展示，总数从数据行计算。 |
+| 短列表下方放分页 | 限制行数，并提供“查看全部”。 |
+| 无论数据如何都使用四列等宽网格，导致孤立单元格和拉伸卡片 | 根据项目数量选择列数；每行可改变跨列宽度，但边缘需对齐。 |
+| 深色霓虹、发光边框、玻璃效果 | 使用真正的中性深色，通过明度建立层级，颜色只用于数据。 |
+| 套件自带风格：Geist 或 Inter、#f8f8f8 底色、白色 12px 卡片且数据无色，或黑底荧光绿 | 从需求中提炼一种产品特征（产品世界的底色、有个性的数字字体、应用于主要数据元素的品牌色），并设计一个该产品独有的元素。 |
+| 列表中每种类别都配不同颜色图标 | 使用一套灰色图标；若有颜色，仅用于数值。 |
+| 空图表中放插画并写“暂无数据” | 绘制零值基线，并在保留的框架中放一句说明。 |
 
-A screen with every tell removed and nothing put in their place is a tidy template. What fills the
-space is the product: its own data at its real size, the screen's one question answered by its
-biggest block, and a grid whose sums close.
+移除所有套路却不补充实质内容，页面仍然只是一套整洁模板。真正应填充空间的是产品本身：按真实规模展示的数据、由最大区块回答的核心问题，以及计算闭合的网格布局。

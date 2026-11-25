@@ -1,47 +1,32 @@
-# Scroll scenes
+# 滚动场景
 
-The big moments of a page: stretches of scroll where the page stops being a column of sections and
-becomes a scene. A camera flies through a field of pictures, a picture grows from a window to the whole
-screen, a word buckles under the scroll, a set of photographs orbits and lands in a grid. These are what
-visitors remember from award sites, and what a page built from tidy sections alone never has.
+页面中的重要时刻：滚动一段距离后，页面不再是由分区组成的纵向列表，而转变为一个场景。镜头穿过一组图片，一张图片从窗口逐渐扩展至全屏，文字随滚动弯折，或一组照片环绕移动后落入网格。这些是访客对获奖网站印象深刻的部分，也是只由整齐分区构成的页面所缺少的体验。
 
-The scene library is taken apart from recent Awwwards Sites of the Day (October 2026: 43 sites recorded
-frame by frame while scrolling, 261 scenes described, 30 types), rebuilt from scratch in our own code,
-tested frame by frame at desktop and phone width and under reduced motion, and reviewed against the
-scenes it came from. Nothing a site owns is in them. Until `library/scenes.json` ships the draw deals
-none; a page that needs a scene builds one on the stage (section 8), with every rule here.
+场景库以近期 Awwwards 每日精选网站为研究对象（2026 年 10 月：逐帧记录 43 个网站的滚动表现，描述 261 个场景，归纳出 30 种类型），再用自有代码从头重建，并在桌面、手机视口及减少动态效果模式下逐帧测试，同时对照原始场景复核。场景库不包含任何网站专有内容。在 `library/scenes.json` 发布之前，抽取器不会提供场景；需要场景的页面应根据舞台（第 8 节）自行构建，并遵循本文全部规则。
 
-## Contents
+## 目录
 
-1. What a scene is
-2. Putting a scene on a page
-3. Filling it
-4. Fitting it to the page
-5. The phone, reduced motion, no script
-6. Checking it
-7. Rules for scenes
-8. When no scene in the library fits
-9. The catalogue
+1. 什么是场景
+2. 在页面中加入场景
+3. 填充场景内容
+4. 让场景适配页面
+5. 手机、减少动态效果和无脚本情况
+6. 检查
+7. 场景规则
+8. 场景库中没有合适场景时
+9. 目录
 
-## 1. What a scene is
+## 1. 什么是场景
 
-A tall section whose stage holds still while the page scrolls past it. The stage is
-`position: sticky`; the section is (hold + 1) screens tall, so the stage is held for `hold` screens;
-a GSAP timeline is scrubbed from 0 to 1 by that scroll. Nothing captures the wheel: the scrollbar always
-tells the truth, the keyboard and the trackpad work as everywhere else, and the scene ends.
+这是一个较高的分区：页面滚动经过时，舞台保持固定。舞台使用 `position: sticky`；分区高度为 (hold + 1) 个屏幕，因此舞台会固定 `hold` 个屏幕的滚动距离；GSAP 时间轴随滚动从 0 播放到 1。不拦截滚轮：滚动条始终准确反映位置，键盘和触控板操作方式与其他页面相同，场景也会正常结束。
 
-What a scene is not: a fade-up, a small parallax, a sticky footer, a marquee. Those are the quiet layer
-(`references/motion.md`). A scene changes the whole screen.
+以下不属于场景：淡入上移、轻微视差、粘性页脚、跑马灯。这些属于轻量动效层（`references/motion.md`）。场景会改变整个屏幕。
 
-The direction sheet deals two or three (section 9 of the sheet), from different families, each placed
-on the section of the argument it can carry. Build them in step 6, with that section: a scene is
-composition, not decoration added at the end.
+设计方向表会从不同系列中选出两到三个场景（见该表第 9 节），分别放在能够承载其表达内容的分区。应在步骤 6 中与对应分区一同构建场景：场景属于构图，不是最后添加的装饰。
 
-## 2. Putting a scene on a page
+## 2. 在页面中加入场景
 
-Copy the shared stage and the dealt scene's files into the project (`assets/scenes/stage.css`,
-`stage.js`, `<id>.css`, `<id>.js`). Each scene file's header comment lists the markup it expects and
-its options; `assets/scenes/demo/<id>.html` is a complete working page to read beside it.
+将共享舞台和抽取到的场景文件复制到项目中（`assets/scenes/stage.css`、`stage.js`、`<id>.css`、`<id>.js`）。每个场景文件开头的注释会列出所需标记和选项；同时参照 `assets/scenes/demo/<id>.html` 中的完整可运行页面。
 
 ```html
 <head>
@@ -66,92 +51,58 @@ its options; `assets/scenes/demo/<id>.html` is a complete working page to read b
 </body>
 ```
 
-- Load SplitText (`gsap@3.15.0/dist/SplitText.min.js`) only when a scene file says it needs it.
-- `Stage.smooth()` adds weighted wheel scrolling (Lenis at lerp 0.12). It stays off for touch and for
-  reduced motion. Leave it out on a quiet page; the scenes work either way.
-- `Stage.init()` starts every `[data-scene]` on the page. A page with two scenes loads both files.
-- The versions are pinned. Do not change them to `@latest` or an unpinned major.
+- 只有场景文件明确要求时，才加载 SplitText（`gsap@3.15.0/dist/SplitText.min.js`）。
+- `Stage.smooth()` 会添加带惯性的滚轮滚动（Lenis 的 lerp 为 0.12）。触屏和减少动态效果模式下会关闭。轻量页面可不启用；场景无论是否启用平滑滚动都能正常工作。
+- `Stage.init()` 会启动页面中的所有 `[data-scene]`。页面有两个场景时，需加载两组场景文件。
+- 版本号已锁定。不要改为 `@latest` 或未锁定的主版本。
 
-## 3. Filling it
+## 3. 填充场景内容
 
-A scene is only as strong as what goes in it. The scene file's header and the sheet's "Content" line
-say how many pictures and words it takes; these hold for all of them:
+场景的表现力取决于其中的内容。场景文件开头和设计表的“内容”行会说明所需图片和文字的数量；以下规则适用于所有场景：
 
-- **Pictures of one family.** Same light, same grade, same kind of subject: a field of mismatched stock
-  photographs breaks the illusion of one space faster than any timing error. Real pictures of the
-  subject's world (`assets.mjs`), the project's own, or the dealt photographs, in that order
-  (`references/imagery.md`). Size each to its largest display size, set `width` and `height`.
-- **Words that read in a breath.** A held statement is 4 to 12 words; captions are one to four words in
-  the text face, sentence case. One statement on screen at a time.
-- **The scene says something about the subject.** A fly-through of the studio's work, the route a
-  shipment really takes, the four rooms of the house, the product's change of state. A scene filled
-  with unrelated pictures is a gimmick and reads as one.
-- **Real content only.** If the scene needs eight pictures of the subject and there are three, take the
-  `--redraw scenes`, never pad it with stand-ins.
+- **图片风格统一。** 使用相同光线、调色和主体类型：风格混杂的图库照片会比任何时序错误更快破坏空间感。图片按优先级选自主题实际环境（`assets.mjs`）、项目自有素材或抽取的照片（`references/imagery.md`）。每张图片按最大显示尺寸准备，并设置 `width` 和 `height`。
+- **文字一口气读完。** 固定显示的陈述为 4 到 12 个词；说明文字为 1 到 4 个词，使用正文字体和句首字母大写格式。屏幕上一次只显示一条陈述。
+- **场景应表达主题。** 例如展示工作室作品的穿行视角、真实的货运路线、房屋中的四个房间，或产品状态的变化。填满无关图片的场景只是噱头，也会显得如此。
+- **只用真实内容。** 场景需要八张主题图片但实际只有三张时，应使用 `--redraw scenes` 重做，绝不要用占位图凑数。
 
-## 4. Fitting it to the page
+## 4. 让场景适配页面
 
-- The scene files read the page's tokens: `--ground`, `--ink`, `--muted`, `--accent`,
-  `--font-display`, `--font-text` (with fallbacks). Set them on `:root` from the sheet and the scene
-  takes the page's colour and type. Check the demo against your page, not the other way round.
-- Display type in a scene uses the dealt display face and the two-line headline rule; statements stay
-  at statement size.
-- Leave a quiet section between two scenes (a text section, a list, a plain picture) so each one lands.
-  Two scenes back to back read as one long ride and the second loses.
-- A scene on the first screen must be readable at progress 0: the title, the sentence and the action are
-  there on the first frame (motion rule 1), and the scene starts moving only when the visitor scrolls.
-- Give the section a heading. If the design has no visible heading in the scene, the section still
-  carries one (`aria-label` on the section and a real heading in the finished composition).
+- 场景文件会读取页面令牌：`--ground`、`--ink`、`--muted`、`--accent`、`--font-display`、`--font-text`（含回退值）。根据设计表在 `:root` 上设置这些令牌，场景就会采用页面的配色和字体。应让示例适配页面，而不是反过来。
+- 场景中的展示文字使用抽取到的展示字体，并遵守两行标题规则；陈述文字保持陈述字号。
+- 两个场景之间留一个轻量分区（文字、列表或普通图片），让场景各自发挥效果。两个场景连续出现会像一段冗长的旅程，后一个场景也会失去力量。
+- 首屏场景在进度为 0 时必须可读：标题、句子和操作应在第一帧出现（动效规则 1），且只有访客开始滚动后场景才开始移动。
+- 为分区添加标题。如果场景中没有可见标题，分区仍须包含标题（在分区上设置 `aria-label`，并在最终构图中放置真实标题）。
 
-## 5. The phone, reduced motion, no script
+## 5. 手机、减少动态效果和无脚本情况
 
-- **The phone.** Each scene has a phone plan in its file: the same scene with changed numbers, a
-  simpler version, or `phone: 'rest'`, where the phone shows the finished composition. Touch scrolling
-  is never smoothed. Look at the phone sheet as carefully as the desktop one.
-- **Reduced motion and no script.** The section is an ordinary section showing the finished
-  composition: the same content, laid out to read without motion. Nothing is hidden waiting for a
-  script. The inspector's `reduced-hidden` check and the reduced sheet of `scenes.mjs` show it.
-- **A failed CDN** falls back to the finished composition too (the stage adds `.is-rest`). The
-  inspector fails a scene that rests on desktop (`scene-not-live`), so a broken script cannot pass.
+- **手机端。** 每个场景文件都包含手机适配方案：调整参数后保留相同场景、使用简化版本，或设置 `phone: 'rest'`，让手机显示最终静态构图。触屏滚动绝不启用平滑处理。手机端设计表应与桌面端一样仔细检查。
+- **减少动态效果和无脚本情况。** 分区应作为普通内容分区显示最终构图：内容相同，但布局无需动效即可阅读。不能隐藏内容并等待脚本加载。检查器的 `reduced-hidden` 检查和 `scenes.mjs` 的减少动态效果设计表可用于核验。
+- **CDN 加载失败时**也应回退到最终构图（舞台会添加 `.is-rest`）。检查器会将桌面端处于静止状态的场景判为失败（`scene-not-live`），因此脚本故障不能蒙混过关。
 
-## 6. Checking it
+## 6. 检查
 
 ```bash
 node <skill>/scripts/scenes.mjs <page>        # every scene at 0, 10 … 100%, desktop and phone, and reduced motion
 node <skill>/scripts/inspect.mjs <page>       # the gate; with scenes on the sheet it also films the scroll
 ```
 
-`scenes.mjs` writes one contact sheet per scene and width to `.taste-skill/scenes/`. Read every one.
-At every frame ask: is there one clear thing to look at; can the statement on screen be read; is
-anything popping, blank, cut off or crossing the words; is it as bold as it should be? The inspector's
-`desktop-film-NN.jpg` shows the whole page's scroll a third of a screen at a time: check that the
-scenes and the quiet sections between them make a rhythm, and that nothing between them is empty.
+`scenes.mjs` 会为每个场景和视口宽度在 `.taste-skill/scenes/` 中生成一张缩略图表。逐张查看。
+检查每一帧：是否有一个明确的视觉焦点；屏幕上的陈述是否可读；是否有元素突然出现、留白、被裁切或遮挡文字；表现是否足够有力？检查器生成的 `desktop-film-NN.jpg` 会以每次约三分之一屏幕的跨度展示整页滚动过程：确认场景及其间的轻量分区形成节奏，且场景之间没有空洞。
 
-## 7. Rules for scenes
+## 7. 场景规则
 
-1. **Two or three per page,** from different families, a quiet section between them. The inspector
-   warns over four (`many-scenes`) and when scenes hold more than 60% of the page (`scene-heavy`).
-2. **Each holds one to four screens:** about one screen per beat of the story; a hold with nothing new
-   to show is cut, not padded.
-3. **Native scroll only.** No wheel capture, no locking the page, no scenes that only run on a click.
-   Smoothing only through `Stage.smooth()`.
-4. **Readable at its rest points.** The statement on screen reads whole; nothing passes over text while
-   it is being read; text on a picture has a flat scrim or a calm area under it.
-5. **Inside a scene the scene's numbers apply** (motion rule 7): a picture may grow from a window to the
-   whole screen, type may cross the stage, a camera may fly through pictures. Outside scenes, the quiet
-   limits of `references/motion.md` hold.
-6. **Transform, opacity, clip-path.** Nothing that forces layout on every frame. Pictures decoded before
-   they move.
-7. **The house rules hold inside scenes:** no monospace captions, no 01/07 counters (a plain "3 of 7" if
-   a count is needed), no gradients (flat scrims), no shadows or glows, no hairline decoration, no
-   decorative particles, no violet.
-8. **The finished composition is designed,** not an afterthought: it is what reduced motion, a failed
-   script and some phones see.
+1. **每页两个或三个场景，**来自不同系列，场景之间留一个轻量分区。超过四个时检查器会警告（`many-scenes`）；场景占页面超过 60% 时也会警告（`scene-heavy`）。
+2. **每个场景持续一到四屏：**故事的每个节拍约占一屏；没有新内容的停留段应删掉，不要填充拖长。
+3. **仅使用原生滚动。** 不拦截滚轮，不锁定页面，不创建只能点击启动的场景。平滑滚动只能通过 `Stage.smooth()` 实现。
+4. **停留点必须可读。** 屏幕上的陈述应完整可读；阅读期间不能有元素掠过文字；图片上的文字应有纯色遮罩或平静区域衬托。
+5. **场景内部遵循场景规则**（动效规则 7）：图片可从窗口扩展到全屏，文字可横跨舞台，镜头可穿过图片。场景以外仍须遵守 `references/motion.md` 中的轻量限制。
+6. **使用 transform、opacity、clip-path。** 不要使用会导致每一帧都触发布局的属性。图片应在开始移动前完成解码。
+7. **场景内部同样遵守全局规则：**说明文字不使用等宽字体；不使用 01/07 式计数器（确需计数时使用普通的“3 of 7”）；不使用渐变（可用纯色遮罩）；不使用阴影或光晕、细线装饰、装饰粒子或紫色。
+8. **最终静态构图也必须经过设计，**不能事后敷衍：减少动态效果、脚本失败或部分手机用户看到的都是它。
 
-## 8. When no scene in the library fits
+## 8. 场景库中没有合适场景时
 
-Redraw first (`--redraw scenes`). If the brief really needs a scene the library does not have, build it
-on the same stage so it inherits the guards:
+先重新抽取（`--redraw scenes`）。如果需求确实需要场景库中没有的场景，就在同一舞台上构建，以继承其保护机制：
 
 ```js
 Scenes['my-scene'] = (root, opts = {}) => Stage.scene(root, {
@@ -165,10 +116,8 @@ Scenes['my-scene'] = (root, opts = {}) => Stage.scene(root, {
 });
 ```
 
-and write its CSS finished composition first, then the live layout under `.scene.is-live`. Check it
-with `scenes.mjs` like any other.
+先在 CSS 中编写其最终静态构图，再编写 `.scene.is-live` 下的动态布局。与其他场景一样，使用 `scenes.mjs` 检查。
 
-## 9. The catalogue
+## 9. 目录
 
-(Generated from `library/scenes.json`; the draw deals from it. `node <skill>/scripts/draw.mjs --list
-scenes` prints it.)
+（由 `library/scenes.json` 生成；抽取器会从中抽选。运行 `node <skill>/scripts/draw.mjs --list scenes` 可打印目录。）

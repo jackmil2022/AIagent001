@@ -1,22 +1,22 @@
-# Codex self-knowledge
+# Codex 自身知识参考
 
-Use this manual-first route only for genuinely broad Codex setup, orientation, customization, troubleshooting, local-state guidance, or system-map synthesis across skills, plugins, MCP, hooks, `AGENTS.md`, automations, and product surfaces. Mixed Chat/Work/Codex comparisons belong to `official-docs.md` instead.
+仅在用户提出广泛的 Codex 配置、入门、自定义、故障排查、本地状态指南，或需要综合技能、插件、MCP、hooks、`AGENTS.md`、自动化和产品界面的系统地图时，才使用本手册优先流程。Chat/Work/Codex 混合比较应改用 `official-docs.md`。
 
-Narrow Codex documentation questions require official documentation search first, then an actual page open or fetch using an available documentation or official-domain web capability. This includes a single feature such as Codex Goals, a specific setting, documented behavior, exact error, or requested page citation. Search and fetch the exact official topic before inspecting local files or bundled references. Do not fetch the manual, read bundled references, inspect local configuration or caches, or turn a targeted documentation lookup into broad product synthesis. Current or latest model questions follow the model-selection route.
+范围明确的 Codex 文档问题，必须先搜索官方文档，再使用可用的文档或官方域名网页能力实际打开/获取页面。此类问题包括单一功能（如 Codex Goals）、特定设置、文档所述行为、准确错误信息或用户要求的页面引用。检查本地文件或打包参考前，先搜索并获取准确的官方主题。不要获取手册、阅读打包参考、检查本地配置或缓存，也不要将定向文档查询扩展成宽泛的产品综合说明。当前或最新模型问题应遵循模型选择流程。
 
-## Start with the manual
+## 先查阅手册
 
-Reuse a manual path and outline path already established in the same thread when both remain usable and current. Refresh before relying on a path fetched more than about a day ago, obtained from another thread or uncertain source, or missing likely-current information.
+如果同一线程中已有仍可用且内容最新的手册路径和大纲路径，就直接复用。若路径获取时间超过约一天、来自其他线程/不确定来源，或缺少可能已更新的信息，应先刷新再依赖。
 
-Otherwise, run the bundled manual helper first. Skip it without probing only when policy explicitly makes the session read-only, shell execution unavailable, or every allowed temporary cache location unavailable. Workspace-only write access is not enough: the helper needs an allowed writable temp cache. A guessed sandbox restriction is not evidence that the helper is unavailable.
+否则先运行随附的手册辅助脚本。仅当策略明确将会话设为只读、无法执行 shell，或所有获准的临时缓存位置均不可用时，才可不经测试直接跳过。只有工作区写入权限还不够：辅助脚本需要一个获准写入的临时缓存目录。猜测沙盒限制不等于证明辅助脚本不可用。
 
-Resolve `<skill-dir>` to the actual installed skill directory, then run:
+将 `<skill-dir>` 解析为实际安装的技能目录，然后运行：
 
 ```bash
 node <skill-dir>/scripts/fetch-codex-manual.mjs
 ```
 
-The helper automatically chooses the first usable cache location in this order:
+辅助脚本会按以下顺序自动选择第一个可用的缓存位置：
 
 1. `$TMPDIR/openai-docs-cache`
 2. `%TEMP%\openai-docs-cache`
@@ -24,48 +24,48 @@ The helper automatically chooses the first usable cache location in this order:
 4. `/private/tmp/openai-docs-cache`
 5. `/tmp/openai-docs-cache`
 
-Use an explicit override only when the allowed cache must be selected manually:
+只有必须手动指定获准缓存位置时，才使用显式覆盖参数：
 
 ```bash
 node <skill-dir>/scripts/fetch-codex-manual.mjs --cache-dir <cache-dir>
 ```
 
-On Windows, `%TEMP%` and `%TMP%` are discovered automatically; `$env:TEMP\openai-docs-cache` is a typical PowerShell override. The helper handles configured HTTP(S) proxies and falls back to `curl` when needed. Do not require a POSIX-only environment prefix or an unnecessary cache override.
+在 Windows 上会自动发现 `%TEMP%` 和 `%TMP%`；PowerShell 中常用 `$env:TEMP\openai-docs-cache` 作为覆盖路径。辅助脚本会处理已配置的 HTTP(S) 代理，必要时回退到 `curl`。不要要求只能用于 POSIX 的环境变量前缀，也不要设置不必要的缓存覆盖项。
 
-The helper verifies the current source and returns a manual path, outline path, freshness status, and heading outline. Use that outline to locate relevant headings and line ranges, then read or search only the returned manual and outline paths. Do not inspect unrelated repositories, caches, source trees, or local state to establish a public Codex product claim.
+辅助脚本会核实当前来源，并返回手册路径、大纲路径、新鲜度状态及标题大纲。使用大纲定位相关标题和行号范围，然后只读取或搜索返回的手册与大纲路径。不要为了证实公开的 Codex 产品信息而检查无关仓库、缓存、源代码树或本地状态。
 
-For follow-up questions in the same thread, reuse those fresh paths instead of fetching again. If asked whether the manual is current enough to rely on now, rerun the helper when an allowed temp cache is available and answer from its reported status and returned paths.
+同一线程内的后续问题应复用这些最新路径，不要重新获取。如果用户询问手册现在是否足够新，可以依赖，则在存在获准临时缓存时重新运行辅助脚本，并依据其报告的状态和返回路径作答。
 
-## Fill only genuine documentation gaps
+## 只补充真正的文档缺口
 
-If the manual answers a claim, stop retrieving sources for that claim. Its official source pages and known anchors are sufficient citation support. Continue the user's broader task when the documentation lookup was only one dependency.
+如果手册已经回答某项内容，就停止为该内容检索来源。其官方来源页面和已知锚点足以支持引用。若文档查询只是用户整体任务的一项依赖，则继续完成其余任务。
 
-If the helper was legitimately skipped, actually fails, or the fresh manual lacks a material or likely-current claim, use the narrowest official follow-up. Search the exact topic using an available documentation or approved-domain web capability, then actually open or fetch a clearly relevant official result. A page-specific citation can justify the same narrow follow-up.
+如果辅助脚本按规则跳过、实际运行失败，或最新手册缺少重要/可能已更新的信息，则使用范围最窄的官方后续检索。通过可用的文档或获准域名网页能力搜索准确主题，然后实际打开或获取明显相关的官方结果。若已有针对具体页面的引用，也可据此执行同样精简的后续核实。
 
-For an undocumented Codex term, mode, acronym, or exact error, first check adjacent manual terminology. Map it to the closest documented concept when possible. If the exact term is material or likely current, perform one targeted official search-and-fetch; if it remains undocumented, say so. Do not expand into internal knowledge bases, private source trees, guessed roadmap details, or account-specific workarounds.
+遇到手册未记录的 Codex 术语、模式、缩写或准确错误时，先查阅手册中的相邻术语，并尽可能对应到最接近的已记录概念。如果准确术语很重要或可能涉及近期变化，就进行一次定向官方搜索并获取页面；若仍无文档记录，应如实说明。不要扩展到内部知识库、私有源码树、猜测的路线图或账户专属变通方法。
 
-If official documentation conflicts with a callable capability verified in the current session, explicitly state the conflict and prefer that verified behavior for this environment. Otherwise, resolve unsupported claims with bounded uncertainty or route the user to support, an administrator, or product feedback.
+如果官方文档与当前会话中已验证可调用的能力冲突，应明确说明冲突，并以此环境中已验证的行为为准。否则，应以有限度的不确定性表述无法证实的内容，或建议用户联系支持、管理员或产品反馈渠道。
 
-## Choose the smallest matching Codex surface
+## 选择范围最小且匹配的 Codex 界面
 
-- Prompt or thread context: one-off task constraints.
-- Repository `AGENTS.md`: durable team conventions, commands, and verification expectations; nested files apply more specifically within their subtree.
-- Project `.codex/config.toml`: settings for a trusted repository, including sandbox, MCP, hooks, model, and reasoning defaults.
-- Global config or global guidance: personal defaults across repositories.
-- Skill: a reusable workflow, optionally with focused references or scripts.
-- Plugin: an installable bundle of skills, tools, commands, MCP configuration, hooks, apps, assets, or related metadata.
-- MCP server or app connector: authorized live external data and actions. Use an authenticated connector, not web search or memory, for private Google Docs, Calendar, Slack, GitHub, Notion, or similar workspace data.
-- Automation: scheduled checks, reminders, monitors, or follow-ups; use an existing-thread heartbeat when continuity matters.
-- Hook: mechanical enforcement around lifecycle events, tool calls, commands, or edits.
+- 提示或线程上下文：一次性任务约束。
+- 仓库 `AGENTS.md`：持久的团队规范、命令和验证要求；子目录中的指令在其目录树内更具体。
+- 项目 `.codex/config.toml`：可信仓库的设置，包括沙盒、MCP、hooks、模型和推理默认值。
+- 全局配置或全局指南：适用于多个仓库的个人默认值。
+- 技能：可复用工作流，可配套针对性参考或脚本。
+- 插件：可安装的软件包，内含技能、工具、命令、MCP 配置、hooks、应用、素材或相关元数据。
+- MCP 服务器或应用连接器：经授权的实时外部数据和操作。对于私有 Google Docs、Calendar、Slack、GitHub、Notion 等工作区数据，应使用经过身份验证的连接器，而非网页搜索或记忆。
+- 自动化：定时检查、提醒、监控或跟进；需要保持连续性时，使用现有线程的 heartbeat。
+- Hook：围绕生命周期事件、工具调用、命令或编辑进行机械化执行。
 
-Split requests that combine one-off, durable, repository-scoped, and recurring behavior instead of forcing them onto a single surface. For example, "always do this, but only for this PR" belongs in the current prompt or thread unless the user explicitly wants persistence or enforcement.
+如果请求同时包含一次性、持久性、仓库范围和定期行为，应拆分处理，而不是强行放进同一界面。例如，“始终这样做，但只针对这个 PR”应放在当前提示或线程中，除非用户明确要求持久保存或强制执行。
 
-For a surface recommendation, state what to use, why it fits, what to avoid, and the manual or official documentation supporting the answer.
+推荐界面时，应说明使用什么、为何适合、应避免什么，以及支持该建议的手册或官方文档。
 
-For product surfaces, distinguish terminal-first CLI work, editor-attached IDE work, desktop planning or review, hosted cloud execution, in-app browser testing, the user's existing Chrome session, and desktop Computer Use. Keep `config.toml` defaults, `requirements.toml` constraints, and managed or administrator policy separate. An API key does not establish ChatGPT, Codex cloud, connector, or account access.
+讨论产品界面时，应区分终端优先的 CLI 工作、连接编辑器的 IDE 工作、桌面端规划/评审、托管云执行、应用内浏览器测试、用户现有 Chrome 会话，以及桌面端 Computer Use。`config.toml` 默认值、`requirements.toml` 限制和托管/管理员策略必须分开说明。API 密钥不代表用户拥有 ChatGPT、Codex 云端、连接器或账户访问权限。
 
-For plugin or app failures, check the installed bundle, enabled state, connector authorization, MCP setup, restart or new-thread expectations, and workspace policy before inferring a cause. Route billing, entitlements, undocumented rollout labels, and unsupported access paths to the appropriate support or administrative owner.
+排查插件或应用故障时，在推断原因前先检查已安装软件包、启用状态、连接器授权、MCP 配置、是否需要重启/新建线程，以及工作区策略。账单、权益、未公开的发布标记和不受支持的访问方式，应转交相应支持渠道或管理员。
 
-Memory can provide user preferences or context, but explicit prompt instructions win and memory is not a source for current external facts. Sandbox or network denials require narrowly scoped escalation with a clear justification; destructive commands, writes outside the workspace, and broad access changes require explicit approval.
+记忆可提供用户偏好或上下文，但明确的提示指令优先；记忆不能作为当前外部事实的来源。沙盒或网络访问遭拒时，只能基于明确理由申请范围有限的提权；破坏性命令、写入工作区以外的位置和广泛权限变更都必须明确获批。
 
-When a page-specific citation helps, useful official anchors include `concepts/customization#agents-guidance`, `concepts/customization#skills`, `plugins/build#plugin-structure`, `concepts/customization#mcp`, `config-advanced#hooks`, `app/automations#thread-automations`, and `config-reference#configtoml`.
+需要引用特定页面时，可使用以下官方锚点：`concepts/customization#agents-guidance`、`concepts/customization#skills`、`plugins/build#plugin-structure`、`concepts/customization#mcp`、`config-advanced#hooks`、`app/automations#thread-automations` 和 `config-reference#configtoml`。

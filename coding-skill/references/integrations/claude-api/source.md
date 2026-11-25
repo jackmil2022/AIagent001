@@ -1,40 +1,40 @@
 ---
 name: claude-api
-description: Anthropic Claude API patterns for Python and TypeScript. Covers Messages API, streaming, tool use, vision, extended thinking, batches, prompt caching, and Claude Agent SDK. Use when building applications with the Claude API or Anthropic SDKs.
+description: Anthropic Claude API 的 Python 和 TypeScript 模式。涵盖 Messages API、流式传输、工具调用、视觉、扩展思考、批处理、提示缓存和 Claude Agent SDK。构建使用 Claude API 或 Anthropic SDK 的应用时使用。
 origin: ECC
 ---
 
 # Claude API
 
-Build applications with the Anthropic Claude API and SDKs.
+使用 Anthropic Claude API 和 SDK 构建应用。
 
-## When to Activate
+## 适用场景
 
-- Building applications that call the Claude API
-- Code imports `anthropic` (Python) or `@anthropic-ai/sdk` (TypeScript)
-- User asks about Claude API patterns, tool use, streaming, or vision
-- Implementing agent workflows with Claude Agent SDK
-- Optimizing API costs, token usage, or latency
+- 构建调用 Claude API 的应用。
+- 代码导入 `anthropic`（Python）或 `@anthropic-ai/sdk`（TypeScript）。
+- 用户询问 Claude API 模式、工具调用、流式传输或视觉能力。
+- 使用 Claude Agent SDK 实现 Agent 工作流。
+- 优化 API 成本、Token 用量或延迟。
 
-## Model Selection
+## 模型选择
 
-| Model | ID | Best For |
+| 模型 | ID | 适用场景 |
 |-------|-----|----------|
-| Opus 4.6 | `claude-opus-4-6` | Complex reasoning, architecture, research |
-| Sonnet 4.6 | `claude-sonnet-4-6` | Balanced coding, most development tasks |
-| Haiku 4.5 | `claude-haiku-4-5-20251001` | Fast responses, high-volume, cost-sensitive |
+| Opus 4.6 | `claude-opus-4-6` | 复杂推理、架构、研究 |
+| Sonnet 4.6 | `claude-sonnet-4-6` | 均衡编程，大多数开发任务 |
+| Haiku 4.5 | `claude-haiku-4-5-20251001` | 快速响应、高调用量、成本敏感任务 |
 
-Default to Sonnet 4.6 unless the task requires deep reasoning (Opus) or speed/cost optimization (Haiku).
+默认使用 Sonnet 4.6；任务需要深度推理时使用 Opus，需要优化速度/成本时使用 Haiku。
 
 ## Python SDK
 
-### Installation
+### 安装
 
 ```bash
 pip install anthropic
 ```
 
-### Basic Message
+### 基本消息
 
 ```python
 import anthropic
@@ -51,7 +51,7 @@ message = client.messages.create(
 print(message.content[0].text)
 ```
 
-### Streaming
+### 流式传输
 
 ```python
 with client.messages.stream(
@@ -63,7 +63,7 @@ with client.messages.stream(
         print(text, end="", flush=True)
 ```
 
-### System Prompt
+### 系统提示
 
 ```python
 message = client.messages.create(
@@ -76,13 +76,13 @@ message = client.messages.create(
 
 ## TypeScript SDK
 
-### Installation
+### 安装
 
 ```bash
 npm install @anthropic-ai/sdk
 ```
 
-### Basic Message
+### 基本消息
 
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
@@ -99,7 +99,7 @@ const message = await client.messages.create({
 console.log(message.content[0].text);
 ```
 
-### Streaming
+### 流式传输
 
 ```typescript
 const stream = client.messages.stream({
@@ -115,9 +115,9 @@ for await (const event of stream) {
 }
 ```
 
-## Tool Use
+## 工具调用
 
-Define tools and let Claude call them:
+定义工具并允许 Claude 调用：
 
 ```python
 tools = [
@@ -162,9 +162,9 @@ for block in message.content:
         )
 ```
 
-## Vision
+## 视觉
 
-Send images for analysis:
+发送图像进行分析：
 
 ```python
 import base64
@@ -185,9 +185,9 @@ message = client.messages.create(
 )
 ```
 
-## Extended Thinking
+## 扩展思考
 
-For complex reasoning tasks:
+用于复杂推理任务：
 
 ```python
 message = client.messages.create(
@@ -207,9 +207,9 @@ for block in message.content:
         print(f"Answer: {block.text}")
 ```
 
-## Prompt Caching
+## 提示缓存
 
-Cache large system prompts or context to reduce costs:
+缓存较大的系统提示或上下文，以降低成本：
 
 ```python
 message = client.messages.create(
@@ -227,7 +227,7 @@ print(f"Cache creation: {message.usage.cache_creation_input_tokens}")
 
 ## Batches API
 
-Process large volumes asynchronously at 50% cost reduction:
+异步处理大量请求，成本降低 50%：
 
 ```python
 import time
@@ -260,7 +260,7 @@ for result in client.messages.batches.results(batch.id):
 
 ## Claude Agent SDK
 
-Build multi-step agents:
+构建多步骤 Agent：
 
 ```python
 # Note: Agent SDK API surface may change — check official docs
@@ -295,17 +295,17 @@ while True:
     # ... execute tools and append tool_result messages
 ```
 
-## Cost Optimization
+## 成本优化
 
-| Strategy | Savings | When to Use |
+| 策略 | 节省幅度 | 适用场景 |
 |----------|---------|-------------|
-| Prompt caching | Up to 90% on cached tokens | Repeated system prompts or context |
-| Batches API | 50% | Non-time-sensitive bulk processing |
-| Haiku instead of Sonnet | ~75% | Simple tasks, classification, extraction |
-| Shorter max_tokens | Variable | When you know output will be short |
-| Streaming | None (same cost) | Better UX, same price |
+| 提示缓存 | 缓存 Token 最多节省 90% | 重复使用的系统提示或上下文 |
+| Batches API | 50% | 对时效要求不高的批量处理 |
+| 使用 Haiku 代替 Sonnet | 约 75% | 简单任务、分类、提取 |
+| 减少 max_tokens | 不定 | 确认输出较短时 |
+| 流式传输 | 不节省（成本相同） | 改善用户体验，价格不变 |
 
-## Error Handling
+## 错误处理
 
 ```python
 import time
@@ -324,7 +324,7 @@ except APIError as e:
     print(f"API error {e.status_code}: {e.message}")
 ```
 
-## Environment Setup
+## 环境配置
 
 ```bash
 # Required
@@ -334,4 +334,4 @@ export ANTHROPIC_API_KEY="your-api-key-here"
 export ANTHROPIC_MODEL="claude-sonnet-4-6"
 ```
 
-Never hardcode API keys. Always use environment variables.
+绝不要将 API 密钥硬编码。始终使用环境变量。

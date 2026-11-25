@@ -1,34 +1,34 @@
 ---
 name: bun-runtime
-description: Bun as runtime, package manager, bundler, and test runner. When to choose Bun vs Node, migration notes, and Vercel support.
+description: 将 Bun 用作运行时、包管理器、打包器和测试运行器。说明如何在 Bun 与 Node 之间选择、迁移注意事项及 Vercel 支持。
 origin: ECC
 ---
 
-# Bun Runtime
+# Bun 运行时
 
-Bun is a fast all-in-one JavaScript runtime and toolkit: runtime, package manager, bundler, and test runner.
+Bun 是快速的一体化 JavaScript 运行时和工具包，集运行时、包管理器、打包器和测试运行器于一体。
 
-## When to Use
+## 适用场景
 
-- **Prefer Bun** for: new JS/TS projects, scripts where install/run speed matters, Vercel deployments with Bun runtime, and when you want a single toolchain (run + install + test + build).
-- **Prefer Node** for: maximum ecosystem compatibility, legacy tooling that assumes Node, or when a dependency has known Bun issues.
+- **优先选 Bun**：新建 JS/TS 项目、重视安装/运行速度的脚本、在 Vercel 上使用 Bun 运行时部署，或希望使用统一工具链（运行 + 安装 + 测试 + 构建）。
+- **优先选 Node**：需要最大生态兼容性、遗留工具默认依赖 Node，或某项依赖已知与 Bun 不兼容。
 
-Use when: adopting Bun, migrating from Node, writing or debugging Bun scripts/tests, or configuring Bun on Vercel or other platforms.
+以下任务使用：采用 Bun、从 Node 迁移、编写或调试 Bun 脚本/测试，或在 Vercel 等平台配置 Bun。
 
-## How It Works
+## 工作原理
 
-- **Runtime**: Drop-in Node-compatible runtime (built on JavaScriptCore, implemented in Zig).
-- **Package manager**: `bun install` is significantly faster than npm/yarn. Lockfile is `bun.lock` (text) by default in current Bun; older versions used `bun.lockb` (binary).
-- **Bundler**: Built-in bundler and transpiler for apps and libraries.
-- **Test runner**: Built-in `bun test` with Jest-like API.
+- **运行时**：可直接替代 Node 的兼容运行时（基于 JavaScriptCore，以 Zig 实现）。
+- **包管理器**：`bun install` 明显快于 npm/yarn。当前 Bun 默认使用文本锁文件 `bun.lock`；旧版本使用二进制文件 `bun.lockb`。
+- **打包器**：内置应用和库打包器及转译器。
+- **测试运行器**：内置 `bun test`，提供类似 Jest 的 API。
 
-**Migration from Node**: Replace `node script.js` with `bun run script.js` or `bun script.js`. Run `bun install` in place of `npm install`; most packages work. Use `bun run` for npm scripts; `bun x` for npx-style one-off runs. Node built-ins are supported; prefer Bun APIs where they exist for better performance.
+**从 Node 迁移：**将 `node script.js` 替换为 `bun run script.js` 或 `bun script.js`。用 `bun install` 替代 `npm install`；大多数包都可正常工作。用 `bun run` 执行 npm 脚本；用 `bun x` 执行类似 npx 的一次性命令。Bun 支持 Node 内置模块；若有对应 Bun API，优先使用以获得更好的性能。
 
-**Vercel**: Set runtime to Bun in project settings. Build: `bun run build` or `bun build ./src/index.ts --outdir=dist`. Install: `bun install --frozen-lockfile` for reproducible deploys.
+**Vercel：**在项目设置中将运行时设为 Bun。构建命令：`bun run build` 或 `bun build ./src/index.ts --outdir=dist`。为保证部署可复现，安装时使用 `bun install --frozen-lockfile`。
 
-## Examples
+## 示例
 
-### Run and install
+### 运行与安装
 
 ```bash
 # Install dependencies (creates/updates bun.lock or bun.lockb)
@@ -40,14 +40,14 @@ bun run src/index.ts
 bun src/index.ts
 ```
 
-### Scripts and env
+### 脚本与环境变量
 
 ```bash
 bun run --env-file=.env dev
 FOO=bar bun run script.ts
 ```
 
-### Testing
+### 测试
 
 ```bash
 bun test
@@ -63,7 +63,7 @@ test("add", () => {
 });
 ```
 
-### Runtime API
+### 运行时 API
 
 ```typescript
 const file = Bun.file("package.json");
@@ -77,8 +77,8 @@ Bun.serve({
 });
 ```
 
-## Best Practices
+## 最佳实践
 
-- Commit the lockfile (`bun.lock` or `bun.lockb`) for reproducible installs.
-- Prefer `bun run` for scripts. For TypeScript, Bun runs `.ts` natively.
-- Keep dependencies up to date; Bun and the ecosystem evolve quickly.
+- 提交锁文件（`bun.lock` 或 `bun.lockb`），确保安装可复现。
+- 脚本优先使用 `bun run`。Bun 可原生运行 TypeScript 的 `.ts` 文件。
+- 保持依赖更新；Bun 及其生态变化很快。
