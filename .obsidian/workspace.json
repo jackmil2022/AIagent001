@@ -4,24 +4,35 @@
     "type": "split",
     "children": [
       {
-        "id": "e74d0dd10cfc3350",
+        "id": "9685b468526d6c09",
         "type": "tabs",
         "children": [
           {
-            "id": "64add68d834b7f41",
+            "id": "50781f8ef0af1174",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "skillmanager-library-view",
+              "state": {},
+              "icon": "skillmanager-shapes",
+              "title": "AI Skills Manager"
+            }
+          },
+          {
+            "id": "251a653e5fa02cdd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
               "state": {
-                "aFile": "coding-skill/references/efficiency/token-diet/activation.md",
-                "bFile": "coding-skill/references/efficiency/token-diet/activation.md",
-                "aRef": ""
+                "file": "coding-skill/SKILL.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "diff",
-              "title": "Diff: activation  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "SKILL"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -161,6 +172,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "coding-skill/SKILL.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -199,46 +211,46 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "64add68d834b7f41",
+  "active": "251a653e5fa02cdd",
   "lastOpenFiles": [
-    "frontend-workflow/SKILL.md",
-    "coding-skill/SKILL.md",
+    "frontend-workflow/assets/ui-ux/scripts/__pycache__/reasoning_contract.cpython-312.pyc",
+    "frontend-workflow/assets/ui-ux/scripts/__pycache__/design_system.cpython-312.pyc",
+    "frontend-workflow/assets/ui-ux/scripts/__pycache__/core.cpython-312.pyc",
+    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-review-c-users-administrator.md",
+    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-help-c-users-administrator-c.md",
+    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-gain-c-users-administrator-c.md",
+    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-debt-c-users-administrator-c.md",
+    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-audit-c-users-administrator.md",
+    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-c-users-administrator-codex.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-toolkit-tailor-resume-c-users-administra.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-toolkit-review-resume-c-users-administra.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-toolkit-proofread-c-users-administrator.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-toolkit-privacy-policy-c-users-administr.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-toolkit-draft-nda-c-users-administrator.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-toolkit-review-resume-c-users-administrato.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-toolkit-privacy-policy-c-users-administrat.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-toolkit-grammar-check-c-users-administrato.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-toolkit-draft-nda-c-users-administrator-co.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-product-strategy-value-proposition-c-use.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-product-strategy-strategy-c-users-admini.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-product-strategy-pricing-c-users-adminis.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-product-strategy-market-scan-c-users-adm.md",
+    "AI Skills Manager/codex-command-global-codex-pm-skills-pm-product-strategy-business-model-c-users.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-product-strategy-value-proposition-c-users.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-product-strategy-swot-analysis-c-users-adm.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-product-strategy-startup-canvas-c-users-ad.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-product-strategy-product-vision-c-users-ad.md",
+    "AI Skills Manager/codex-skill-global-codex-pm-skills-pm-product-strategy-product-strategy-c-users.md",
+    "AI Skills Manager",
     "coding-skill/references/evaluation-and-orchestration/eval-harness/agents/openai.yaml",
     "coding-skill/references/evaluation-and-orchestration/dmux-workflows/agents/openai.yaml",
-    "coding-skill/references/evaluation-and-orchestration/eval-harness/source.md",
     "coding-skill/references/evaluation-and-orchestration/eval-harness/agents",
-    "coding-skill/references/evaluation-and-orchestration/dmux-workflows/source.md",
     "coding-skill/references/evaluation-and-orchestration/dmux-workflows/agents",
     "coding-skill/references/evaluation-and-orchestration/eval-harness",
     "coding-skill/references/evaluation-and-orchestration/dmux-workflows",
     "coding-skill/references/evaluation-and-orchestration",
-    "coding-skill/references/integrations/x-api/agents/openai.yaml",
-    "coding-skill/references/integrations/openai-docs/scripts/resolve-latest-model-info.cjs",
-    "coding-skill/references/integrations/openai-docs/scripts/resolve-latest-model-info",
-    "coding-skill/references/integrations/openai-docs/references/upgrading-to-gpt-6-astra.md",
-    "coding-skill/references/integrations/openai-docs/references/upgrade-guide.md",
-    "coding-skill/references/integrations/openai-docs/references/prompting-guide.md",
-    "coding-skill/references/integrations/openai-docs/references/official-docs.md",
-    "coding-skill/references/integrations/openai-docs/references/model-selection.md",
-    "coding-skill/references/integrations/openai-docs/references/model-migration.md",
-    "coding-skill/references/integrations/openai-docs/references/mcp-diagnostics.md",
-    "coding-skill/references/integrations/openai-docs/references/latest-model.md",
-    "coding-skill/references/integrations/openai-docs/references/codex-self-knowledge.md",
     "coding-skill/references/integrations/openai-docs/assets/openai.png",
     "coding-skill/references/integrations/openai-docs/assets/openai-small.svg",
-    "coding-skill/references/integrations/x-api/source.md",
-    "coding-skill/references/integrations/openai-docs/source.md",
-    "coding-skill/references/integrations/mcp-server-patterns/source.md",
-    "coding-skill/references/integrations/create-statusline/source.md",
-    "coding-skill/references/integrations/claude-api/source.md",
-    "coding-skill/references/backend/bun-runtime/source.md",
-    "coding-skill/references/backend/backend-patterns/source.md",
-    "coding-skill/references/backend/api-design/source.md",
-    "coding-skill/references/review-and-commit/review-agent/source.md",
-    "coding-skill/references/review-and-commit/caveman-commit/source.md",
-    "coding-skill/references/review-and-commit/caveman-commit/README.md",
-    "coding-skill/references/efficiency/token-diet/bench/RESULTS.md",
-    "coding-skill/references/efficiency/token-diet/source.md",
     "coding-skill/references/sources/openai-docs/assets/openai.png",
     "coding-skill/references/sources/openai-docs/assets/openai-small.svg"
   ]
