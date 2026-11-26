@@ -40,5 +40,5 @@ before 2026-06-01. Old route returns 410 after that date.
 
 ## 另见
 
-- 完整模型指令见 [`source.md`](source.md)。
+- 完整模型指令见 [完整规则](caveman-commit.md)。
 - 项目概览见 [Caveman README](https://github.com/JuliusBrussee/caveman)。

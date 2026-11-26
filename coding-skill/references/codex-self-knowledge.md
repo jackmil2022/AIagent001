@@ -1,6 +1,6 @@
 # Codex 自身知识参考
 
-仅在用户提出广泛的 Codex 配置、入门、自定义、故障排查、本地状态指南，或需要综合技能、插件、MCP、hooks、`AGENTS.md`、自动化和产品界面的系统地图时，才使用本手册优先流程。Chat/Work/Codex 混合比较应改用 `official-docs.md`。
+仅在用户提出广泛的 Codex 配置、入门、自定义、故障排查、本地状态指南，或需要综合技能、插件、MCP、hooks、`AGENTS.md`、自动化和产品界面的系统地图时，才使用本手册优先流程。Chat/Work/Codex 混合比较应改用 `openai-official-docs.md`。
 
 范围明确的 Codex 文档问题，必须先搜索官方文档，再使用可用的文档或官方域名网页能力实际打开/获取页面。此类问题包括单一功能（如 Codex Goals）、特定设置、文档所述行为、准确错误信息或用户要求的页面引用。检查本地文件或打包参考前，先搜索并获取准确的官方主题。不要获取手册、阅读打包参考、检查本地配置或缓存，也不要将定向文档查询扩展成宽泛的产品综合说明。当前或最新模型问题应遵循模型选择流程。
 
@@ -13,7 +13,7 @@
 将 `<skill-dir>` 解析为实际安装的技能目录，然后运行：
 
 ```bash
-node <skill-dir>/scripts/fetch-codex-manual.mjs
+node "<skill-dir>/references/fetch-codex-manual.mjs"
 ```
 
 辅助脚本会按以下顺序自动选择第一个可用的缓存位置：
@@ -27,7 +27,7 @@ node <skill-dir>/scripts/fetch-codex-manual.mjs
 只有必须手动指定获准缓存位置时，才使用显式覆盖参数：
 
 ```bash
-node <skill-dir>/scripts/fetch-codex-manual.mjs --cache-dir <cache-dir>
+node "<skill-dir>/references/fetch-codex-manual.mjs" --cache-dir <cache-dir>
 ```
 
 在 Windows 上会自动发现 `%TEMP%` 和 `%TMP%`；PowerShell 中常用 `$env:TEMP\openai-docs-cache` 作为覆盖路径。辅助脚本会处理已配置的 HTTP(S) 代理，必要时回退到 `curl`。不要要求只能用于 POSIX 的环境变量前缀，也不要设置不必要的缓存覆盖项。

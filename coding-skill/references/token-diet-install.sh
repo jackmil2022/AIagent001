@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #   常开，多  .
-# 使用，./install.sh [-a HARNESS] [--project] [--ultra] [--uninstall]
+# 使用，bash ./token-diet-install.sh [-a HARNESS] [--project] [--ultra] [--uninstall]
 #   HARNESS 现在，我们在线观看，我们正在看着这个世界
 #   --project 安装到当前的备忘录中，而不是全球配置
 #   --ultra    install the aggressive telegraphic level (caveman-style on chat;
@@ -16,15 +16,22 @@ set -euo pipefail
 # 一个固定标签，e.g. .../代币-diet/v1).
 RAW="${TOKEN_DIET_RAW:-https://raw.githubusercontent.com/Kulaxyz/token-diet/main}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd)" || HERE=""
-if [ -z "$HERE" ] || [ ! -f "$HERE/activation.md" ]; then   # piped/remote 跑步
+ACT_FILE="activation.md"
+ULTRA_FILE="activation-ultra.md"
+SKILL_FILE="SKILL.md"
+if [ -n "$HERE" ] && [ -f "$HERE/token-diet-activation.md" ]; then
+  ACT_FILE="token-diet-activation.md"
+  ULTRA_FILE="token-diet-activation-ultra.md"
+  SKILL_FILE="token-diet.md"
+elif [ -z "$HERE" ] || [ ! -f "$HERE/$ACT_FILE" ]; then
   command -v curl >/dev/null || { echo "curl is required for remote install" >&2; exit 1; }
   HERE="$(mktemp -d)"; trap 'rm -rf "$HERE"' EXIT
   for f in activation.md activation-ultra.md SKILL.md; do
     curl -fsSL "$RAW/$f" -o "$HERE/$f" || { echo "fetch failed: $RAW/$f" >&2; exit 1; }
   done
 fi
-ACT="$HERE/activation.md"          # 常开通指令 (附标记)
-SKILL="$HERE/SKILL.md"
+ACT="$HERE/$ACT_FILE"
+SKILL="$HERE/$SKILL_FILE"
 if [ -f "$HERE/source.md" ]; then SKILL="$HERE/source.md"; fi
 HARNESS="auto"; SCOPE="global"; MODE="install"; ULTRA=0
 
@@ -41,9 +48,9 @@ BEGIN='<!-- token-diet:begin -->'; END='<!-- token-diet:end -->'
 if [ "$ULTRA" = 1 ]; then
   ACT="$(mktemp)"
   { echo "$BEGIN"
-    sed '/token-diet:begin/d;/token-diet:end/d' "$HERE/activation.md"
+    sed '/token-diet:begin/d;/token-diet:end/d' "$HERE/$ACT_FILE"
     echo
-    sed '/token-diet:begin/d;/token-diet:end/d' "$HERE/activation-ultra.md"
+    sed '/token-diet:begin/d;/token-diet:end/d' "$HERE/$ULTRA_FILE"
     echo "$END"
   } > "$ACT"
 fi

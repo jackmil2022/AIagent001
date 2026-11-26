@@ -12,7 +12,7 @@ curl -fsSL https://raw.githubusercontent.com/Kulaxyz/token-diet/main/install.sh 
 curl -fsSL https://raw.githubusercontent.com/Kulaxyz/token-diet/main/install.sh | bash -s -- --ultra
 ```
 
-也可克隆仓库后运行 `./install.sh`。`--ultra` 启用极简聊天模式，`--uninstall` 卸载。用 `-a claude|codex|cursor|windsurf|cline|all|print` 选择目标，加 `--project` 则局部安装到当前仓库。安装后常驻生效，也可随时调用 `/token-diet [on|lite|ultra|off]`。
+可在本技能的 `references/` 目录运行 `bash ./token-diet-install.sh`，或在上游仓库运行 `./install.sh`。`--ultra` 启用极简聊天模式，`--uninstall` 卸载。用 `-a claude|codex|cursor|windsurf|cline|all|print` 选择目标，加 `--project` 则局部安装到当前仓库。安装后常驻生效，也可随时调用 `/token-diet [on|lite|ultra|off]`。
 
 ## 功能
 
@@ -46,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/Kulaxyz/token-diet/main/install.sh 
 | 阅读理解密集 | −30% | −17% |
 | **平均** | **−53%** | **−31%** |
 
-三种场景用不加权平均值。54% 是账单降幅最大的一组。原文报告每次运行均保持正确性。方法和完整表格见 [`bench/RESULTS.md`](bench/RESULTS.md)。可用 `ANTHROPIC_API_KEY=… node bench/bench.mjs` 复现。
+三种场景用不加权平均值。54% 是账单降幅最大的一组。原文报告每次运行均保持正确性。
 
 ## 常驻机制
 

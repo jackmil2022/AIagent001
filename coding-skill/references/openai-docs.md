@@ -9,7 +9,7 @@ Use this skill for Codex and ChatGPT Work capabilities and behavior, first OpenA
 
 Identify the product and surface the user means. If they ask what you can do in this chat, check the tools and settings available here before making a claim about their access.
 
-For broad questions about Codex setup or team customization, first read [Codex self-knowledge](references/codex-self-knowledge.md) for guidance on choosing and combining configuration options.
+For broad questions about Codex setup or team customization, first read [Codex self-knowledge](codex-self-knowledge.md) for guidance on choosing and combining configuration options.
 
 For other questions about product behavior, look up the current Codex guide at developers.openai.com/codex or the ChatGPT Work guide at learn.chatgpt.com. Open the page for the surface the user is asking about.
 

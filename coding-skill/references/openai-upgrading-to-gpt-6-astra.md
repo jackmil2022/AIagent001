@@ -12,7 +12,7 @@ https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md
 
 https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#prompting-best-practices
 
-当前模型 ID、参数、限制、价格和功能可用性以在线文档为准。下方技能专属工作流用于检查仓库、保留范围并进行验证。后续备用资料包含除提示建议以外的全部指南内容，包括访问说明、示例、注意事项和 `## Migration quickstart`；完整提示小节则位于 `references/prompting-guide.md`。刷新资料时，除非某内容仅与网页展示有关、对技能无用，否则应保留全部指南内容；任何删减都要记录。移除网站元数据和组件标记，但保留其中可读内容。将站点相对链接解析为相对于 `https://developers.openai.com` 的链接。若链接只指向同一参考文件中存在的小节，保留本地片段链接；跨文档链接或目标不存在时，使用规范绝对 URL 并明确写出获取/来源说明。
+当前模型 ID、参数、限制、价格和功能可用性以在线文档为准。下方技能专属工作流用于检查仓库、保留范围并进行验证。后续备用资料包含除提示建议以外的全部指南内容，包括访问说明、示例、注意事项和 `## Migration quickstart`；完整提示小节则位于 `openai-prompting-guide.md`。刷新资料时，除非某内容仅与网页展示有关、对技能无用，否则应保留全部指南内容；任何删减都要记录。移除网站元数据和组件标记，但保留其中可读内容。将站点相对链接解析为相对于 `https://developers.openai.com` 的链接。若链接只指向同一参考文件中存在的小节，保留本地片段链接；跨文档链接或目标不存在时，使用规范绝对 URL 并明确写出获取/来源说明。
 
 核实准确的模型、端点、服务层级和地区；若无法核实是否支持，应报告未解决的要求，不要推断兼容性。
 
@@ -92,7 +92,7 @@ https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#prompt
 
 ## 提示迁移判断
 
-模型和 API 基线正常后，应先运行代表性追踪，再修改提示。只有为修复测得的问题、满足文档化迁移要求或响应用户明确请求时，才更改提示。需要修改提示时，阅读 `references/prompting-guide.md` 中准确的规范提示小节。
+模型和 API 基线正常后，应先运行代表性追踪，再修改提示。只有为修复测得的问题、满足文档化迁移要求或响应用户明确请求时，才更改提示。需要修改提示时，阅读 `openai-prompting-guide.md` 中准确的规范提示小节。
 
 ## 升级流程
 
