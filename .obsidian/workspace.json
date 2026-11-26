@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "coding-skill/references/integrations/claude-api/source.md",
+                "file": "frontend-workflow/SKILL.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "source"
+              "title": "SKILL"
             }
           }
         ]
@@ -202,13 +202,16 @@
   },
   "active": "002b399a5f0ce963",
   "lastOpenFiles": [
+    "frontend-workflow/references/ui-ux-quick-reference.md",
+    "frontend-workflow/references/ui-ux-pro-rules.md",
+    "frontend-workflow/references/taste.md",
+    "frontend-workflow/SKILL.md",
     "coding-skill/references/backend.md",
     "coding-skill/references/changes.md",
     "coding-skill/references/evaluation-and-orchestration.md",
     "coding-skill/references/integrations.md",
     "coding-skill/references/review-and-commit.md",
     "coding-skill/SKILL.md",
-    "frontend-workflow/SKILL.md",
     "frontend-workflow/assets/taste/references/copy.md",
     "frontend-workflow/assets/taste/references/colour.md",
     "frontend-workflow/assets/taste/references/app-screens.md",
@@ -228,9 +231,6 @@
     "frontend-workflow/assets/ui-ux/scripts/__pycache__/reasoning_contract.cpython-312.pyc",
     "frontend-workflow/assets/ui-ux/scripts/__pycache__/design_system.cpython-312.pyc",
     "frontend-workflow/assets/ui-ux/scripts/__pycache__/core.cpython-312.pyc",
-    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-review-c-users-administrator.md",
-    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-help-c-users-administrator-c.md",
-    "AI Skills Manager/codex-skill-global-codex-ponytail-ponytail-ponytail-gain-c-users-administrator-c.md",
     "AI Skills Manager",
     "coding-skill/references/evaluation-and-orchestration/eval-harness/agents/openai.yaml",
     "coding-skill/references/evaluation-and-orchestration/dmux-workflows/agents/openai.yaml",

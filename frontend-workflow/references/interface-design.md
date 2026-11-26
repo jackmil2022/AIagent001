@@ -11,17 +11,17 @@
 
 ## 按需检索 UI/UX Pro Max
 
-`<skill>` 代表本技能目录。统一使用 `assets/ui-ux/scripts/search.py --design-system` 及其配套数据生成设计系统；单项规则和技术栈查询使用同一个脚本。`design_system.py` 是配套实现模块，不作为独立检索入口。使用项目可用的 Python 3 启动方式。
+`<skill>` 代表本技能目录。统一使用 `scripts/ui-ux/search.py --design-system` 及其配套数据生成设计系统；单项规则和技术栈查询使用同一个脚本。`design_system.py` 是配套实现模块，不作为独立检索入口。使用项目可用的 Python 3 启动方式。
 
 ```bash
-python "<skill>/assets/ui-ux/scripts/search.py" "B2B inventory dashboard" --design-system -p "Inventory"
-python "<skill>/assets/ui-ux/scripts/search.py" "keyboard focus modal" --domain ux -n 3
-python "<skill>/assets/ui-ux/scripts/search.py" "responsive form validation" --stack react -n 3
+python "<skill>/scripts/ui-ux/search.py" "B2B inventory dashboard" --design-system -p "Inventory"
+python "<skill>/scripts/ui-ux/search.py" "keyboard focus modal" --domain ux -n 3
+python "<skill>/scripts/ui-ux/search.py" "responsive form validation" --stack react -n 3
 ```
 
 - 整体视觉方向用 `--design-system`，单项问题选 `--domain`，实现细节按已确认技术栈选 `--stack`。每次聚焦一个问题。先看结果是否适合产品与平台，再应用。结果无关或为空时缩小查询重试一次，仍找不到就按已有设计和通用规则给建议，说明依据。
 - 无障碍先查用户能观察到的行为，例如 `error summary validation` 或 `focus not obscured`，再查组件与框架。RTL 项目检索 `style` 或 `product` 时使用 `--rtl` 并核实 `rtl_level`，严格 RTL 可用 `--rtl=full`。按实际界面试验导航、图标、动效和图表。
 - `--variance`、`--motion`、`--density` 可用于调整新设计系统。使用 `--persist` 时用 `--output-dir` 指向项目根目录。先读已有 `design-system/<project-slug>/MASTER.md` 和页面覆盖文件。需要覆盖已有文件时按用户授权使用 `--force`。
-- 规则详情见 [UX 速查](../assets/ui-ux/references/quick-reference.md) 和 [移动应用 UI 检查](../assets/ui-ux/references/pro-rules.md)。
+- 规则详情见 [UX 速查](ui-ux-quick-reference.md) 和 [移动应用 UI 检查](ui-ux-pro-rules.md)。
 
 评审时指出涉及的页面、状态、视口、复现方式和影响。交付物按请求选择界面实现、UX 流程、设计令牌或文件级实施方案。

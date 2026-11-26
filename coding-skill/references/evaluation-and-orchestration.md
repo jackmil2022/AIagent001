@@ -9,7 +9,7 @@
 3. 写实现并在开发中反复运行小而快的评测。汇报 `PASS`、`FAIL`、重复次数、环境、基线和失败细节。`pass@k` 衡量 k 次尝试中至少一次通过，`pass^k` 衡量 k 次均通过。关键路径按定义评估重复稳定性。原文给出的阈值用于示范，按任务风险选验收阈值。
 4. 优先用项目现有评测入口。原文示例使用 `.claude/evals/` 和 `/eval define`、`/eval check`、`/eval report` 等工作流，先确认当前宿主实际提供的入口。缺入口时用项目测试命令和等价评测文件。
 
-[评测类型、评分模板、指标、报告与鉴权示例原文](evaluation-and-orchestration/eval-harness/source.md)
+[评测类型、评分模板、指标、报告与鉴权示例原文](eval-harness.md)
 
 ## dmux 和多 Agent
 
@@ -17,4 +17,4 @@
 
 源流程包含研究加实现、多文件功能、测试监视加修复、跨宿主与评审流水线，以及 配套工具比较和常见问题。使用授权的编排方式。用户要求子 Agent 模型与主 Agent 一致。可选跨宿主的例子以适用授权与模型能确认为前提。专职 `review-agent` 自己检查已分配的 diff。控制并行数量和上下文开销，避免多个 Agent 等待彼此或同时写同一文件。
 
-[dmux 命令、tmux、worktree、编排和故障排查示例](evaluation-and-orchestration/dmux-workflows/source.md)按实际工具版本验证。示例命令和全局安装步骤供实施请求使用。
+[dmux 命令、tmux、worktree、编排和故障排查示例](dmux-workflows.md)按实际工具版本验证。示例命令和全局安装步骤供实施请求使用。

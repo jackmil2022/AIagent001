@@ -2,7 +2,7 @@
 
 ## REST API 契约
 
-新建端点或规划分页、过滤、错误、限流和版本策略时，用 [API Design 的契约、示例与检查清单](backend/api-design/source.md)。已有端点以对外公布的契约和调用方行为为基线。
+新建端点或规划分页、过滤、错误、限流和版本策略时，用 [API Design 的契约、示例与检查清单](api-design.md)。已有端点以对外公布的契约和调用方行为为基线。
 
 - 资源路径用复数名词、小写和 kebab-case，关系用子资源。只有无法用 CRUD 表达的动作才使用动词路径。根据 GET、POST、PUT、PATCH、DELETE 的语义和幂等性设计操作。
 - 用 HTTP 状态码区分结果。创建资源用 `201` 和 `Location`，无正文的成功用 `204`。区分验证、认证、授权、缺失资源、冲突、限流和服务错误。错误应含稳定的机器可读代码、人类可读消息及适用的字段细节。避免暴露 SQL、内部堆栈或敏感数据。
@@ -14,7 +14,7 @@
 
 ## 后端实现
 
-Node、Express 或 Next.js 服务端参考 [Backend Patterns 的实现示例](backend/backend-patterns/source.md)。
+Node、Express 或 Next.js 服务端参考 [Backend Patterns 的实现示例](backend-patterns.md)。
 
 - 按复杂度选择路由、中间件、服务层和仓储层。路由处理协议，服务负责业务规则，仓储隔离访问。沿用项目现有层级。统一错误映射和输入验证。
 - 数据查询选取需要的字段，为实际过滤、连接和排序评估索引。关注 N+1，以联结、预加载或批量取数解决。跨写入一致性用事务验证，包含部分失败和并发场景。
@@ -25,4 +25,4 @@ Node、Express 或 Next.js 服务端参考 [Backend Patterns 的实现示例](ba
 
 新 JS/TS 项目、脚本、统一工具链或明确迁移时，评估 Bun 的运行时、包管理、打包及 `bun test`。现有 Node 项目优先保持兼容性，尤其是旧工具或有已知依赖兼容问题的项目。迁移时验证入口、原生依赖、环境变量、测试、CI 与实际部署。保留正确的锁文件和可重复安装配置。
 
-[Bun 源文档](backend/bun-runtime/source.md)包括 `bun run`、`bun x`、`bun test --watch`、`Bun.file`、`Bun.serve`、锁文件和 Vercel 示例。采用前按项目版本查官方 Bun、Node 或部署平台文档。平台支持和速度结论以目标环境验证为准。
+[Bun 源文档](bun-runtime.md)包括 `bun run`、`bun x`、`bun test --watch`、`Bun.file`、`Bun.serve`、锁文件和 Vercel 示例。采用前按项目版本查官方 Bun、Node 或部署平台文档。平台支持和速度结论以目标环境验证为准。

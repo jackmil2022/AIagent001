@@ -4,13 +4,13 @@
 
 动手前查看任务和受影响代码，追齐调用方、测试、夹具、配置和导出。检查数据丢失、数据暴露和调用方失效。按次序选首个能完整解决问题的方案。先省去未要求的能力，再复用项目已有实现，其次选标准库或平台能力，随后考虑已安装依赖，最后写最少且易懂的新代码。平台值沿用原有形态。共享缺陷在所属层修一次，代码移合时保留有效校验和错误处理。相近方案优先选能正确处理边界的方案。
 
-默认 `full`。`lite` 按要求实现并用一行指出更精简的选择。`ultra` 也审视需求，动手前指出缺乏实际需求支撑的部分。`/ponytail lite|full|ultra` 切换，`/ponytail off` 或 `stop ponytail` 退出；共享口令见下节。能一眼读懂才适合一行。注释解释原因。已知捷径用 `shortcut: <the limit>, <when to upgrade>` 记录局限及升级条件。信任边界、数据保护、安全性、无障碍、真实硬件校准和明确要求属于必须保留的范围。末尾简述实质性跳过项和风险。[Ponytail 原文与 MIT 标识](efficiency/ponytail/source.md)
+默认 `full`。`lite` 按要求实现并用一行指出更精简的选择。`ultra` 也审视需求，动手前指出缺乏实际需求支撑的部分。`/ponytail lite|full|ultra` 切换，`/ponytail off` 或 `stop ponytail` 退出；共享口令见下节。能一眼读懂才适合一行。注释解释原因。已知捷径用 `shortcut: <the limit>, <when to upgrade>` 记录局限及升级条件。信任边界、数据保护、安全性、无障碍、真实硬件校准和明确要求属于必须保留的范围。末尾简述实质性跳过项和风险。[Ponytail 原文与 MIT 标识](ponytail.md)
 
 ## Token Diet
 
 继承用户全局级别。方案、指令、代码、标识符、路径、命令、异常、测试、交接与文档保持精确。低风险聊天和进度按 `ultra` 规则精简，遵守用户对语言和格式的要求。`on` 保留节省规则但关闭极简语法，`lite` 仅保留沟通和写作精简，`off` 暂停。保留 `/token-diet [on|lite|ultra|off]`、`token diet on/ultra/off` 和 `verbose mode` 的原有作用。
 
-先搜索定位，再定向读取。批量做互不依赖的操作，复用已获得的证据，信息足够即行动。必要的交叉验证照做。按用户授权委派时给出目标、范围和产出，加载全局技能列表并沿用主 Agent 模型。[Token Diet 原文、启用方式和基准资料](efficiency/token-diet/source.md)
+先搜索定位，再定向读取。批量做互不依赖的操作，复用已获得的证据，信息足够即行动。必要的交叉验证照做。按用户授权委派时给出目标、范围和产出，加载全局技能列表并沿用主 Agent 模型。[Token Diet 原文](token-diet/source.md)；[启用方式与基准资料](token-diet/README.md)仅在需要时查阅。
 
 ## 验证取舍
 
