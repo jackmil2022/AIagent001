@@ -14,4 +14,10 @@ Ponytail 原文标记为 MIT。
 
 复用项目已有用例。精准修补运行目标用例和直接受影响的检查，安全重构重复改动前的验证。只有新增逻辑或已确认回归缺少覆盖时补最小用例。新增用例预算、关键覆盖以及全套检查的适用条件遵守 [Token Diet](token-diet.md)，评测重复次数按指标定义。
 
-安装为独立操作，按宿主能力和用户授权执行。[本地安装脚本](token-diet-install.sh)支持 `-a claude|codex|cursor|windsurf|cline|all|print`、`--project`、`--ultra` 和 `--uninstall`，并读取随附激活模板。`/token-diet [on|lite|ultra|off]` 只改变表达及工作节奏。`normal mode`、`stop caveman` 切换普通回复，`stop caveman-commit` 切换提交文案。模式切换不扩大执行、写入或提交权限。
+### 手动启用与停用
+
+1. 确认用户授权的宿主及作用域。在宿主支持的常驻指令文件中配置。Codex 使用用户级或项目级 `AGENTS.md`。
+2. 选择 [标准激活模板](token-diet-activation.md) 或 [ULTRA 激活模板](token-diet-activation-ultra.md)，把 `<TOKEN_DIET_REFERENCE>` 替换为宿主可读取的 `token-diet.md` 路径。
+3. 首次启用时追加带完整标记的区块，更新时替换现有区块。停用时移除 `<!-- token-diet:begin -->` 到 `<!-- token-diet:end -->` 的整个区块，保留其他指令。在新会话核对生效范围。
+
+`/token-diet [on|lite|ultra|off]` 只改变表达及工作节奏。`normal mode`、`stop caveman` 切换普通回复，`stop caveman-commit` 切换提交文案。模式切换不扩大执行、写入或提交权限。

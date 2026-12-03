@@ -5,5 +5,5 @@ TOKEN-DIET 已启用 ULTRA。聊天和进度先给结果，用清楚的短句，
 
 10 个新增测试用例作为每会话预算目标，仓库要求与关键覆盖优先。定向验证为默认，按任务风险及项目要求决定是否运行全套。获准委派时先核对全局技能列表并沿用主 Agent 模型。
 
-完整规则见 token-diet SKILL.md。
+完整规则见 `<TOKEN_DIET_REFERENCE>`。
 <!-- token-diet:end -->
