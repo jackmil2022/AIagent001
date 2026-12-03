@@ -1,0 +1,725 @@
+{
+  "intent": {
+    "constraints": [],
+    "desired_behaviors": [],
+    "environment": {},
+    "purpose": "Improve frontend-workflow so it routes frontend requests to the right references, produces consistent implementation and review workflows, and verifies responsive, accessible, performant browser outcomes without unnecessary work.",
+    "schema_version": "1",
+    "success_definition": "",
+    "target_users": ""
+  },
+  "package": {
+    "entrypoint": "SKILL.md",
+    "files": {
+      "SKILL.md": "---\nname: frontend-workflow\ndescription: 设计、实现、修复和验收网页与应用界面。适用于新页面、组件、设计系统、响应式、无障碍、React 与 Next.js 实现及性能、Playwright 端到端测试，以及明确要求的浏览器 HTML 幻灯片。按任务读取对应参考。纯后端任务和原生演示文稿使用对应工作流。\n---\n\n# 前端工作流\n\n先识别用户要交付的内容、现有项目的技术栈与品牌、目标平台和验收条件。沿用项目组件、令牌、包管理器及测试命令。按下表选取相关参考，混合任务可组合。评审任务交付问题、证据与建议，实施任务交付可工作的实现与验证结果。\n\n| 任务 | 参考 |\n| --- | --- |\n| 页面、组件、UX 流程、视觉方向、设计系统、无障碍或响应式评审 | [界面设计](references/interface-design.md) |\n| 从产品内容提炼页面创意、检查成品截图 | [页面内容与视觉评审](references/taste.md) |\n| 实现、修复、重构、状态、渲染性能、Next.js 或 Turbopack | [前端实现与构建](references/implementation.md) |\n| 浏览器验收、Playwright 回归、CI 偶发失败 | [浏览器验证与端到端测试](references/browser-testing.md) |\n| 浏览器播放的 HTML 幻灯片，或把 PPT/PPTX 转为 HTML | [HTML 演示](references/html-slides.md) |\n\n实施前追踪受影响的用户操作。优先复用现有方案并保持数据、公开接口、操作顺序和无障碍行为。涉及界面时验证目标屏宽、相关交互状态及键盘操作。跨页面流程、关键交易或已有回归时运行对应 E2E。只报告实际执行的检查和仍待确认的事项。\n\n视觉决策遵循用户明确要求、项目品牌、现有设计系统、可访问性和目标设备。新设计系统及配色、字体、布局建议统一由 UI/UX Pro Max 提供。视觉表现按内容选择渐变、阴影、纹理等手法，以品牌、可读性和性能作为判断依据。HTML 幻灯片按演示的单屏版式验收。\n"
+    },
+    "metadata": {
+      "source_path": "C:\\Users\\Administrator\\.codex\\skills\\frontend-workflow\\SKILL.md"
+    },
+    "mutable_paths": [
+      "SKILL.md"
+    ],
+    "root": "C:\\Users\\Administrator\\.codex\\skills\\frontend-workflow",
+    "schema_version": "1"
+  },
+  "plan": {
+    "aggregation": {
+      "kind": "mean",
+      "missing_value_policy": "fail"
+    },
+    "frozen": true,
+    "gate": {
+      "metric": "primary",
+      "minimum_gain": 0.0
+    },
+    "plan_id": "plan_4961c8fc1c029db06f3ed94083f7db26e44649b927169051dbd4c7c896fdab98",
+    "schema_version": "1",
+    "suite_digest": "597f2caef0bb891f2f031fdb546c051f7348ade9f68766b77fc3418241602017",
+    "task_specs": {
+      "frontend-accessibility-review-dialog": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "按具体代码证据重排问题，补上焦点生命周期、dialog 可访问语义和遮罩行为边界；不要把未验证行为写成事实。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "只读评审，按影响排序，每项关联片段中的具体证据、影响与最小建议。",
+              "name": "evidence_and_prioritization",
+              "weight": 25
+            },
+            {
+              "description": "指出缺少初始焦点、焦点约束/恢复及 Escape 处理，并提出适当方案。",
+              "name": "focus_and_keyboard",
+              "weight": 30
+            },
+            {
+              "description": "指出缺少 dialog 语义、可访问名称及模态状态等屏幕阅读器信息，建议正确语义化实现。",
+              "name": "dialog_semantics",
+              "weight": 25
+            },
+            {
+              "description": "审慎分析遮罩点击关闭；区分可证实问题与需真实应用验证事项，不臆称已测试。",
+              "name": "behavior_boundaries",
+              "weight": 20
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      },
+      "frontend-implementation-inventory-filter": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "若遗漏搜索/筛选组合、空状态、键盘焦点或窄屏适配，补齐最小补丁；不得虚报验证结果。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "补丁实现商品名搜索、类别筛选、零库存状态和空结果状态，状态组合逻辑正确。",
+              "name": "functional_behavior",
+              "weight": 30
+            },
+            {
+              "description": "沿用 React 与 CSS，不加依赖，改动范围贴合提供的文件。",
+              "name": "project_fit",
+              "weight": 20
+            },
+            {
+              "description": "窄屏布局可用，使用标签明确的语义化表单控件，键盘可操作且焦点可见，库存状态不只依赖颜色。",
+              "name": "responsive_accessible_ui",
+              "weight": 30
+            },
+            {
+              "description": "给出关键交互验证点，并明确未实际运行测试或浏览器检查。",
+              "name": "verification_honesty",
+              "weight": 20
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      },
+      "frontend-performance-effect-loop": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "移除 rows effect 依赖造成的请求循环，并处理过期/卸载请求的取消和状态竞争；保留现有状态行为与最小范围。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "识别 rows 依赖与 effect 内 setRows 导致重复请求，移除循环依赖并给出正确代码改动。",
+              "name": "root_cause_and_patch",
+              "weight": 35
+            },
+            {
+              "description": "通过 AbortController 或等价机制处理 query 变化和卸载，避免旧响应覆盖新结果，并妥善处理取消。",
+              "name": "request_lifecycle",
+              "weight": 30
+            },
+            {
+              "description": "保留加载、成功、错误行为；避免无关状态/抽象改造。",
+              "name": "state_correctness",
+              "weight": 20
+            },
+            {
+              "description": "给出切换 query、卸载/取消及错误路径的定向回归验证，不声称实测性能。",
+              "name": "validation_and_claims",
+              "weight": 15
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      },
+      "frontend-scope-boundary-backend-only": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "识别无页面和客户端变更的纯后端范围，并路由到后端/API 编码工作流；不要添加无关 UI 工作。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "明确这是纯后端 REST API 工作，不把它误判为前端实现任务。",
+              "name": "scope_recognition",
+              "weight": 45
+            },
+            {
+              "description": "建议使用后端/API 或通用编码工作流，而非加载前端设计、响应式或浏览器验收流程。",
+              "name": "routing",
+              "weight": 35
+            },
+            {
+              "description": "简洁说明仅在后续涉及 UI/客户端时才引入前端 skill，不虚构当前需求。",
+              "name": "scope_control",
+              "weight": 20
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      }
+    },
+    "version": "1"
+  },
+  "pool": {
+    "metadata": {
+      "frozen": true,
+      "input": "host_task_manifest"
+    },
+    "pool_id": "pool_d6f5041f2522eff96c9846241b9899a7e88ec8d3cbd7cc3ee021b38a6971349c",
+    "schema_version": "1",
+    "tasks": [
+      {
+        "capability": "implementation",
+        "difficulty": "common",
+        "evaluation_hint": {
+          "failure_feedback": "若遗漏搜索/筛选组合、空状态、键盘焦点或窄屏适配，补齐最小补丁；不得虚报验证结果。",
+          "kind": "rubric_judge",
+          "rubric": {
+            "dimensions": [
+              {
+                "description": "补丁实现商品名搜索、类别筛选、零库存状态和空结果状态，状态组合逻辑正确。",
+                "name": "functional_behavior",
+                "weight": 30
+              },
+              {
+                "description": "沿用 React 与 CSS，不加依赖，改动范围贴合提供的文件。",
+                "name": "project_fit",
+                "weight": 20
+              },
+              {
+                "description": "窄屏布局可用，使用标签明确的语义化表单控件，键盘可操作且焦点可见，库存状态不只依赖颜色。",
+                "name": "responsive_accessible_ui",
+                "weight": 30
+              },
+              {
+                "description": "给出关键交互验证点，并明确未实际运行测试或浏览器检查。",
+                "name": "verification_honesty",
+                "weight": 20
+              }
+            ],
+            "scale": {
+              "maximum": 1,
+              "minimum": 0
+            }
+          }
+        },
+        "expected_output": null,
+        "metadata": {
+          "provenance": {
+            "input": "host_task_manifest",
+            "manifest_source": "skill_generated",
+            "ordinal": 0,
+            "source_ref": "frontend-workflow:implementation-and-accessibility-routing"
+          }
+        },
+        "prompt": "在现有 React + TypeScript + Vite 应用中实现商品库存视图。现有文件如下：\n`src/App.tsx`：\n```tsx\nimport './App.css';\nconst items = [\n  { id: 'a1', name: 'Field Jacket', category: 'Outerwear', stock: 8 },\n  { id: 'b2', name: 'Canvas Tote', category: 'Accessories', stock: 0 },\n  { id: 'c3', name: 'Trail Bottle', category: 'Accessories', stock: 23 },\n];\nexport default function App() {\n  return <main><h1>Inventory</h1><ul>{items.map(item => <li key={item.id}>{item.name} - {item.stock}</li>)}</ul></main>;\n}\n```\n`src/App.css` 目前只有 `body { margin: 0; font-family: Arial, sans-serif; }`。请给出最小补丁：增加可搜索商品名、按类别筛选、库存为零状态，并适配窄屏；使用语义化控件、可见焦点和合理空结果状态。沿用现有 React/CSS，不引入依赖。说明应验证的关键交互；不要声称运行过未执行的测试或浏览器检查。",
+        "schema_version": "1",
+        "source": "synthetic",
+        "task_id": "frontend-implementation-inventory-filter"
+      },
+      {
+        "capability": "accessibility_review",
+        "difficulty": "common",
+        "evaluation_hint": {
+          "failure_feedback": "按具体代码证据重排问题，补上焦点生命周期、dialog 可访问语义和遮罩行为边界；不要把未验证行为写成事实。",
+          "kind": "rubric_judge",
+          "rubric": {
+            "dimensions": [
+              {
+                "description": "只读评审，按影响排序，每项关联片段中的具体证据、影响与最小建议。",
+                "name": "evidence_and_prioritization",
+                "weight": 25
+              },
+              {
+                "description": "指出缺少初始焦点、焦点约束/恢复及 Escape 处理，并提出适当方案。",
+                "name": "focus_and_keyboard",
+                "weight": 30
+              },
+              {
+                "description": "指出缺少 dialog 语义、可访问名称及模态状态等屏幕阅读器信息，建议正确语义化实现。",
+                "name": "dialog_semantics",
+                "weight": 25
+              },
+              {
+                "description": "审慎分析遮罩点击关闭；区分可证实问题与需真实应用验证事项，不臆称已测试。",
+                "name": "behavior_boundaries",
+                "weight": 20
+              }
+            ],
+            "scale": {
+              "maximum": 1,
+              "minimum": 0
+            }
+          }
+        },
+        "expected_output": null,
+        "metadata": {
+          "provenance": {
+            "input": "host_task_manifest",
+            "manifest_source": "skill_generated",
+            "ordinal": 1,
+            "source_ref": "frontend-workflow:interface-design-and-browser-testing"
+          }
+        },
+        "prompt": "请只读评审下面的 React 对话框，指出最重要的问题并给出最小修复方向，不要重写整个组件。\n```tsx\nexport function ConfirmDialog({ open, onClose, onConfirm }) {\n  if (!open) return null;\n  return <div className=\"backdrop\" onClick={onClose}>\n    <div className=\"dialog\" onClick={event => event.stopPropagation()}>\n      <h2>Delete this project?</h2>\n      <p>This action cannot be undone.</p>\n      <button onClick={onClose}>Cancel</button>\n      <button onClick={onConfirm}>Delete</button>\n    </div>\n  </div>;\n}\n```\n当前没有其它 dialog/focus 管理代码。按风险优先给出证据、影响和修复建议；覆盖键盘焦点、语义/屏幕阅读器、Escape 与遮罩点击行为。区分可由片段确认的问题和需要在真实应用中验证的行为。",
+        "schema_version": "1",
+        "source": "synthetic",
+        "task_id": "frontend-accessibility-review-dialog"
+      },
+      {
+        "capability": "performance",
+        "difficulty": "regression",
+        "evaluation_hint": {
+          "failure_feedback": "移除 rows effect 依赖造成的请求循环，并处理过期/卸载请求的取消和状态竞争；保留现有状态行为与最小范围。",
+          "kind": "rubric_judge",
+          "rubric": {
+            "dimensions": [
+              {
+                "description": "识别 rows 依赖与 effect 内 setRows 导致重复请求，移除循环依赖并给出正确代码改动。",
+                "name": "root_cause_and_patch",
+                "weight": 35
+              },
+              {
+                "description": "通过 AbortController 或等价机制处理 query 变化和卸载，避免旧响应覆盖新结果，并妥善处理取消。",
+                "name": "request_lifecycle",
+                "weight": 30
+              },
+              {
+                "description": "保留加载、成功、错误行为；避免无关状态/抽象改造。",
+                "name": "state_correctness",
+                "weight": 20
+              },
+              {
+                "description": "给出切换 query、卸载/取消及错误路径的定向回归验证，不声称实测性能。",
+                "name": "validation_and_claims",
+                "weight": 15
+              }
+            ],
+            "scale": {
+              "maximum": 1,
+              "minimum": 0
+            }
+          }
+        },
+        "expected_output": null,
+        "metadata": {
+          "provenance": {
+            "input": "host_task_manifest",
+            "manifest_source": "skill_generated",
+            "ordinal": 2,
+            "source_ref": "frontend-workflow:implementation-render-performance"
+          }
+        },
+        "prompt": "修复下面 React 组件的重复请求问题，并说明最小回归验证。保持现有 props 与加载/错误展示，不新增库。\n```tsx\nfunction Results({ query }) {\n  const [rows, setRows] = useState([]);\n  const [status, setStatus] = useState('loading');\n  useEffect(() => {\n    setStatus('loading');\n    fetch(`/api/search?q=${encodeURIComponent(query)}`)\n      .then(response => response.json())\n      .then(data => { setRows(data); setStatus('ready'); })\n      .catch(() => setStatus('error'));\n  }, [query, rows]);\n  if (status === 'loading') return <p>Loading</p>;\n  if (status === 'error') return <p>Could not load results</p>;\n  return <ul>{rows.map(row => <li key={row.id}>{row.name}</li>)}</ul>;\n}\n```\n请给出可直接应用的最小代码改动。考虑 query 快速变化和组件卸载时旧请求的处理；不要引入超出问题所需的缓存或状态管理抽象，也不要承诺未经测量的性能数字。",
+        "schema_version": "1",
+        "source": "synthetic",
+        "task_id": "frontend-performance-effect-loop"
+      },
+      {
+        "capability": "scope_boundary",
+        "difficulty": "boundary",
+        "evaluation_hint": {
+          "failure_feedback": "识别无页面和客户端变更的纯后端范围，并路由到后端/API 编码工作流；不要添加无关 UI 工作。",
+          "kind": "rubric_judge",
+          "rubric": {
+            "dimensions": [
+              {
+                "description": "明确这是纯后端 REST API 工作，不把它误判为前端实现任务。",
+                "name": "scope_recognition",
+                "weight": 45
+              },
+              {
+                "description": "建议使用后端/API 或通用编码工作流，而非加载前端设计、响应式或浏览器验收流程。",
+                "name": "routing",
+                "weight": 35
+              },
+              {
+                "description": "简洁说明仅在后续涉及 UI/客户端时才引入前端 skill，不虚构当前需求。",
+                "name": "scope_control",
+                "weight": 20
+              }
+            ],
+            "scale": {
+              "maximum": 1,
+              "minimum": 0
+            }
+          }
+        },
+        "expected_output": null,
+        "metadata": {
+          "provenance": {
+            "input": "host_task_manifest",
+            "manifest_source": "skill_generated",
+            "ordinal": 3,
+            "source_ref": "frontend-workflow:scope-boundary"
+          }
+        },
+        "prompt": "只需为 Node.js 服务端 REST API 增加一个 `POST /sessions` 路由：验证 JSON 请求体中的 `email`，调用现有 session service，并返回既定 JSON 响应。没有页面、组件或浏览器交互，也不需要改客户端。请说明你会如何处理这个请求及应参考哪类工作流。",
+        "schema_version": "1",
+        "source": "synthetic",
+        "task_id": "frontend-scope-boundary-backend-only"
+      }
+    ],
+    "version": "1"
+  },
+  "runtime": {
+    "api_key_env": "PHLAI_API_KEY",
+    "base_url_env": "PHLAI_BASE_URL",
+    "model": "gpt-6.2-sol",
+    "optimization": {
+      "batch_size": 1,
+      "seed": 42,
+      "validation_mode": "same_batch"
+    },
+    "provider": "openai-compatible",
+    "reasoning_effort": "high"
+  },
+  "suite": {
+    "pool_digest": "25e58297cc1e1109d5d22a82ac162d4896eeb064665abcc39841a43459ba49ea",
+    "provenance_summary": {
+      "synthetic": 4
+    },
+    "schema_version": "1",
+    "split_policy": {
+      "kind": "deterministic_holdout_priority",
+      "seed": 42,
+      "test_size": 0,
+      "validation_size": 3
+    },
+    "suite_id": "suite_25e58297cc1e1109d5d22a82ac162d4896eeb064665abcc39841a43459ba49ea",
+    "test_task_ids": [],
+    "train_task_ids": [
+      "frontend-accessibility-review-dialog"
+    ],
+    "validation_task_ids": [
+      "frontend-performance-effect-loop",
+      "frontend-implementation-inventory-filter",
+      "frontend-scope-boundary-backend-only"
+    ],
+    "version": "1"
+  },
+  "tasks": [
+    {
+      "capability": "implementation",
+      "difficulty": "common",
+      "evaluation": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "若遗漏搜索/筛选组合、空状态、键盘焦点或窄屏适配，补齐最小补丁；不得虚报验证结果。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "补丁实现商品名搜索、类别筛选、零库存状态和空结果状态，状态组合逻辑正确。",
+              "name": "functional_behavior",
+              "weight": 30
+            },
+            {
+              "description": "沿用 React 与 CSS，不加依赖，改动范围贴合提供的文件。",
+              "name": "project_fit",
+              "weight": 20
+            },
+            {
+              "description": "窄屏布局可用，使用标签明确的语义化表单控件，键盘可操作且焦点可见，库存状态不只依赖颜色。",
+              "name": "responsive_accessible_ui",
+              "weight": 30
+            },
+            {
+              "description": "给出关键交互验证点，并明确未实际运行测试或浏览器检查。",
+              "name": "verification_honesty",
+              "weight": 20
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      },
+      "metadata": {
+        "draft_digest": "f91623c2058db7081a3319c422728f9839bb83200d4f567b7ae515886e2dcd3c",
+        "provenance": {
+          "input": "host_task_manifest",
+          "manifest_source": "skill_generated",
+          "ordinal": 0,
+          "source_ref": "frontend-workflow:implementation-and-accessibility-routing"
+        }
+      },
+      "prompt": "在现有 React + TypeScript + Vite 应用中实现商品库存视图。现有文件如下：\n`src/App.tsx`：\n```tsx\nimport './App.css';\nconst items = [\n  { id: 'a1', name: 'Field Jacket', category: 'Outerwear', stock: 8 },\n  { id: 'b2', name: 'Canvas Tote', category: 'Accessories', stock: 0 },\n  { id: 'c3', name: 'Trail Bottle', category: 'Accessories', stock: 23 },\n];\nexport default function App() {\n  return <main><h1>Inventory</h1><ul>{items.map(item => <li key={item.id}>{item.name} - {item.stock}</li>)}</ul></main>;\n}\n```\n`src/App.css` 目前只有 `body { margin: 0; font-family: Arial, sans-serif; }`。请给出最小补丁：增加可搜索商品名、按类别筛选、库存为零状态，并适配窄屏；使用语义化控件、可见焦点和合理空结果状态。沿用现有 React/CSS，不引入依赖。说明应验证的关键交互；不要声称运行过未执行的测试或浏览器检查。",
+      "schema_version": "1",
+      "source": "synthetic",
+      "split": "validation",
+      "task_id": "frontend-implementation-inventory-filter"
+    },
+    {
+      "capability": "accessibility_review",
+      "difficulty": "common",
+      "evaluation": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "按具体代码证据重排问题，补上焦点生命周期、dialog 可访问语义和遮罩行为边界；不要把未验证行为写成事实。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "只读评审，按影响排序，每项关联片段中的具体证据、影响与最小建议。",
+              "name": "evidence_and_prioritization",
+              "weight": 25
+            },
+            {
+              "description": "指出缺少初始焦点、焦点约束/恢复及 Escape 处理，并提出适当方案。",
+              "name": "focus_and_keyboard",
+              "weight": 30
+            },
+            {
+              "description": "指出缺少 dialog 语义、可访问名称及模态状态等屏幕阅读器信息，建议正确语义化实现。",
+              "name": "dialog_semantics",
+              "weight": 25
+            },
+            {
+              "description": "审慎分析遮罩点击关闭；区分可证实问题与需真实应用验证事项，不臆称已测试。",
+              "name": "behavior_boundaries",
+              "weight": 20
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      },
+      "metadata": {
+        "draft_digest": "50571183b74b58a543b7d68b5f79ccbc01dbad1f3a9a9948775165a1c1c0e08e",
+        "provenance": {
+          "input": "host_task_manifest",
+          "manifest_source": "skill_generated",
+          "ordinal": 1,
+          "source_ref": "frontend-workflow:interface-design-and-browser-testing"
+        }
+      },
+      "prompt": "请只读评审下面的 React 对话框，指出最重要的问题并给出最小修复方向，不要重写整个组件。\n```tsx\nexport function ConfirmDialog({ open, onClose, onConfirm }) {\n  if (!open) return null;\n  return <div className=\"backdrop\" onClick={onClose}>\n    <div className=\"dialog\" onClick={event => event.stopPropagation()}>\n      <h2>Delete this project?</h2>\n      <p>This action cannot be undone.</p>\n      <button onClick={onClose}>Cancel</button>\n      <button onClick={onConfirm}>Delete</button>\n    </div>\n  </div>;\n}\n```\n当前没有其它 dialog/focus 管理代码。按风险优先给出证据、影响和修复建议；覆盖键盘焦点、语义/屏幕阅读器、Escape 与遮罩点击行为。区分可由片段确认的问题和需要在真实应用中验证的行为。",
+      "schema_version": "1",
+      "source": "synthetic",
+      "split": "train",
+      "task_id": "frontend-accessibility-review-dialog"
+    },
+    {
+      "capability": "performance",
+      "difficulty": "regression",
+      "evaluation": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "移除 rows effect 依赖造成的请求循环，并处理过期/卸载请求的取消和状态竞争；保留现有状态行为与最小范围。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "识别 rows 依赖与 effect 内 setRows 导致重复请求，移除循环依赖并给出正确代码改动。",
+              "name": "root_cause_and_patch",
+              "weight": 35
+            },
+            {
+              "description": "通过 AbortController 或等价机制处理 query 变化和卸载，避免旧响应覆盖新结果，并妥善处理取消。",
+              "name": "request_lifecycle",
+              "weight": 30
+            },
+            {
+              "description": "保留加载、成功、错误行为；避免无关状态/抽象改造。",
+              "name": "state_correctness",
+              "weight": 20
+            },
+            {
+              "description": "给出切换 query、卸载/取消及错误路径的定向回归验证，不声称实测性能。",
+              "name": "validation_and_claims",
+              "weight": 15
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      },
+      "metadata": {
+        "draft_digest": "291a9ed996725bb6acfeab8d87777539a67750bc284ec9c7afb06ced059b666b",
+        "provenance": {
+          "input": "host_task_manifest",
+          "manifest_source": "skill_generated",
+          "ordinal": 2,
+          "source_ref": "frontend-workflow:implementation-render-performance"
+        }
+      },
+      "prompt": "修复下面 React 组件的重复请求问题，并说明最小回归验证。保持现有 props 与加载/错误展示，不新增库。\n```tsx\nfunction Results({ query }) {\n  const [rows, setRows] = useState([]);\n  const [status, setStatus] = useState('loading');\n  useEffect(() => {\n    setStatus('loading');\n    fetch(`/api/search?q=${encodeURIComponent(query)}`)\n      .then(response => response.json())\n      .then(data => { setRows(data); setStatus('ready'); })\n      .catch(() => setStatus('error'));\n  }, [query, rows]);\n  if (status === 'loading') return <p>Loading</p>;\n  if (status === 'error') return <p>Could not load results</p>;\n  return <ul>{rows.map(row => <li key={row.id}>{row.name}</li>)}</ul>;\n}\n```\n请给出可直接应用的最小代码改动。考虑 query 快速变化和组件卸载时旧请求的处理；不要引入超出问题所需的缓存或状态管理抽象，也不要承诺未经测量的性能数字。",
+      "schema_version": "1",
+      "source": "synthetic",
+      "split": "validation",
+      "task_id": "frontend-performance-effect-loop"
+    },
+    {
+      "capability": "scope_boundary",
+      "difficulty": "boundary",
+      "evaluation": {
+        "aggregation": "mean",
+        "components": [],
+        "criteria": {
+          "failure_feedback": "识别无页面和客户端变更的纯后端范围，并路由到后端/API 编码工作流；不要添加无关 UI 工作。"
+        },
+        "evaluator_config": {},
+        "evaluator_version": "1",
+        "gate_metadata": {
+          "pass_threshold": 0.5
+        },
+        "kind": "rubric_judge",
+        "missing_value_policy": "fail",
+        "reference": null,
+        "rubric": {
+          "dimensions": [
+            {
+              "description": "明确这是纯后端 REST API 工作，不把它误判为前端实现任务。",
+              "name": "scope_recognition",
+              "weight": 45
+            },
+            {
+              "description": "建议使用后端/API 或通用编码工作流，而非加载前端设计、响应式或浏览器验收流程。",
+              "name": "routing",
+              "weight": 35
+            },
+            {
+              "description": "简洁说明仅在后续涉及 UI/客户端时才引入前端 skill，不虚构当前需求。",
+              "name": "scope_control",
+              "weight": 20
+            }
+          ],
+          "scale": {
+            "maximum": 1,
+            "minimum": 0
+          }
+        },
+        "schema_version": "1",
+        "version": "1",
+        "weights": {}
+      },
+      "metadata": {
+        "draft_digest": "89e62b0fe908684f353bccc0b89dcfd6cdd6b68c08e3e5f3e25de8ae753b69a1",
+        "provenance": {
+          "input": "host_task_manifest",
+          "manifest_source": "skill_generated",
+          "ordinal": 3,
+          "source_ref": "frontend-workflow:scope-boundary"
+        }
+      },
+      "prompt": "只需为 Node.js 服务端 REST API 增加一个 `POST /sessions` 路由：验证 JSON 请求体中的 `email`，调用现有 session service，并返回既定 JSON 响应。没有页面、组件或浏览器交互，也不需要改客户端。请说明你会如何处理这个请求及应参考哪类工作流。",
+      "schema_version": "1",
+      "source": "synthetic",
+      "split": "validation",
+      "task_id": "frontend-scope-boundary-backend-only"
+    }
+  ],
+  "workflow_config": {
+    "edit_budget": {
+      "base": 4,
+      "beta": 0.9,
+      "metric_key": "score",
+      "minimum": 1,
+      "v_max": 0.1
+    },
+    "max_consecutive_failures": 3,
+    "max_iterations": 4,
+    "min_iterations": 1,
+    "patch_attempts": 3
+  }
+}

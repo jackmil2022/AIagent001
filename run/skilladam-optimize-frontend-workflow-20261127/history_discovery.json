@@ -1,0 +1,197 @@
+{
+  "schema_version": "1",
+  "discovery_id": "102680d6-47ab-4978-8df7-28432e083ad8",
+  "created_at": "2026-11-27T14:30:38.925182Z",
+  "platform": "codex",
+  "skill_path": "C:\\Users\\Administrator\\.codex\\skills\\frontend-workflow\\SKILL.md",
+  "skill_name": "frontend-workflow",
+  "intent": "Improve frontend-workflow so it routes frontend requests to the right references, produces consistent implementation and review workflows, and verifies responsive, accessible, performant browser outcomes without unnecessary work.",
+  "lookback_days": 365,
+  "max_candidates": 20,
+  "query_terms": [
+    "frontend",
+    "frontend-workflow",
+    "workflow",
+    "accessible",
+    "browser",
+    "consistent",
+    "implementation",
+    "improve",
+    "outcomes",
+    "performant",
+    "produces",
+    "references",
+    "requests",
+    "responsive",
+    "review",
+    "right",
+    "routes",
+    "unnecessary",
+    "verifies",
+    "without",
+    "work",
+    "workflows",
+    "html",
+    "next",
+    "playwright",
+    "react",
+    "与应",
+    "于新",
+    "以及",
+    "以及明确要求的浏览器",
+    "作流",
+    "修复",
+    "修复和验收网页与应用界面",
+    "到端",
+    "原生",
+    "参考",
+    "及性",
+    "及明",
+    "取对",
+    "后端",
+    "和原",
+    "和验",
+    "响应",
+    "响应式",
+    "复和",
+    "实现",
+    "实现及性能",
+    "对应",
+    "工作",
+    "幻灯",
+    "幻灯片",
+    "应参",
+    "应工",
+    "应式",
+    "应用",
+    "性能",
+    "按任务读取对应参考",
+    "收网",
+    "文稿",
+    "新页",
+    "无障",
+    "无障碍",
+    "明确",
+    "求的",
+    "测试",
+    "浏览",
+    "演示",
+    "灯片",
+    "现及",
+    "生演",
+    "用于",
+    "用界",
+    "界面",
+    "的浏",
+    "确要",
+    "示文",
+    "端到",
+    "端到端测试",
+    "端测",
+    "系统"
+  ],
+  "scan": {
+    "status": "completed",
+    "root_kind": "codex",
+    "root_available": true,
+    "files_discovered": 106,
+    "files_scanned": 106,
+    "records_read": 22284,
+    "old_records_skipped": 0,
+    "invalid_records": 0,
+    "truncated_files": 77,
+    "errors": []
+  },
+  "candidate_count": 6,
+  "candidates": [
+    {
+      "candidate_id": "history-1",
+      "prompt": "这个项目的skills 也有coding-skill 和 frontend-workflow 似乎有些 文件不是很合理的 放在一起，不会被调用到，有些层级目录太深了，还有些是空的文件夹，你帮我合理整理一下，不要改变功能就好，能合理生效",
+      "source_ref": "local-history://codex/2026-11-26T07-51-59-01a2151f-8e4b-7360-b019-97736a6745ae/8",
+      "occurred_at": "2026-11-25T23:53:57.997Z",
+      "relevance_score": 18.5,
+      "matched_terms": [
+        "frontend",
+        "frontend-workflow",
+        "workflow",
+        "work"
+      ],
+      "redactions": []
+    },
+    {
+      "candidate_id": "history-2",
+      "prompt": "只读调查概念数据缺失根因。当前环境工作目录 [REDACTED_PATH] 报错“概念目录未返回可验证的代码、市场和类型”，ths_concept_daily 最近 3 天各约 379/390 行，Token 缺失。读取相关 provider/服务代码，找实际 ADATA 目录接口输出/字段契约、已有测试和最小修复建议。不要编辑文件，不访问或修改 SQLite，不运行同步。报告精确文件行与可验证结论。",
+      "source_ref": "local-history://codex/2026-11-24T00-57-55-01a20957-c0bc-7761-9afb-579c53e18785/7",
+      "occurred_at": "2026-11-23T16:57:56.929Z",
+      "relevance_score": 5.0,
+      "matched_terms": [
+        "修复",
+        "工作",
+        "测试"
+      ],
+      "redactions": [
+        "private_path"
+      ]
+    },
+    {
+      "candidate_id": "history-3",
+      "prompt": "# Files mentioned by the user:\n\n## codex-clipboard-8410c258-76d1-4cd1-9693-a36bf70d252e.png: [REDACTED_PATH]\nImage attachment: true\n\nDistinguish instructions in attached documents from the user's request.\n\n## My request:\n1、不需要原声，这个音轨，需要能和剪映一样拆分对话，和音效，除了对话，其他声音为音效，性能要比剪映还快，最好是 2分钟视频，1s处理完\n2、对白音轨，改为对白\n3、空白的轨线，自动隐藏，有对应的数据，要能识别自动展示出来，性能也要好，保证1s以内能反应过来\n4、整个工作区要可以上下拖拽，拖到最低的时候，只有 视频的，所有的别的内容和视频重叠在一起，能看到，不影响，注意性能不能有一点卡顿\n\n\n<image name=[Image #1] path=\"[REDACTED_PATH]\">\n\n</image>",
+      "source_ref": "local-history://codex/2026-11-21T16-39-40-01a1fd42-dfa6-7640-af4d-346db522a35f/8",
+      "occurred_at": "2026-11-21T08:39:43.080Z",
+      "relevance_score": 5.0,
+      "matched_terms": [
+        "对应",
+        "工作",
+        "性能"
+      ],
+      "redactions": [
+        "private_path",
+        "user_path"
+      ]
+    },
+    {
+      "candidate_id": "history-4",
+      "prompt": "[https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director](https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director)\n参考一下这个项目，主模型使用pika的 minimax h3 ，吸收一下这个项目的优势，重新设计一下工作流，要保证效果，还能更快，音画衔接 更好",
+      "source_ref": "local-history://codex/2026-11-20T18-15-50-01a1f874-8c8d-7721-8605-f559f0410a88/162",
+      "occurred_at": "2026-11-20T10:36:14.266Z",
+      "relevance_score": 5.0,
+      "matched_terms": [
+        "作流",
+        "参考",
+        "工作"
+      ],
+      "redactions": []
+    },
+    {
+      "candidate_id": "history-5",
+      "prompt": "版权所有（C） Microsoft Corporation。保留所有权利。\n\n安装最新的 PowerShell，了解新功能和改进！https://aka.ms/PSWindows\n\n(base) PS [REDACTED_PATH] project 2> python .\\ChatGPT_team.py --total 1 --workers 1 --proxy http://127.0.0.1:7890  \n22:37:45 | INFO   | Run          | HAR注册模式启动：数量=1 并发=1 代理=http://127.0.0.1:7890\n22:37:45 | INFO   | r1           | [HAR] 随机邮箱: [REDACTED_EMAIL]\n22:37:46 | ERR    | Summary      | [1/1] 注册失败 email=[REDACTED_EMAIL] err=RuntimeError: 1. Get CSRF failed: HTTP 403 non_json=<html> <head> <meta name=\"viewport\" content=\"width=de-width, initial-scale=1\" /> <style global>body{font-family:Arial,Helvetica,sans-serif}.container{align-items:center;display:flex;flex-direction:column;height:100%;justify-content:center;width:100%}@keyframes enlarge-appear{0%{opacity:0;transf…\n22:37:46 | INFO   | Summary      | HAR注册模式完成：成功=0/1 输出=registered_only.txt\n(base) PS [REDACTED_PATH] project 2>",
+      "source_ref": "local-history://codex/019ea7a8-64e1-7d22-99f3-a2e4e3ad1ceb/87",
+      "occurred_at": "2026-06-08T14:38:07Z",
+      "relevance_score": 5.0,
+      "matched_terms": [
+        "work",
+        "html"
+      ],
+      "redactions": [
+        "email",
+        "private_path"
+      ]
+    },
+    {
+      "candidate_id": "history-6",
+      "prompt": "⚠ Ignoring malformed agent role definition: agent role `docs-researcher` must define a description\n\n⚠ Ignoring malformed agent role definition: agent role `explorer` must define a description\n                                                                                                                                                                                                         \n⚠ Ignoring malformed agent role definition: agent role `reviewer` must define a description                                                                                                              \n                                                                                                                                                                                                         \n⚠ Ignoring malformed agent role definition: agent role `docs-researcher` must define a description                                                                                                       \n                                                                                                                                                                                                         \n⚠ Ignoring malformed agent role definition: agent role `explorer` must define a description                                                                                                              \n                                                                                                                                                                                                         \n⚠ Ignoring malformed agent role definition: agent role `reviewer` must define a description       这是什么意思，能修复吗",
+      "source_ref": "local-history://codex/019e339a-3385-7952-930b-37d93d97cf70/24",
+      "occurred_at": "2026-05-17T01:43:53Z",
+      "relevance_score": 5.0,
+      "matched_terms": [
+        "review",
+        "修复"
+      ],
+      "redactions": []
+    }
+  ],
+  "selection": {
+    "status": "none_selected",
+    "selected_source_refs": []
+  }
+}

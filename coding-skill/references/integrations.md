@@ -1,29 +1,25 @@
 # 集成与产品文档
 
-选择一个目标产品和集成场景。使用项目前先确认实际版本和能力。模型、SDK 签名、功能支持、权限、接口状态、配额和价格以相应官方现行文档为准。源码包有完整示例和历史资料。
+## 技术文档查询
+
+当任务依赖库、框架、SDK、运行时、API、模型或产品的时效性信息时，优先通过 Context7 MCP 查询。
+
+1. 确认要查的产品、具体问题及项目使用的语言和版本。项目指定版本时沿用该版本。用户问最新且没有固定版本时，查询当前文档并核对发布时间、版本或变更记录。
+2. 调用 `mcp__context7.resolve_library_id`，传 `libraryName` 和聚焦的 `query`。选择框架、SDK 或产品对应的官方文档源，核对返回的准确 `libraryId`。用户给出有效的 Context7 库 ID 时直接使用。
+3. 调用 `mcp__context7.query_docs`，传 `libraryId`、具体 `query`，已知时加 `language` 和 `version`。按结果标注的实际版本判断是否匹配。查询中只传必要的公开技术信息，避免发送凭据、个人数据或私有代码。
+4. 用官方来源链接支撑结论。Context7 缺少对应产品、版本、正文或最新信息，或多个结果互相冲突时，直接核对相应第一方发布说明、文档或源码。对 OpenAI 产品，涉及实时状态、版本或可用性时用官方页面核实。含糊的版本和账户专属能力标明证据缺口。
 
 ## MCP 服务
 
-工具用于可调用操作，资源用于读取数据，提示为可复用模板。把业务逻辑与传输分离。本地客户端优先 stdio，远程优先 Streamable HTTP，旧 HTTP/SSE 留给兼容场景。为工具定义输入 schema（如 Zod）和返回结构，错误适合客户端和模型理解。按操作区分副作用、幂等性、资源授权、速率和费用。锁定 SDK 版本，核对 `registerTool()`、`registerResource()`、`registerPrompt()` 或同版本旧接口的实际签名。以官方 MCP 规范和所用版本的 SDK 为实现依据。[MCP 注册与传输原文](mcp-server-patterns.md)
+工具负责可调用操作，资源负责读取数据，提示提供可复用模板。业务逻辑与传输分离。本地优先 stdio，远程优先 Streamable HTTP，旧 HTTP/SSE 只用于兼容。按操作定义输入 schema、返回结构、错误、授权、幂等性和费用。核对项目 SDK 的注册函数与传输签名，再测试实际客户端、输入校验和失败路径。
 
 ## Codex CLI 状态栏
 
-先明确要显示的信息。数据已由全局 stdio MCP 或已安装插件提供时优先复用。新提供者复制 [Python 模板](statusline.py)并编辑 `render`，对照 [TypeScript 类型参考](statusline.d.ts)。客户端和执行器在不同主机时，使用 app-server 能访问的路径和解释器。
+优先复用已连接且持有数据的 stdio 服务或已安装插件。新提供者复制 [Python 模板](statusline.py)，实现 `render` 并对照 [TypeScript 类型](statusline.d.ts)。核对所用 Codex 版本的协议、启用条件及限制。
 
-源协议要求每个工具只声明一个有效 `statusline` 入口，保持服务器和工具名稳定。通过 `tools/list` 声明 `_meta["openai/ui"].entrypoints`，`resources/read` 读取 `params._meta["com.openai/codex-statusline-state"]` 的当前会话快照，返回该 URI 上的唯一 `application/json` 文本资源。可选账户和用量字段可能缺失。类型、限制、主题色、轮询与超时规则见原文，按目标 CLI 版本核对。
+- `tools/list` 通过 `_meta["openai/ui"].entrypoints` 声明每个工具唯一的 `statusline` 入口和 `resourceUri`。维持服务器名和工具名稳定。`resources/read` 从 `params._meta["com.openai/codex-statusline-state"]` 读取当前线程快照，返回所请求 URI 上唯一的 `application/json` 文本资源。可选账号或用量字段可能缺失，`null` 清空状态栏。
+- 在实际连接的 app-server 主机通过插件或 stdio 注册，使用该主机能访问的路径和解释器。用代表快照验证 `tools/list` 与 `resources/read`，再用新会话选择 `/statusline`，确认切换线程后显示更新。根据所用版本检查 TUI 功能开关、超时、错误后的恢复和重启要求。
 
-实现任务包含启用时，在连接的 app-server 主机注册 stdio 或通过已安装插件启用，按需调整 TUI 特性配置。先用代表快照验证 `tools/list` 和 `resources/read`，再新建会话，用 `/statusline` 选择提供者并验证切换会话时的显示。按需用 F2 诊断，修改提供者后重启 stdio 进程。[状态栏协议、限制和启用步骤](create-statusline.md)
+## 服务与产品
 
-## OpenAI、Codex 与 ChatGPT Work
-
-先识别用户问的产品界面。涉及当前会话能力时先查本次可用工具与设置。Codex/Work 行为、配置、历史、缓存、权限、指令优先级和故障排查按官方文档回答。广泛的 Codex 配置先走 [Codex self-knowledge](codex-self-knowledge.md)。新变化核对对应界面、版本和 changelog，必要时追到官方代码改动或测试。说明仍不确定的细节并给来源。
-
-首次 OpenAI API 接入用官方 quickstart 及任务指南。现有 API 集成和模型迁移按所用接口及目标模型查官方开发文档。核对现有请求与提示，保留支持的行为和用户选定目标，验证变更参数及代表场景。单纯选模型使用 [模型选择参考](openai-model-selection.md)。模型迁移需要更具体的兼容性判断时用 [迁移参考](openai-model-migration.md)。查不到现行指导才用随附回退资料，并注明可能过期。实际动作请求走对应工具，已有材料足以回答的任务直接使用材料。[OpenAI Docs 入口原文](openai-docs.md)
-
-## Anthropic Claude API
-
-Claude API 集成、SDK 代码和 Agent SDK 工作流用 [Claude API 完整指南](claude-api.md)。按复杂推理、常规开发与高吞吐或成本目标选模型档位，实际 ID 和接口用官方文档核对。涵盖 Python 和 TypeScript Messages API、系统提示、流式输出、工具参数与结果、视觉、扩展思考、提示缓存、批处理和 Agent SDK。交付前验证真实 SDK 能力、工具权限、停止与失败处理、缓存命中、批处理结果及成本预算。该文档的 Anthropic 模型建议适用于被集成的 API。
-
-## X API
-
-程序化发帖、串帖、媒体、时间线、提及、搜索、用户查询、机器人与互动分析用 [X API 认证、操作、错误及限额示例](x-api.md)。按操作和端点选择应用只读上下文或具备所需 scopes 的用户上下文，核对当前 OAuth 2.0 和 OAuth 1.0a 支持。发帖和上传须在任务授权范围内。密钥用环境或安全密钥存储，`.env` 纳入忽略规则。暴露后轮换。处理 `403`、`429`、限流响应头和重置窗口。多条发布记录每条结果，避免重试重复发帖。展示或使用字符限制和配额前按账号及端点核对官方文档。使用项目已有的内容与分发模块，按 `public_metrics` 跟踪可用的互动指标。
+按问题加载 [OpenAI API、Codex 与 ChatGPT Work](openai-docs.md)、[Claude API](claude-api.md)或 [X API](x-api.md)。实施和配置只在任务授权范围内执行。

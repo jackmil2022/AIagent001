@@ -1,6 +1,8 @@
 # 速查表：完整规则集（共 10 类）
 
-进行 UI 评审、审计或需要查看完整分类清单时，阅读本文件。每条规则也逐字收录在 [UX 指南数据](../assets/ui-ux/ux-guidelines.csv)或[应用界面数据](../assets/ui-ux/app-interface.csv)中，可分别通过 `--domain ux` 和 `--domain web` 搜索。本文件是静态索引，无需额外搜索。
+进行 UI 评审、审计或需要查看完整分类清单时，阅读本文件。每条规则也逐字收录在 [UX 指南数据](../assets/ui-ux/ux-guidelines.csv)或[应用界面数据](../assets/ui-ux/app-interface.csv)中，可分别通过 `--domain ux` 和 `--domain web` 搜索。
+
+从规则定位到具体交互后，按 [Context7 查询流程](../SKILL.md) 核对组件、框架或浏览器行为。涉及选型时按 [界面设计](interface-design.md) 查组件，再在实际视口与状态验证。
 
 ## 速查
 

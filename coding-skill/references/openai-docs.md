@@ -1,20 +1,16 @@
----
-name: openai-docs
-description: API first-timers, Codex/Work Q&A. If the user already has an OpenAI API integration, skip this skill for API questions and use the developer docs. Read this skill before answering how Codex or ChatGPT Work behaves, where to find a feature, or how to configure or troubleshoot this app or coding agent. This includes conversation history, model and cache behavior, instruction precedence, permissions, and tool availability. Use for API onboarding only when the user is connecting to the OpenAI API for the first time. Skip action requests, such as scheduling an automation, and tasks fully answered by supplied text or data.
----
+# OpenAI API、Codex 与 ChatGPT Work
 
-# Codex and ChatGPT Work
+统一使用 [Context7 技术文档查询流程](integrations.md)。先区分当前会话、Codex CLI 或 IDE、ChatGPT Work、OpenAI API 和具体 SDK。涉及本次会话能力时先查看已启用的工具和设置。查不到目标产品或最近变更时，核实对应官方文档和发布说明。项目内新功能、配置和外部动作按任务授权执行。
 
-Use this skill for Codex and ChatGPT Work capabilities and behavior, first OpenAI API integrations, and OpenAI API model migrations when the user explicitly invokes `$openai-docs`. For other requests, continue with the user's task and consult the relevant official documentation when needed.
+## Codex 与 ChatGPT Work
 
-Identify the product and surface the user means. If they ask what you can do in this chat, check the tools and settings available here before making a claim about their access.
+- 先明确产品、客户端、平台和版本。广泛的 Codex 配置问题查官方设置概览，再按需要查项目指令、用户配置、技能、插件、MCP、自动化或团队策略。具体错误或功能定位到对应产品页面，必要时核对官方源码或测试。
+- ChatGPT Work 的文件、上下文、权限及 Chat、Work、Codex 比较，定位到 Work 官方文档。账户权限、发布时间和实际可用性有疑问时说明证据缺口。
+- 显式请求配置或诊断本地文档 MCP 时，核对客户端支持、准确命令或配置、主机、认证与策略。用真实 CLI 或工具结果确认启用。当前托管会话的工具能力以实际列表为准。
 
-For broad questions about Codex setup or team customization, first read [Codex self-knowledge](codex-self-knowledge.md) for guidance on choosing and combining configuration options.
+## API 接入、选型、迁移与提示
 
-For other questions about product behavior, look up the current Codex guide at developers.openai.com/codex or the ChatGPT Work guide at learn.chatgpt.com. Open the page for the surface the user is asking about.
-
-For a recent change, or when a source explains only the underlying mechanism, find the feature by name in the [ChatGPT and Codex changelog](https://learn.chatgpt.com/docs/changelog). Use the entry for the relevant surface and version. For Codex client behavior, follow the linked change or tests to verify what the client actually does. Cite what establishes the answer and say which details remain uncertain.
-
-For a first OpenAI API integration, start with the [developer quickstart](https://developers.openai.com/api/docs/quickstart) and follow the guide for the user’s task. Suggest the OpenAI Developers plugin for deeper implementation help.
-
-When the user explicitly invokes `$openai-docs` for an OpenAI API model migration, use the official migration guide for the requested target. For GPT-6 models, start with the [migration quickstart](https://developers.openai.com/api/docs/guides/latest-model#migration-quickstart). Inspect the existing request and prompt, verify compatibility for changed parameters, and preserve supported behavior and the user's chosen target model.
+- 首次接入查官方 Quickstart 和任务指南。已有集成按项目 API、SDK 版本、模型和能力做定向查询。推理设置、端点、请求字段、数据驻留、工具、缓存、价格及地区支持按目标核实。
+- 纯选型按模态、质量、时延、成本、上下文与工作负载查当前官方模型信息。保留显式指定的目标。用户要求当前或最新时，确认当前官方资料的发布时间与可用性。
+- 迁移先核对用户目标。由弃用触发时查官方弃用说明及推荐替代。未指定目标时查当前官方指南。只查本次需要的迁移或提示章节，按目标模型和实际端点核对参数兼容性。
+- 先盘点现有请求、提示、路由、功能与评测基线。保留支持的行为，只调整任务涉及的路径。先对代表性请求验证参数、工具、流式和错误语义，再比较质量、时延、用量、成本与失败率。报告变更、验证和缺口。提示仅在用户明确请求或兼容性要求时更新，保留已知可用的业务约束。
