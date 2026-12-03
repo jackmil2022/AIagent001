@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "frontend-workflow/SKILL.md",
+                "file": "coding-skill/SKILL.md",
                 "mode": "source",
                 "source": false
               },
@@ -203,8 +203,8 @@
   },
   "active": "aabf57b048ff1219",
   "lastOpenFiles": [
-    "frontend-workflow/references/ui-ux-quick-reference.md",
     "frontend-workflow/SKILL.md",
+    "frontend-workflow/references/ui-ux-quick-reference.md",
     "frontend-workflow/references/interface-design.md",
     "coding-skill/SKILL.md",
     "coding-skill/references/token-diet.md",
