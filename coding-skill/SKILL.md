@@ -8,6 +8,7 @@ description: 统一编码工作流。用于开发方案、调查与调试、最�
 ## 工具选择
 
 - 在 PyCharm 当前打开的项目范围内，文件操作、Git、构建、测试和运行等项目操作必须使用 PyCharm MCP。模型根据任务自主选择具体的 PyCharm MCP 工具及调用方式。项目范围之外，模型按任务选择合适的工具。
+- 优先使用 PyCharm 专用 MCP 搜索工具，仅在其能力不足时使用 `execute_terminal_command`。
 
 ## 工作流入口
 
