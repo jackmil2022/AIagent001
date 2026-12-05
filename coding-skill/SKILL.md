@@ -5,10 +5,9 @@ description: 统一编码工作流。用于开发方案、调查与调试、最�
 
 # Coding Skill
 
-## PyCharm MCP
+## 工具选择
 
-- 仅 Codex 当前项目内的文件操作和命令执行必须使用 PyCharm MCP。用 `jetbrains_air_ide.execute_tool` 调用 `read_file --file_path` 读文件、`search_text --q` 搜正文、`list_directory_tree` 列目录、`apply_patch --input` 编辑。Git、构建、测试、运行及专用工具不可用的操作，在项目目录调用 `execute_terminal_command`。其他回退按项目 `AGENTS.md` 执行。
-- 互不依赖、互不冲突的 PyCharm MCP 调用必须同批并发发起。平台支持时使用 `multi_tool_use.parallel`。有依赖或冲突时串行。
+- 在 PyCharm 当前打开的项目范围内，文件操作、Git、构建、测试和运行等项目操作必须使用 PyCharm MCP。模型根据任务自主选择具体的 PyCharm MCP 工具及调用方式。项目范围之外，模型按任务选择合适的工具。
 
 ## 工作流入口
 
