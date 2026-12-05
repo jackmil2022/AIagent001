@@ -7,7 +7,7 @@ description: 设计、实现、修复和验收网页与应用界面。适用于�
 
 ## PyCharm MCP
 
-- 仅 Codex 当前项目内的文件操作和命令执行（含 Git、构建、测试、运行）必须使用 PyCharm MCP。优先用专用工具，无对应工具时在该项目内调用 `execute_terminal_command`。工具回退按项目 `AGENTS.md` 执行。
+- 仅 Codex 当前项目内的文件操作和命令执行必须使用 PyCharm MCP。用 `jetbrains_air_ide.execute_tool` 调用 `read_file --file_path` 读文件、`search_text --q` 搜正文、`list_directory_tree` 列目录、`apply_patch --input` 编辑。Git、构建、测试、运行及专用工具不可用的操作，在项目目录调用 `execute_terminal_command`。其他回退按项目 `AGENTS.md` 执行。
 - 互不依赖、互不冲突的 PyCharm MCP 调用必须同批并发发起。平台支持时使用 `multi_tool_use.parallel`。有依赖或冲突时串行。
 
 ## 工作流入口

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "coding-skill/SKILL.md",
+                "file": "coding-skill/references/openai-docs.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "SKILL"
+              "title": "openai-docs"
             }
           }
         ]
@@ -203,11 +203,15 @@
   },
   "active": "aabf57b048ff1219",
   "lastOpenFiles": [
+    "coding-skill/references/review-and-commit.md",
+    "coding-skill/references/token-diet.md",
+    "coding-skill/references/token-diet-activation.md",
+    "coding-skill/references/token-diet-activation-ultra.md",
+    "coding-skill/references/x-api.md",
+    "coding-skill/SKILL.md",
     "frontend-workflow/SKILL.md",
     "frontend-workflow/references/ui-ux-quick-reference.md",
     "frontend-workflow/references/interface-design.md",
-    "coding-skill/SKILL.md",
-    "coding-skill/references/token-diet.md",
     "ultracave/README.md",
     "ultracave/SKILL.md",
     "frontend-workflow/references/ui-ux-pro-rules.md",
@@ -235,10 +239,6 @@
     "frontend-workflow/references/taste-legacy/workflow.md",
     "coding-skill/references/evaluation-and-orchestration.md",
     "coding-skill/references/token-diet-usage.md",
-    "coding-skill/references/token-diet-activation-ultra.md",
-    "coding-skill/references/safe-refactor.md",
-    "coding-skill/references/api-design.md",
-    "coding-skill/references/backend.md",
     "fuse/powered-by-gaia.svg",
     "coding-skill/references/integrations/openai-docs/assets/openai.png",
     "coding-skill/references/integrations/openai-docs/assets/openai-small.svg",
