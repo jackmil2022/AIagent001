@@ -14,17 +14,28 @@
 
 ## 项目结构
 
-原文第 3 节以 `db_manager_web` 为例，展示 Python 后端、Vue 3 + Vite 前端和 Docker Compose 的职责划分。设计新项目时按实际需求选用目录，维护已有项目时沿用其框架与组织惯例。
+在原文第 3 节的 `db_manager_web` 示例上，补充 MCP 接入、Agent Harness 和项目技能。设计新项目时按实际需求选用目录，维护已有项目时沿用其框架与组织惯例。
 
 ```text
 db_manager_web/
 ├── backend/
 │   ├── app/
-│   │   ├── models/
-│   │   ├── routers/
-│   │   ├── services/
-│   │   └── utils/
-│   ├── main.py
+│   │   ├── routers/                     # REST 接口
+│   │   │   ├── users.py                 # 用户查询
+│   │   │   └── agent_runs.py            # 启动、查询、取消 Agent 运行
+│   │   ├── mcp_server/                  # 对外 MCP 入口
+│   │   │   └── server.py                # 入口认证、tools/list、tools/call
+│   │   ├── agent_harness/               # Agent 运行层
+│   │   │   ├── runner.py                # 模型与工具循环、超时、取消、步数预算
+│   │   │   └── skill_loader.py          # 技能索引、选择与按需加载
+│   │   ├── tools/                       # MCP 和 Harness 共用的工具层
+│   │   │   ├── registry.py              # 工具名与参数契约
+│   │   │   ├── dispatcher.py            # 参数校验、调用授权与执行
+│   │   │   └── user_profile.py          # 示例工具 get_user_profile
+│   │   ├── services/                    # 业务规则、资源授权、事务
+│   │   ├── models/                      # 持久化模型
+│   │   └── utils/                       # 通用辅助函数
+│   ├── main.py                          # 组装 REST、MCP、Harness 和工具注册表
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
@@ -34,6 +45,11 @@ db_manager_web/
 │   │   └── utils/
 │   ├── package.json
 │   └── vite.config.js
+├── skills/                              # 项目技能，随应用版本发布
+│   └── user-profile-summary/
+│       ├── SKILL.md
+│       └── references/
+│           └── output-example.md
 └── docker-compose.yml
 ```
 
@@ -41,13 +57,16 @@ db_manager_web/
 
 | 路径 | 职责 |
 | --- | --- |
-| `backend/` | 提供 HTTP API，执行业务逻辑并读写数据。 |
-| `backend/app/` | 收纳后端的路由、服务、模型和通用工具。 |
-| `backend/app/routers/` | 将 HTTP 方法和 URL 映射到处理函数，解析与校验请求，调用服务并映射响应或错误。原文以 `/api/login` 和 `/api/users` 为例。 |
+| `backend/` | 提供 REST 和 MCP 入口，运行业务用例和 Agent。 |
+| `backend/app/` | 收纳后端应用模块。 |
+| `backend/app/routers/` | 将 HTTP 方法和 URL 映射到处理函数，解析与校验请求，调用服务并映射响应或错误。原文以 `/api/login` 和 `/api/users` 为例。`agent_runs.py` 负责启动、查询和取消运行，并为查询和取消操作校验运行记录的访问权限。 |
+| `backend/app/mcp_server/` | 处理入口认证、协议请求和响应。`tools/list` 按调用者权限过滤工具列表，`tools/call` 将请求交给工具调度器重新校验。传输和契约细节见 [MCP 服务](integrations.md#mcp-服务)。 |
+| `backend/app/agent_harness/` | 按任务选择技能、组装模型上下文、调用模型并执行工具循环。管理运行状态、超时、取消和步数预算。 |
+| `backend/app/tools/` | 注册稳定的工具名和参数契约。调度器统一校验工具参数与调用权限，各工具通过 `services/` 执行业务用例。 |
 | `backend/app/services/` | 实现业务用例和授权规则，例如登录时校验凭据、判断普通用户和管理员的权限、编排数据库导入或批量更新。 |
 | `backend/app/models/` | 定义持久化模型、字段和表关系。可用所选框架的 ORM 映射数据库表，数据访问复杂时再考虑单独的仓储层。 |
 | `backend/app/utils/` | 放置供多个模块复用的通用逻辑，例如日期格式转换、密码哈希辅助函数和日志工具。 |
-| `backend/main.py` | 应用入口，加载配置、组装依赖并注册路由。 |
+| `backend/main.py` | 应用入口，加载配置、组装 REST、MCP、Agent Harness 和工具注册表，并向 Harness 注入工具调度器与技能目录。 |
 | `backend/requirements.txt` | 声明该示例的 Python 依赖，供本地和容器安装。 |
 
 ### Vue 3 + Vite 前端
@@ -69,6 +88,23 @@ db_manager_web/
 
 根目录的 `docker-compose.yml` 集中定义前端、后端、数据库等服务的本地启动配置。原文以 `docker-compose up` 为例。实际使用项目文档约定的命令，启动后确认前端可访问后端接口、后端可连接数据库。生产部署仍需按实际环境验证配置、健康检查和日志。
 
+### MCP 与 Agent 工具调用链路
+
+以 `get_user_profile(user_id)` 为例，MCP 和 Agent 通过同一个工具调度器调用 `services/`，与 `GET /api/users/1` 共用用户查询和资源授权逻辑。
+
+1. **MCP 调用。** 外部客户端通过 `tools/list` 发现有权调用的工具。收到 `tools/call` 后，`mcp_server/server.py` 将工具名、参数和已认证的调用者身份交给 `tools/dispatcher.py`，并将结果或错误映射为 MCP 响应。
+2. **Agent 调用。** `routers/agent_runs.py` 启动运行并传入已认证的用户身份。Harness 选中 `user-profile-summary` 后按需加载技能内容，将模型提出的工具调用直接交给同进程的 `tools/dispatcher.py`，再把结果返回模型继续执行。
+3. **共用执行。** 调度器按注册契约校验参数和工具调用权限。`services/` 只使用后端传递的已认证身份检查目标用户记录的访问权限，再执行查询。
+
+启动后用实际 MCP 客户端调用 `tools/list` 和 `tools/call`，并从 REST 和 Agent 入口查询同一条用户记录。验证同一身份的资源授权结果一致，同时覆盖无权限工具、无效参数、Agent 超时和取消。分别测量普通查询延迟和 Agent 运行完成耗时。提供流式反馈时，另外测量 Agent 首个事件耗时。
+
+### 项目技能的维护
+
+- 在仓库根目录 `skills/` 下按业务任务建子目录。`SKILL.md` 的 `name` 与目录名一致，`description` 写明适用场景，正文维护任务步骤、使用的工具名和输出要求。示例和详细资料放在该技能的 `references/` 下。
+- Harness 先索引 `name` 和 `description`，命中后读取 `SKILL.md` 正文，需要时再读取引用文件。工具调用权限由工具层和业务层校验。
+- 技能与应用代码一起提交和发布。部署时将根目录 `skills/` 打包到后端镜像或按发布版本只读挂载，由应用配置指定路径。单次运行固定所用技能版本，日志记录运行 ID、技能名、版本和工具执行状态。
+- 改动工具名或参数契约时，在同一个 PR 更新引用它的技能。CI 检查技能元数据、引用路径和工具契约，并用代表性任务验证技能选择与调用结果。评测方法见 [Agent 评测](evaluation-and-orchestration.md#agent-评测)。
+
 ## 后端核心能力
 
 | 能力 | 实施要点 |
@@ -89,4 +125,3 @@ db_manager_web/
 4. 验证健康检查、日志和关键指标。按已有环境选择 Prometheus、Grafana 或集中日志方案。目标环境采用 Kubernetes 时，核对 `Deployment`、`Service` 与配置，检查服务发现、滚动更新和扩缩容。使用横向自动扩缩容时检查目标指标与实际副本数。就绪探针影响服务流量，存活探针判断是否需要重启容器。
 5. 性能优化先记录基线，用代表性查询分析慢 SQL 和索引，再在相同数据量与负载下对比尾延迟、吞吐和错误率。按实测需求引入限流、超时、熔断或限次重试。业务边界、扩容或交付节奏有明确需求时再拆分服务。
 6. 针对改动涉及的风险检查参数化查询、输出转义、基于 Cookie 的会话所需的 CSRF 防护、HTTPS 和密钥管理。用实际接口或页面行为验证，记录适用的失败分支。
-
