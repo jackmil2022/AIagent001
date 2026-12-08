@@ -16,7 +16,7 @@
 ## 选择视觉与组织版式
 
 - 根据内容语言、可读性、品牌和展示条件选择字体，实际检查字体回退与加载表现。用构图、色块、图像、渐变、纹理或阴影表达信息层级和状态，并检查对比度和渲染成本。
-- 网页与应用沿用现有配色、排版、布局、间距和组件令牌。需要建立或更新设计系统，或补充配色、字体和布局建议时，按下文检索 UI/UX Pro Max。用项目已有令牌或语义化 CSS 变量表达设计系统。按目标屏宽调整页面布局，检查窄屏溢出。
+- 网页与应用沿用现有配色、排版、布局、间距和组件令牌。需要建立或更新设计系统，或评审配色、字体和布局时，按 [父技能的 UI/UX 路由规则](../SKILL.md#按需加载-uiux-设计参考)选择设计参考。用项目已有令牌或语义化 CSS 变量表达设计系统。按目标屏宽调整页面布局，检查窄屏溢出。
 - 布局、字体和动效取决于浏览器特性时，通过 Context7 查实际使用的 CSS 或 Web API。HTML 幻灯片按需核对 `dvh` 与 `vh` 回退、`clamp()` 和字体加载，并依据目标设备与播放环境选择实现。
 - HTML 幻灯片沿用用户选定的演示风格。风格未定且确需比较时，用同一页内容制作最多三个单页预览。可参考 Bold Signal（炭黑与橙，高对比）、Swiss Modern（白黑与红，严谨网格）、Vintage Editorial（暖白与衬线字，编辑排版）、Paper & Ink（纸色与深红，文本叙事）、Electric Studio（黑白与钴蓝）、Notebook Tabs（纸页与标签）、Pastel Geometry（柔和几何）、Split Pastel（双色分栏）、Creative Voltage（电蓝与霓虹黄）、Neon Cyber（深蓝与青品红）、Dark Botanical（近黑与暖色）或 Terminal Green（深底等宽字）。离线演示使用本地字体或系统回退。
 - HTML 幻灯片在目标视口内逐页完整显示。使用 `height: 100vh`、`height: 100dvh` 和 `clamp()` 调整尺度。先拆分过密的内容，再用可读字号排版。转换时保持源稿内容的顺序和备注归属。标题页用一条标题和一句副标题，内容页通常为四到六条要点或两段短文，代码页约八到十行。需要负值时用 `calc(-1 * clamp(...))`。
@@ -36,17 +36,6 @@
 - 网页与应用交付请求范围内的界面、UX 流程、设计令牌或实施方案。页面文案、素材和成品截图见 [页面内容与视觉评审](taste.md)。关键用户流程按 [浏览器验证与端到端测试](browser-testing.md) 验收。
 - HTML 幻灯片在约定的大屏、常见笔记本和目标手机尺寸逐页检查。自动测量溢出和内容区域，再目视确认遮挡、字体、素材与翻页。独立演示交付可播放的 HTML 和实际使用的素材。内嵌演示交付应用中的演示入口和配套素材。转换时说明动画或排版差异。
 
-## 按需检索 UI/UX Pro Max
+## 核对设计建议
 
-`<skill>` 代表本技能目录。需要为网页或应用生成设计系统时，使用 `scripts/ui-ux/search.py --design-system` 及其配套数据。单项规则和技术栈查询使用同一个脚本。`design_system.py` 提供实现，`search.py` 是检索入口。使用项目可用的 Python 3 启动方式。
-
-```bash
-python "<skill>/scripts/ui-ux/search.py" "B2B inventory dashboard" --design-system -p "Inventory"
-python "<skill>/scripts/ui-ux/search.py" "keyboard focus modal" --domain ux -n 3
-python "<skill>/scripts/ui-ux/search.py" "responsive form validation" --stack react -n 3
-```
-
-- 整体视觉方向用 `--design-system`，单项问题选 `--domain`，实现细节按已确认技术栈选 `--stack`。每次聚焦一个问题。先看结果是否适合产品与平台，再应用。结果无关或为空时缩小查询重试一次，仍找不到就按已有设计和通用规则给建议，说明依据。
-- 无障碍先用 UI/UX Pro Max 查用户可观察的行为，例如 `error summary validation` 或 `focus not obscured`，再通过 Context7 核对组件、框架和平台的实现契约。RTL 项目检索 `style` 或 `product` 时使用 `--rtl` 并核实 `rtl_level`，严格 RTL 可用 `--rtl=full`。按实际界面试验导航、图标、动效和图表。
-- `--variance`、`--motion`、`--density` 可用于调整新设计系统。使用 `--persist` 时用 `--output-dir` 指向项目根目录。先读已有 `design-system/<project-slug>/MASTER.md` 和页面覆盖文件。需要覆盖已有文件时按用户授权使用 `--force`。
-- 规则详情见 [UX 速查](ui-ux-quick-reference.md) 和 [移动应用 UI 检查](ui-ux-pro-rules.md)。
+按父技能选用 [UI/UX Pro Max](../ui-ux-pro-max/workflow.md) 时，先判断检索结果是否适合项目和平台。无障碍建议以用户可观察的行为为准，再用 Context7 核对组件、框架和平台的实现契约。RTL 项目在实际界面验证导航、图标、动效和图表。
