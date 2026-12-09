@@ -29,19 +29,29 @@ repo/
 │   ├── app/
 │   │   ├── config.py                    # 读取并校验服务端配置
 │   │   ├── routers/                     # REST 接口
-│   │   │   ├── users.py                 # 用户查询
-│   │   │   └── agent_runs.py            # 启动、查询、取消 Agent 运行，启用 Agent 时
-│   │   ├── schemas/                     # 请求与响应的数据结构
-│   │   │   ├── users.py                 # 用户查询参数与响应字段
-│   │   │   └── agent_runs.py            # Agent 请求、运行状态和结果
-│   │   ├── services/                    # 业务规则、资源授权、事务
-│   │   │   ├── users.py                 # 查询用户并检查资料访问权限
-│   │   │   └── agent_runs.py            # 检查任务权限、创建记录、查询与请求取消
-│   │   ├── models/                      # 持久化模型，使用数据库时
-│   │   │   ├── user.py                  # 用户 ORM 模型
-│   │   │   └── agent_run.py             # Agent 运行记录 ORM 模型
-│   │   ├── db/                          # 数据库连接与会话，使用数据库时
-│   │   │   └── session.py               # 创建并按请求或任务释放会话
+│   │   │   ├── users.py                 # 用户查询路由、请求参数和响应结构
+│   │   │   └── agent_runs.py            # Agent 启动、查询、取消路由及 HTTP 契约，启用 Agent 时
+│   │   ├── services/                    # 按领域组织业务规则、资源授权、用例编排和事务
+│   │   │   ├── users/
+│   │   │   │   └── profile.py           # 查询用户并检查资料访问权限
+│   │   │   └── agent_runs/
+│   │   │       └── lifecycle.py         # 检查任务权限、启动、查询与请求取消
+│   │   ├── models/                      # 按领域、按表组织 ORM 实体，使用数据库时
+│   │   │   ├── users/
+│   │   │   │   └── users.py             # users 表的 User 实体
+│   │   │   └── agent_runs/
+│   │   │       └── agent_runs.py        # agent_runs 表的 AgentRun 实体
+│   │   ├── schemas/                     # 按领域、按表组织内部持久化 Schema，使用数据库时
+│   │   │   ├── users/
+│   │   │   │   └── users.py             # users 表的 UserRecord Schema
+│   │   │   └── agent_runs/
+│   │   │       └── agent_runs.py        # agent_runs 表的 AgentRunRecord Schema
+│   │   ├── db/                          # 共享会话及各领域的数据库访问，使用数据库时
+│   │   │   ├── session.py               # 创建并按请求或任务释放会话
+│   │   │   ├── users/
+│   │   │   │   └── queries.py           # 查询用户记录
+│   │   │   └── agent_runs/
+│   │   │       └── records.py           # 写入和查询 Agent 运行记录
 │   │   ├── utils/                       # 通用辅助函数
 │   │   │   └── datetime_helpers.py      # 统一时间处理
 │   │   ├── mcp_server/                  # 对外 MCP 入口，启用 MCP 时
@@ -51,10 +61,10 @@ repo/
 │   │   │   ├── skill_loader.py          # 技能索引、选择与按需加载
 │   │   │   └── providers/
 │   │   │       └── model_client.py      # 模型调用适配与上游错误映射
-│   │   └── tools/                       # MCP 和 Harness 共用的工具层，启用其一时
+│   │   └── tools/                       # MCP 和 Harness 共用的工具接口，启用其一时
 │   │       ├── registry.py              # 工具名与参数契约
-│   │       ├── dispatcher.py            # 参数校验、调用授权与执行
-│   │       └── user_profile.py          # 示例工具 get_user_profile
+│   │       ├── dispatcher.py            # 校验参数与工具调用权限，分派给工具适配器
+│   │       └── user_profile.py          # 将 get_user_profile 调用适配到用户领域服务
 │   ├── migrations/                     # 版本化数据库变更，使用数据库时
 │   │   ├── 0001_create_users.sql         # 建立用户表
 │   │   └── 0002_create_agent_runs.sql   # 建立 Agent 运行记录表
@@ -109,7 +119,7 @@ repo/
 └── docker-compose.yml                    # 本地多服务编排，采用 Compose 时
 ```
 
-同一仓库内，每类职责沿用一个约定位置。Vue 项目已采用 `views/` 时，新增页面继续放这里。启用 Agent 时，`agent_runs.py`、`agent_run.py`、`agentRuns.js`、`views/agent/`、`components/agent/` 及相关迁移、文档和测试随该能力加入，其中运行记录模型和迁移用于需要持久化运行的项目。独立仓储、共享状态、路由配置和部署配置按需求引入。依赖清单、入口文件、配置文件扩展名、迁移格式和测试位置以选用的工具与仓库约定为准，实际差异写入目录规范。
+同一仓库内，每类职责沿用一个约定位置。Vue 项目已采用 `views/` 时，新增页面继续放这里。启用 Agent 时，加入 `routers/agent_runs.py`、`services/agent_runs/`、`agentRuns.js`、`views/agent/`、`components/agent/` 及相关文档和测试。需要持久化运行记录时，加入 `models/`、`schemas/` 和 `db/` 下的 `agent_runs/` 及相关迁移。共享状态、路由配置和部署配置按需求引入。依赖清单、入口文件、配置文件扩展名、迁移格式和测试位置以选用的工具与仓库约定为准，实际差异写入目录规范。
 
 ### 仓库采纳与验收
 
@@ -118,11 +128,13 @@ repo/
 ```markdown
 ## 目录规范
 
-新增或移动源码前，先确认文件职责和目标路径。后端 REST 路由在 `backend/app/routers/`，接口数据结构在 `backend/app/schemas/`，业务用例在 `backend/app/services/`，持久化模型在 `backend/app/models/`。
+新增或移动源码前，先确认文件职责和目标路径。REST 路由及其请求与响应结构在 `backend/app/routers/`。所有业务规则、资源授权、用例编排和事务边界在 `backend/app/services/<领域>/`，供 REST、MCP 和 Agent 工具复用。
+
+`backend/app/models/`、`backend/app/schemas/` 和 `backend/app/db/` 并列，按相同的业务领域划分。应用管理的每张表对应 `models/<领域>/<表>.py` 中的一个 ORM 实体类和 `schemas/<领域>/<表>.py` 中的一个内部持久化 Schema。服务通过 `db/<领域>/` 访问数据库，由 `db/session.py` 管理共享连接和会话。
 
 前端页面在 `frontend/src/views/`，可复用组件在 `frontend/src/components/`，API 客户端在 `frontend/src/api/`，跨页面状态在 `frontend/src/stores/`。同类代码沿用约定目录。新增目录或变更职责时，同步更新本节或其引用的目录说明。
 
-启用 Agent 时，运行层在 `backend/app/agent_harness/`，应用加载的项目技能在 `skills/`。MCP 协议入口在 `backend/app/mcp_server/`。适用于 Agent 或 MCP 的工具契约与调用校验集中在 `backend/app/tools/`。
+启用 Agent 时，运行层在 `backend/app/agent_harness/`，应用加载的项目技能在 `skills/`。MCP 协议入口在 `backend/app/mcp_server/`，将工具调用交给 `backend/app/tools/`。工具层负责契约、参数校验与工具调用权限，并将请求适配到对应的领域服务。
 ```
 
 1. 开工前对照仓库约定和现有路径，确认新增文件的归属。交付前检查改动清单，确认前后端文件均符合约定，并记录本次使用的例外。
@@ -140,15 +152,18 @@ repo/
 
 ### Python 后端
 
+`routers/` 直接调用领域服务。`mcp_server/` 和 `agent_harness/` 通过 `tools/` 调用领域服务。接口层校验协议、参数与入口权限，`services/<领域>/` 集中实现业务规则和资源授权。数据库访问统一经服务层调用 `db/<领域>/`，由数据访问模块使用同领域的 ORM 实体和持久化 Schema。
+
 | 路径 | 职责与文件示例 |
 | --- | --- |
 | `backend/main.py` 与 `backend/requirements.txt` | `main.py` 读取配置、组装依赖并注册 REST 入口。启用 MCP 和 Agent 时组装相应运行组件并注入同一个工具调度器。`requirements.txt` 声明此示例的 Python 依赖，供本地和容器安装。 |
 | `backend/app/config.py` | 从环境加载并校验服务端配置，例如数据库连接、项目技能目录和模型调用超时。密钥由运行环境提供。 |
-| `backend/app/routers/` | `users.py` 接收 `GET /api/users/1`，解析参数、取得已认证的调用者身份、调用用户服务并映射 HTTP 响应。`agent_runs.py` 按同样边界处理启动、查询、取消。 |
-| `backend/app/schemas/` | `users.py` 定义用户查询入参和对外返回字段，例如 `username`、`role`、`last_login`。`agent_runs.py` 定义启动参数和运行状态响应。对外字段与可见性由接口契约和业务授权共同决定。 |
-| `backend/app/services/` | `users.py` 校验调用者能否读取目标用户，再使用数据访问代码查询记录。`agent_runs.py` 校验任务和运行记录的访问权限，协调创建、查询或取消。需持久化的状态变更在服务层明确事务边界。 |
-| `backend/app/models/` | `user.py` 定义用户表映射。`agent_run.py` 定义可持久化的运行记录，例如运行 ID、发起者、状态及时间戳。数据访问需要独立封装时，约定 `repositories/` 的位置和职责。 |
-| `backend/app/db/` 与 `backend/migrations/` | `db/session.py` 管理数据库连接与会话的获取和释放。迁移示例 `0001_create_users.sql` 创建用户表，`0002_create_agent_runs.sql` 创建运行记录表。使用实际项目迁移工具时，沿用其配置、目录和版本格式。 |
+| `backend/app/routers/` | `users.py` 定义用户查询入参和 HTTP 响应字段，接收 `GET /api/users/1`，校验参数，取得已认证身份并调用用户服务，再映射 HTTP 响应。`agent_runs.py` 按同样边界处理启动、查询和取消，定义对应的 HTTP 请求与响应结构。 |
+| `backend/app/services/<领域>/` | `users/profile.py` 检查用户资料访问权限，调用 `db/users/queries.py` 查询记录，并提供调用者有权查看的字段。`agent_runs/lifecycle.py` 校验任务和运行记录的访问权限，编排启动、查询与取消，并在持久化运行记录时调用 `db/agent_runs/records.py`。服务划定用例的事务边界，并负责提交或回滚。 |
+| `backend/app/models/<领域>/` | 应用管理的每张表对应一个 ORM 实体类。`users/users.py` 中的 `User` 映射 `users` 表，`agent_runs/agent_runs.py` 中的 `AgentRun` 映射 `agent_runs` 表。实体定义列、约束及相关映射。 |
+| `backend/app/schemas/<领域>/` | 每张表对应一个内部持久化 Schema，描述服务与数据访问模块之间传递的记录字段。`users/users.py` 定义 `UserRecord`，`agent_runs/agent_runs.py` 定义 `AgentRunRecord`，后者包含运行 ID、发起者、状态及时间戳等字段。对外响应字段由接口契约和服务授权共同决定。 |
+| `backend/app/db/` | `session.py` 管理共享连接及会话的获取和释放。`users/queries.py` 封装用户查询，`agent_runs/records.py` 封装运行记录的查询与写入。数据访问模块用 ORM 实体读写表，用内部 Schema 与服务交换记录，并参与服务划定的事务。 |
+| `backend/migrations/` | `0001_create_users.sql` 创建 `users` 表，`0002_create_agent_runs.sql` 创建 `agent_runs` 表。使用实际项目迁移工具时，沿用其配置、目录和版本格式。 |
 | `backend/app/utils/` | `datetime_helpers.py` 提供多个模块可共用的时间处理。用户资料可见性、记录状态转换等规则放在各自服务中。 |
 | `backend/tests/unit/` | `test_user_service.py` 验证允许与拒绝访问。`test_agent_runner.py` 使用替身模型和工具验证步数上限、超时和取消。 |
 | `backend/tests/integration/` | `test_users_api.py` 验证 HTTP 契约与权限。`test_agent_runs_api.py` 验证运行生命周期及记录归属。`test_mcp_tools.py` 验证工具发现、调用校验和资源授权。 |
@@ -168,7 +183,7 @@ repo/
 
 ### 请求链路与部署
 
-用户在 `UserTable.vue` 选中一条记录后，`UserListView.vue` 调用 `api/users.js`，发出 `GET /api/users/1`。`routers/users.py` 匹配接口并按 `schemas/users.py` 的契约校验请求。`services/users.py` 检查资料访问权限，查询由 `models/user.py` 映射的记录。后端返回 `username`、`role` 和 `last_login` 等契约字段，页面展示名称和角色，并用 `formatDate.js` 格式化登录时间。通过实际页面验证查询成功、用户不存在和无权访问时的显示。本例采用 REST，采用 GraphQL 的项目按实际契约映射这些职责。
+用户在 `UserTable.vue` 选中一条记录后，`UserListView.vue` 调用 `api/users.js`，发出 `GET /api/users/1`。`routers/users.py` 校验请求并将已认证身份和用户 ID 传给 `services/users/profile.py`。服务检查资料访问权限，并通过 `db/users/queries.py` 读取 `users` 表。查询模块使用 `models/users/users.py` 中的 `User` 执行查询，以 `schemas/users/users.py` 中的 `UserRecord` 向服务返回查到的记录。服务提供授权后的资料，路由按 HTTP 契约返回 `username`、`role` 和 `last_login` 等字段。页面展示名称和角色，并用 `formatDate.js` 格式化登录时间。通过实际页面验证查询成功、用户不存在和无权访问时的显示。本例采用 REST，采用 GraphQL 的项目按实际契约映射这些职责。
 
 采用 Compose 时，示例在根目录使用 `docker-compose.yml` 定义前端、后端、数据库等服务的本地启动配置。原文以 `docker-compose up` 为例。实际使用项目文档约定的命令，启动后确认前端可访问后端接口、后端可连接数据库。生产部署仍需按实际环境验证配置、健康检查和日志。
 
@@ -178,13 +193,13 @@ repo/
 | --- | --- |
 | `backend/app/mcp_server/` | `server.py` 处理接入认证、协议请求和响应，把已认证身份传给工具调度器。单独启用 MCP 时，可以通过这一入口提供业务工具。传输和契约细节见 [MCP 服务](integrations.md#mcp-服务)。 |
 | `backend/app/agent_harness/` | `runner.py` 组装上下文、管理模型和工具循环，并处理超时、取消和步数预算。`skill_loader.py` 根据任务选择技能并按需加载引用。`providers/model_client.py` 封装模型调用、调用超时和上游错误映射。 |
-| `backend/app/tools/` | `registry.py` 登记稳定的工具名与参数契约。`dispatcher.py` 校验工具参数及调用权限。`user_profile.py` 将 `get_user_profile(user_id)` 转成用户服务调用，把授权后的字段返回给调用方。 |
+| `backend/app/tools/` | `registry.py` 登记稳定的工具名与参数契约。`dispatcher.py` 校验工具参数及调用权限，再调用对应适配器。`user_profile.py` 将 `get_user_profile(user_id)` 转成 `services/users/profile.py` 的用户服务调用，并按工具契约映射授权后的字段。 |
 
-以 `get_user_profile(user_id)` 为例，MCP 和 Agent 通过同一个工具调度器调用 `services/`，与 `GET /api/users/1` 共用用户查询和资源授权逻辑。
+MCP 和 Agent 的 `get_user_profile(user_id)` 与 REST 的 `GET /api/users/1` 共用 `services/users/profile.py`。
 
 1. **MCP 调用。** 外部客户端通过 `tools/list` 发现有权调用的工具。收到 `tools/call` 后，`mcp_server/server.py` 将工具名、参数和已认证的调用者身份交给 `tools/dispatcher.py`，并将结果或错误映射为 MCP 响应。
-2. **Agent 调用。** `AgentRunView.vue` 通过 `api/agentRuns.js` 发起摘要任务。例如，`POST /api/agent-runs` 由 `routers/agent_runs.py` 接收，交给 `services/agent_runs.py` 校验任务权限并分配运行 ID。`runner.py` 持有后端传入的已认证身份。`skill_loader.py` 选中 `user-profile-summary` 并加载所需技能内容。模型提出工具调用后，`runner.py` 将调用交给同进程的 `tools/dispatcher.py`，再把工具结果返回给模型。页面可通过运行 ID 查询状态和结果，也可按接口约定请求取消。模型与工具循环在独立于数据库写事务的执行阶段运行，取消结果以运行状态为准。
-3. **共用执行。** 调度器按注册契约校验参数和工具调用权限。`services/` 只使用后端传递的已认证身份检查目标用户记录的访问权限，再执行查询。
+2. **Agent 调用。** `AgentRunView.vue` 通过 `api/agentRuns.js` 发起摘要任务。例如，`POST /api/agent-runs` 由 `routers/agent_runs.py` 接收，交给 `services/agent_runs/lifecycle.py` 校验任务权限并分配运行 ID。`runner.py` 持有后端传入的已认证身份。`skill_loader.py` 选中 `user-profile-summary` 并加载所需技能内容。模型提出工具调用后，`runner.py` 将调用交给同进程的 `tools/dispatcher.py`，再把工具结果返回给模型。页面可通过运行 ID 查询状态和结果，也可按接口约定请求取消。模型与工具循环在独立于数据库写事务的执行阶段运行，取消结果以运行状态为准。
+3. **共用执行。** 调度器按注册契约校验参数和工具调用权限。`tools/user_profile.py` 将已认证身份和用户 ID 传给 `services/users/profile.py`。用户服务执行与 REST 相同的资源授权规则，并通过 `db/users/queries.py` 查询用户资料。
 
 启动后用实际 MCP 客户端调用 `tools/list` 和 `tools/call`，并从 REST 和 Agent 入口查询同一条用户记录。验证同一身份的资源授权结果一致，同时覆盖无权限工具、无效参数、Agent 超时和取消。分别测量普通查询延迟和 Agent 运行完成耗时。提供流式反馈时，另外测量 Agent 首个事件耗时。
 
@@ -192,7 +207,7 @@ repo/
 
 - 在仓库根目录 `skills/` 下按业务任务建子目录。`SKILL.md` 的 `name` 与目录名一致，`description` 写明适用场景，正文维护任务步骤、使用的工具名和输出要求。示例和详细资料放在该技能的 `references/` 下。
 - 本例的 `user-profile-summary/SKILL.md` 指明何时调用 `get_user_profile`，以及如何根据工具返回的资料生成摘要。`user-profile-summary/references/output-example.md` 用虚构用户名、角色和最近登录时间展示输出格式。仓库根 `AGENTS.md` 则记录开发者与编码 Agent 参与维护时使用的工作约定。
-- Harness 先索引 `name` 和 `description`，命中后读取 `SKILL.md` 正文，需要时再读取引用文件。工具调用权限由工具层和业务层校验。
+- Harness 先索引 `name` 和 `description`，命中后读取 `SKILL.md` 正文，需要时再读取引用文件。工具层检查调用工具的权限，领域服务检查访问目标资源的权限。
 - 技能与应用代码一起提交和发布。部署时将根目录 `skills/` 打包到后端镜像或按发布版本只读挂载，由应用配置指定路径。单次运行固定所用技能版本，日志记录运行 ID、技能名、版本和工具执行状态。
 - 改动工具名或参数契约时，在同一个 PR 更新引用它的技能。CI 检查技能元数据、引用路径和工具契约，并用代表性任务验证技能选择与调用结果。评测方法见 [Agent 评测](evaluation-and-orchestration.md#agent-评测)。
 
