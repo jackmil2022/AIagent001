@@ -9,8 +9,10 @@
 ## 组件选型
 
 1. 检查已有组件、封装、框架与依赖版本，按 [组件库与 MCP](../SKILL.md#组件库与-mcp) 确定所选库。适合本次改动的现有组件或封装直接复用。
-2. 需要查询组件或核对用法时，先调用所选库的专用 MCP。Ant Design 按需用 `mcp__antd.antd_info`、`mcp__antd.antd_demo` 或 `mcp__antd.antd_changelog` 核对契约、示例和版本。shadcn/ui 先检查本地组件与 `components.json`。按需用 `mcp__shadcn.search_items_in_registries` 查可用项，再用 `mcp__shadcn.view_items_in_registries` 或 `mcp__shadcn.get_item_examples_from_registries` 核对用法。缺少专用工具、查询失败或结果不足时，用 [Context7](../SKILL.md#context7-mcp-文档查询) 继续查所选库。
-3. 新增或替换前，核对属性、事件、状态、键盘与焦点、主题、类型和渲染兼容性。新增 shadcn/ui 组件且项目支持时，可用 `mcp__shadcn.get_add_command_for_items` 获取命令，按项目包管理器和任务范围执行。新增后使用可用的 `mcp__shadcn.get_audit_checklist`，并运行项目检查。
+2. 需要查询组件或核对用法时，按 [组件库与 MCP](../SKILL.md#组件库与-mcp) 调用对应项目类型的专用 MCP。
+   - **管理后台用 Ant Design。** 按需用 `mcp__antd.antd_info`、`mcp__antd.antd_demo` 或 `mcp__antd.antd_changelog` 核对契约、示例和版本。
+   - **非管理后台用 shadcn/ui。** 先检查本地组件与 `components.json`。按需用 `mcp__shadcn.search_items_in_registries` 查可用项，再用 `mcp__shadcn.view_items_in_registries` 或 `mcp__shadcn.get_item_examples_from_registries` 核对用法。
+3. 新增或替换前，核对属性、事件、状态、键盘与焦点、主题、类型和渲染兼容性。非管理后台项目新增 shadcn/ui 组件且项目支持时，可用 `mcp__shadcn.get_add_command_for_items` 获取命令，按项目包管理器和任务范围执行。新增后使用可用的 `mcp__shadcn.get_audit_checklist`，并运行项目检查。
 4. 确认所选库与项目不兼容或无合适组件及组合时，优先查项目已接入的替代方案，必要时采用原生控件或最小自定义实现。说明所选库不适用的具体原因，以及替代方案如何满足需求和项目约束。实施任务在改动前告知用户。
 
 ## 选择视觉与组织版式
