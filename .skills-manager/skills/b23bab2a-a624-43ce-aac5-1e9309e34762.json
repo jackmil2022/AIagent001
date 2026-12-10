@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "skill_id": "42a882c5-244b-41af-994f-82363be4bcf9",
-  "path": "xiangongyun-2",
-  "path_key": "xiangongyun-2",
+  "skill_id": "b23bab2a-a624-43ce-aac5-1e9309e34762",
+  "path": "coding-skill",
+  "path_key": "coding-skill",
   "enabled": true,
   "tags": [],
   "source": {
-    "type": "import",
+    "type": "local",
     "ref": null,
     "subpath": null,
     "branch": null

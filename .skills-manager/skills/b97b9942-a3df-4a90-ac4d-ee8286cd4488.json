@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "skill_id": "04603b29-aecf-4087-805f-62c701d10129",
+  "skill_id": "b97b9942-a3df-4a90-ac4d-ee8286cd4488",
   "path": "frontend-workflow",
   "path_key": "frontend-workflow",
   "enabled": true,
   "tags": [],
   "source": {
-    "type": "import",
+    "type": "local",
     "ref": null,
     "subpath": null,
     "branch": null

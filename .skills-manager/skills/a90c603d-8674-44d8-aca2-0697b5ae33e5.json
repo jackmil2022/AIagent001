@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "skill_id": "0b2e7dc6-f776-4556-a3fd-9e4d6a2016f0",
+  "skill_id": "a90c603d-8674-44d8-aca2-0697b5ae33e5",
   "path": "skill-miner",
   "path_key": "skill-miner",
   "enabled": true,
   "tags": [],
   "source": {
-    "type": "import",
+    "type": "local",
     "ref": null,
     "subpath": null,
     "branch": null

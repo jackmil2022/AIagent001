@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "skill_id": "52b3f800-dfc6-4495-ae53-f6e724e238f4",
+  "skill_id": "7af2c835-9b7c-403f-880d-d01388151db7",
   "path": "wechat-sticker-workflow",
   "path_key": "wechat-sticker-workflow",
   "enabled": true,
   "tags": [],
   "source": {
-    "type": "import",
+    "type": "local",
     "ref": null,
     "subpath": null,
     "branch": null

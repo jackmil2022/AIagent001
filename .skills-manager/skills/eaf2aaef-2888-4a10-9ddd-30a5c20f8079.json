@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "skill_id": "28e536d1-a695-4ea0-be1a-4be6dcc6e219",
-  "path": "fuse-2",
-  "path_key": "fuse-2",
+  "skill_id": "eaf2aaef-2888-4a10-9ddd-30a5c20f8079",
+  "path": "fuse",
+  "path_key": "fuse",
   "enabled": true,
   "tags": [],
   "source": {
-    "type": "import",
+    "type": "local",
     "ref": null,
     "subpath": null,
     "branch": null
