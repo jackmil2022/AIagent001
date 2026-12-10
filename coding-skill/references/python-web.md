@@ -1,6 +1,13 @@
 # Python 项目结构与实施
 
-用于 Python Web 项目设计、实现、跨层改造和部署验收。按 [Coding Skill 的工程原则](../SKILL.md#每个项目必须遵循的工程原则)确认客户端、关键用例、接口契约、数据存储和目标环境。API 契约、事务、缓存、限流和重试细节见[后端、API 与运行时](backend.md)。
+用于 Python Web 项目结构设计、实现、跨层改造、目录维护和部署验收。新增、拆分或移动 Python 类时，也按本参考的“一类一文件”规则组织模块。按 [Coding Skill 的工程原则](../SKILL.md#每个项目必须遵循的工程原则)确认客户端、关键用例、接口契约、数据存储和目标环境。API 契约、事务、缓存、限流和重试细节见[后端、API 与运行时](backend.md)。
+
+## Python 类文件规则
+
+- Python 后端源码及 Python 测试代码中的每个项目自有类必须独占一个 `.py` 文件。含类的文件最多声明一个类，禁止嵌套类。规则适用于 ORM 实体、Pydantic 或 Schema 模型、数据类、枚举、异常、服务类和测试类，不适用于 Vue 或 TypeScript 类。第三方及生成代码不手工改写。
+- 文件名使用类名的 `snake_case`，并放入对应职责和领域包。例如 `AgentRun` 放在 `agent_runs/agent_run.py`。`__init__.py` 可以重导出类，但不定义类。
+- 新增类时新建独立模块。修改包含多个类的旧模块时，将其中全部项目自有类拆到各自文件，并更新导入和测试。只处理本次涉及的模块，不扩大到无关目录。只有用户或项目规范明确允许时才例外，并记录在根 `AGENTS.md`。
+- 交付前检查本次新增、修改或移动的 Python 文件。确认每个含类文件最多一个类、文件名与类名匹配，并验证导入和相关测试。
 
 交付项目结构方案时，给出与需求匹配的目录树。为每个主要目录列出有代表性的子目录和文件，说明文件放在哪里、由谁调用、负责什么。用实际业务请求串起各层，并列出本地启动和验收步骤。
 
@@ -36,16 +43,16 @@ repo/
 │   │   │   │   └── profile.py           # 查询用户并检查资料访问权限
 │   │   │   └── agent_runs/
 │   │   │       └── lifecycle.py         # 检查任务权限、启动、查询与请求取消
-│   │   ├── models/                      # 按领域、按表组织 ORM 实体，使用数据库时
+│   │   ├── models/                      # 按领域和类名组织 ORM 实体，每类一文件，使用数据库时
 │   │   │   ├── users/
-│   │   │   │   └── users.py             # users 表的 User 实体
+│   │   │   │   └── user.py              # User ORM 实体类
 │   │   │   └── agent_runs/
-│   │   │       └── agent_runs.py        # agent_runs 表的 AgentRun 实体
-│   │   ├── schemas/                     # 按领域、按表组织内部持久化 Schema，使用数据库时
+│   │   │       └── agent_run.py         # AgentRun ORM 实体类
+│   │   ├── schemas/                     # 按领域和类名组织持久化 Schema，每类一文件，使用数据库时
 │   │   │   ├── users/
-│   │   │   │   └── users.py             # users 表的 UserRecord Schema
+│   │   │   │   └── user_record.py       # UserRecord 持久化 Schema 类
 │   │   │   └── agent_runs/
-│   │   │       └── agent_runs.py        # agent_runs 表的 AgentRunRecord Schema
+│   │   │       └── agent_run_record.py  # AgentRunRecord 持久化 Schema 类
 │   │   ├── db/                          # 共享会话及各领域的数据库访问，使用数据库时
 │   │   │   ├── session.py               # 创建并按请求或任务释放会话
 │   │   │   ├── users/
@@ -130,15 +137,17 @@ repo/
 
 新增或移动源码前，先确认文件职责和目标路径。REST 路由及其请求与响应结构在 `backend/app/routers/`。所有业务规则、资源授权、用例编排和事务边界在 `backend/app/services/<领域>/`，供 REST、MCP 和 Agent 工具复用。
 
-`backend/app/models/`、`backend/app/schemas/` 和 `backend/app/db/` 并列，按相同的业务领域划分。应用管理的每张表对应 `models/<领域>/<表>.py` 中的一个 ORM 实体类和 `schemas/<领域>/<表>.py` 中的一个内部持久化 Schema。服务通过 `db/<领域>/` 访问数据库，由 `db/session.py` 管理共享连接和会话。
+Python 后端源码及 Python 测试代码中的每个自有类必须独占一个 `.py` 文件，文件名使用类名的 `snake_case`。每个文件最多声明一个类，不使用嵌套类。适用于 ORM 实体、Pydantic 或 Schema 模型、数据类、枚举、异常、服务类和测试类，不适用于 Vue 或 TypeScript 类。`__init__.py` 只重导出，不定义类。修改包含多个类的旧文件时拆分其中全部类，并更新导入和测试。第三方及生成代码不手工修改。例外必须由用户或项目规范明确允许，并记录在本节。
+
+`backend/app/models/`、`backend/app/schemas/` 和 `backend/app/db/` 并列，按相同的业务领域划分。每张应用管理的表对应一个 ORM 实体类和一个内部持久化 Schema 类，两个类分别放在以类名 `snake_case` 命名的独立文件中，例如 `models/users/user.py` 和 `schemas/users/user_record.py`。服务通过 `db/<领域>/` 访问数据库，由 `db/session.py` 管理共享连接和会话。
 
 前端页面在 `frontend/src/views/`，可复用组件在 `frontend/src/components/`，API 客户端在 `frontend/src/api/`，跨页面状态在 `frontend/src/stores/`。同类代码沿用约定目录。新增目录或变更职责时，同步更新本节或其引用的目录说明。
 
 启用 Agent 时，运行层在 `backend/app/agent_harness/`，应用加载的项目技能在 `skills/`。MCP 协议入口在 `backend/app/mcp_server/`，将工具调用交给 `backend/app/tools/`。工具层负责契约、参数校验与工具调用权限，并将请求适配到对应的领域服务。
 ```
 
-1. 开工前对照仓库约定和现有路径，确认新增文件的归属。交付前检查改动清单，确认前后端文件均符合约定，并记录本次使用的例外。
-2. 团队需要阻止目录偏离时，把路径规则纳入项目的 CI 必过检查。使用受版本管理的路径与变更清单作为输入，检查项目声明的必需入口、新增目录和明确禁止的并行目录。维护旧项目时可先检查新增和移动路径，历史例外记入仓库规则。文件职责和依赖方向由评审或架构测试核对。
+1. 开工前对照仓库约定和现有路径，确认新增文件的归属。交付前检查改动清单，确认前后端文件符合约定、每个类独占文件，并记录本次使用的例外。
+2. 团队需要阻止目录偏离时，把路径规则及一类一文件规则纳入项目的 CI 必过检查。使用受版本管理的路径与变更清单作为输入，检查项目声明的必需入口、新增目录和明确禁止的并行目录。对新增、修改或移动的自有 Python 文件做静态检查，确保每个文件最多一个类且文件名与类名匹配。维护旧项目时可先检查新增和移动路径，历史例外记入仓库规则。文件职责和依赖方向由评审或架构测试核对。
 
 ### 仓库根目录与文档
 
@@ -160,8 +169,8 @@ repo/
 | `backend/app/config.py` | 从环境加载并校验服务端配置，例如数据库连接、项目技能目录和模型调用超时。密钥由运行环境提供。 |
 | `backend/app/routers/` | `users.py` 定义用户查询入参和 HTTP 响应字段，接收 `GET /api/users/1`，校验参数，取得已认证身份并调用用户服务，再映射 HTTP 响应。`agent_runs.py` 按同样边界处理启动、查询和取消，定义对应的 HTTP 请求与响应结构。 |
 | `backend/app/services/<领域>/` | `users/profile.py` 检查用户资料访问权限，调用 `db/users/queries.py` 查询记录，并提供调用者有权查看的字段。`agent_runs/lifecycle.py` 校验任务和运行记录的访问权限，编排启动、查询与取消，并在持久化运行记录时调用 `db/agent_runs/records.py`。服务划定用例的事务边界，并负责提交或回滚。 |
-| `backend/app/models/<领域>/` | 应用管理的每张表对应一个 ORM 实体类。`users/users.py` 中的 `User` 映射 `users` 表，`agent_runs/agent_runs.py` 中的 `AgentRun` 映射 `agent_runs` 表。实体定义列、约束及相关映射。 |
-| `backend/app/schemas/<领域>/` | 每张表对应一个内部持久化 Schema，描述服务与数据访问模块之间传递的记录字段。`users/users.py` 定义 `UserRecord`，`agent_runs/agent_runs.py` 定义 `AgentRunRecord`，后者包含运行 ID、发起者、状态及时间戳等字段。对外响应字段由接口契约和服务授权共同决定。 |
+| `backend/app/models/<领域>/` | 每个 ORM 实体类单独存放。`users/user.py` 中的 `User` 映射 `users` 表，`agent_runs/agent_run.py` 中的 `AgentRun` 映射 `agent_runs` 表。实体定义列、约束及相关映射。 |
+| `backend/app/schemas/<领域>/` | 每个内部持久化 Schema 类单独存放，用于描述服务与数据访问模块之间传递的记录字段。`users/user_record.py` 定义 `UserRecord`，`agent_runs/agent_run_record.py` 定义 `AgentRunRecord`，后者包含运行 ID、发起者、状态及时间戳等字段。对外响应字段由接口契约和服务授权共同决定。 |
 | `backend/app/db/` | `session.py` 管理共享连接及会话的获取和释放。`users/queries.py` 封装用户查询，`agent_runs/records.py` 封装运行记录的查询与写入。数据访问模块用 ORM 实体读写表，用内部 Schema 与服务交换记录，并参与服务划定的事务。 |
 | `backend/migrations/` | `0001_create_users.sql` 创建 `users` 表，`0002_create_agent_runs.sql` 创建 `agent_runs` 表。使用实际项目迁移工具时，沿用其配置、目录和版本格式。 |
 | `backend/app/utils/` | `datetime_helpers.py` 提供多个模块可共用的时间处理。用户资料可见性、记录状态转换等规则放在各自服务中。 |
@@ -183,7 +192,7 @@ repo/
 
 ### 请求链路与部署
 
-用户在 `UserTable.vue` 选中一条记录后，`UserListView.vue` 调用 `api/users.js`，发出 `GET /api/users/1`。`routers/users.py` 校验请求并将已认证身份和用户 ID 传给 `services/users/profile.py`。服务检查资料访问权限，并通过 `db/users/queries.py` 读取 `users` 表。查询模块使用 `models/users/users.py` 中的 `User` 执行查询，以 `schemas/users/users.py` 中的 `UserRecord` 向服务返回查到的记录。服务提供授权后的资料，路由按 HTTP 契约返回 `username`、`role` 和 `last_login` 等字段。页面展示名称和角色，并用 `formatDate.js` 格式化登录时间。通过实际页面验证查询成功、用户不存在和无权访问时的显示。本例采用 REST，采用 GraphQL 的项目按实际契约映射这些职责。
+用户在 `UserTable.vue` 选中一条记录后，`UserListView.vue` 调用 `api/users.js`，发出 `GET /api/users/1`。`routers/users.py` 校验请求并将已认证身份和用户 ID 传给 `services/users/profile.py`。服务检查资料访问权限，并通过 `db/users/queries.py` 读取 `users` 表。查询模块使用 `models/users/user.py` 中的 `User` 执行查询，以 `schemas/users/user_record.py` 中的 `UserRecord` 向服务返回查到的记录。服务提供授权后的资料，路由按 HTTP 契约返回 `username`、`role` 和 `last_login` 等字段。页面展示名称和角色，并用 `formatDate.js` 格式化登录时间。通过实际页面验证查询成功、用户不存在和无权访问时的显示。本例采用 REST，采用 GraphQL 的项目按实际契约映射这些职责。
 
 采用 Compose 时，示例在根目录使用 `docker-compose.yml` 定义前端、后端、数据库等服务的本地启动配置。原文以 `docker-compose up` 为例。实际使用项目文档约定的命令，启动后确认前端可访问后端接口、后端可连接数据库。生产部署仍需按实际环境验证配置、健康检查和日志。
 

@@ -1,6 +1,6 @@
 ---
 name: coding-skill
-description: 统一编码工作流。为每个项目落实职责划分、边界保护、可复现交付和实测验收。用于开发方案、调查与调试、最小修复、安全重构、只读代码评审、提交消息、后端与 REST API、Python Web 前后端目录规范、开发与交付、Bun、MCP、Codex 状态栏、OpenAI 或 Claude 或 X 集成、Agent 评测和已授权的并行开发。
+description: 统一编码工作流。为每个项目落实职责划分、边界保护、可复现交付和实测验收。用于开发方案、调查与调试、最小修复、安全重构、只读代码评审、提交消息、后端与 REST API、Python Web 前后端目录规范、开发与交付、Bun、MCP、Codex 状态栏、OpenAI 或 Claude 或 X 集成、Agent 评测和获授权的并行开发。Skill 文件本身的创建、评审和优化由 skill-creator 或 skill-optimizer 处理。
 ---
 
 # Coding Skill
@@ -42,16 +42,16 @@ description: 统一编码工作流。为每个项目落实职责划分、边界�
 | 编码减法、测试范围、Token Diet、模式切换 | [精简与验证](references/efficiency.md) |
 | 只读评审指定 diff、分支或提交，拟写提交消息 | [评审与提交文案](references/review-and-commit.md) |
 | REST 契约、服务端架构、数据库、缓存、队列、Bun 与 Node | [后端、API 与运行时](references/backend.md) |
-| Python Web 前后端目录设计、初始化、文件归属、部署验收 | [Python Web 项目结构与实施](references/python-web.md) |
+| Python Web 前后端目录、模块与类文件组织、初始化、文件归属、部署验收 | [Python Web 项目结构与实施](references/python-web.md) |
 | MCP 服务、Codex CLI 状态栏、OpenAI、Claude、X | [集成与产品文档](references/integrations.md) |
 | Agent 能力与回归评测、获授权的并行开发 | [评测与协作](references/evaluation-and-orchestration.md) |
 
 ## 执行顺序
 
-涉及 Python Web 项目的目录设计、初始化或新增、移动模块时，先查仓库根 `AGENTS.md` 和它指向的目录规范，再核对实际目录及框架约束。新建前后端分离仓库且未指定其他布局时，采用 [Python Web 默认目录](references/python-web.md#前后端分离项目的默认目录)。维护已有项目时，沿用已落地的路径，目录迁移单独安排。交付前按同一规则核对本次相关路径。
+涉及 Python Web 项目的目录设计、初始化，或新增、拆分、移动 Python 类和模块时，先查仓库根 `AGENTS.md` 和它指向的目录规范，再核对实际目录及框架约束。新建前后端分离仓库且未指定其他布局时，采用 [Python Web 默认目录](references/python-web.md#前后端分离项目的默认目录)。维护已有项目时，沿用已落地的路径，目录迁移单独安排。交付前按同一规则核对本次相关路径。
 
 1. 已有 API 变更先核对路由、调用方和契约。仓库不可用但约束充分时，提供标注假设的最小补丁和关键测试。契约未知时标明相关行和缺少的信息，不编造实现标识符。
 2. 只诊断时交付原因、证据和未知项。只评审且缺少 diff 时，可报告从已知描述直接推导的回归、触发条件、影响、严重度和修复方向，并标明无法核实的位置。只拟写提交消息时交付可粘贴文案。编辑产品代码、委派和外部写入均按任务授权执行。
 3. 以现有业务规则和回归为基线，保护兼容性、错误处理、信任边界、无障碍和数据完整性。修改前列出影响范围。交付时报告行为差异、实测结果、关键验证缺口和剩余风险。关键覆盖优先于 Token Diet 预算。
 
-保留 1 秒内返回数据的性能目标。按任务和目标环境确定测量范围，实测耗时与稳定性，关注死锁、内存泄漏和错误处理。业务规则冲突先确认。
+涉及性能要求或可能影响延迟、吞吐或稳定性时，按项目或用户目标设定阈值。没有明确目标时，用代表性负载测量基线并报告结果，不自行承诺通用 SLA。涉及并发、重试或后台任务时，检查超时、资源释放、死锁及失败后的状态。业务规则冲突先确认。
