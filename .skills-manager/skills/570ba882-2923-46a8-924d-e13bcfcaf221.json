@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "570ba882-2923-46a8-924d-e13bcfcaf221",
+  "path": "skill-optimizer",
+  "path_key": "skill-optimizer",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
