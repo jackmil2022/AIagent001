@@ -17,14 +17,13 @@ description: 用于设计、实现、修复和评审网页及应用界面，涵�
 
 有具体问题需要指导或用户要求专项交付时，从对应章节开始。需要浏览器时优先复用已有会话或项目入口。浏览器不可用时，完成源码和测试可验证的部分，记录仍需实测的行为。
 
-| 任务                         | 参考                                              |                 |
-| -------------------------- | ----------------------------------------------- | --------------- |
-| 视觉、布局、响应式、交互、动效、无障碍决策或设计评审 | [[frontend-workflow/ui-ux-pro-max/workflow      | UI/UX Pro Max]] |
-| 组件选型、界面实现或浏览器 HTML 幻灯片交付   | [[frontend-workflow/references/interface-design | 界面实现与交付]]       |
-| 页面文案、素材核对或成品截图验收           | [[frontend-workflow/references/taste            | 页面内容与截图验收]]     |
-| 复杂状态、渲染边界、性能、构建或框架配置       | [[frontend-workflow/references/implementation   | 前端实现与构建]]       |
-| 浏览器测试、端到端回归或 CI 偶发失败       | [[frontend-workflow/references/browser-testing  | 浏览器验证与端到端测试]]   |
-|                            |                                                 |                 |
+| 任务 | 参考 |
+| --- | --- |
+| 视觉、布局、响应式、交互、动效、无障碍决策或设计评审 | [[frontend-workflow/ui-ux-pro-max/workflow\|UI/UX Pro Max]] |
+| 组件选型、界面实现或浏览器 HTML 幻灯片交付 | [[frontend-workflow/references/interface-design\|界面实现与交付]] |
+| 页面文案、素材核对或成品截图验收 | [[frontend-workflow/references/taste\|页面内容与截图验收]] |
+| 复杂状态、渲染边界、性能、构建或框架配置 | [[frontend-workflow/references/implementation\|前端实现与构建]] |
+| 浏览器测试、端到端回归或 CI 偶发失败 | [[frontend-workflow/references/browser-testing\|浏览器验证与端到端测试]] |
 
 评审按问题影响排序，给出证据和最小修复方向。仅收到片段或截图时，把结论限定在可见证据内。
 

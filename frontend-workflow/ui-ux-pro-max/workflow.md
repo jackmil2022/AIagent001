@@ -222,12 +222,12 @@ Then synthesize the design system + detailed searches and implement.
 | Problem | What to Do |
 |---------|------------|
 | Style or color is unresolved | Use the relevant design-system or color rules, then refine an off-topic search once |
-| Dark mode contrast issues | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §6: `color-dark-mode` + `color-accessible-pairs` |
-| Animations feel unnatural | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §7: `spring-physics` + `easing` + `exit-faster-than-enter` |
-| Form UX is poor | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §8: `inline-validation` + `error-clarity` + `focus-management` |
-| Navigation feels confusing | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §9: `nav-hierarchy` + `bottom-nav-limit` + `back-behavior` |
-| Layout breaks on small screens | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §5: `mobile-first` + `breakpoint-consistency` |
-| Performance / jank | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §3: `virtualize-lists` + `main-thread-budget` + `debounce-throttle` |
+| Dark mode contrast issues | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §6: `color-dark-mode` + `color-accessible-pairs` |
+| Animations feel unnatural | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §7: `spring-physics` + `easing` + `exit-faster-than-enter` |
+| Form UX is poor | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §8: `inline-validation` + `error-clarity` + `focus-management` |
+| Navigation feels confusing | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §9: `nav-hierarchy` + `bottom-nav-limit` + `back-behavior` |
+| Layout breaks on small screens | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §5: `mobile-first` + `breakpoint-consistency` |
+| Performance / jank | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §3: `virtualize-lists` + `main-thread-budget` + `debounce-throttle` |
 
 ## Before Delivering Native/Mobile UI
 
