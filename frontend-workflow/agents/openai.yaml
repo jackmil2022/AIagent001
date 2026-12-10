@@ -1,4 +1,4 @@
 interface:
   display_name: "前端工作流"
-  short_description: "用 UI/UX Pro Max 统一设计与评审，支持前端实现、浏览器验收和 HTML 演示"
-  default_prompt: "使用 $frontend-workflow 处理这个前端任务。需要做 UI/UX 设计或设计评审时，使用 UI/UX Pro Max。按项目约束实现并验证交付结果。"
+  short_description: "统一网页与应用界面设计、React 与 Next.js 实现、浏览器验收和 HTML 演示"
+  default_prompt: "使用 $frontend-workflow 处理这个前端任务，按现有项目约束设计并验证交付结果。"

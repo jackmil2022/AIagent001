@@ -4,11 +4,11 @@ Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product p
 
 Ready-to-use guidance adapted from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e052565b23a83402a4653a86af27c4f9632dd8b1) at `e052565b23a83402a4653a86af27c4f9632dd8b1`. See [MIT license](LICENSE).
 
-This is the sole source of UI/UX design guidance and design review criteria within [[frontend-workflow/SKILL#UI/UX 设计|frontend-workflow]], including browser-based HTML slides. Apply the relevant rules within the user's requirements, approved designs, and existing design system. For component selection and implementation contracts, follow the parent workflow’s [[frontend-workflow/SKILL#组件库与 MCP|component library and MCP routing]].
+This internal workflow is entered only through the UI/UX routing rule in [frontend-workflow](../SKILL.md#按需加载-uiux-设计参考). Apply recommendations within the existing project design system. For component selection and implementation contracts, follow the parent workflow’s [component library and MCP routing](../SKILL.md#组件库与-mcp).
 
 ## Rule Categories by Priority
 
-*Follow priority 1→10 to decide which category to focus on first; use `--domain <Domain>` to query full details. The full rule text for every category lives in [[frontend-workflow/ui-ux-pro-max/references/quick-reference|the quick reference]] — read it on demand rather than loading it every time.*
+*Follow priority 1→10 to decide which category to focus on first; use `--domain <Domain>` to query full details. The full rule text for every category lives in [the quick reference](references/quick-reference.md) — read it on demand rather than loading it every time.*
 
 | Priority | Category | Impact | Domain | Key Checks (Must Have) | Anti-Patterns (Avoid) |
 |----------|----------|--------|--------|------------------------|------------------------|
@@ -23,7 +23,7 @@ This is the sole source of UI/UX design guidance and design review criteria with
 | 9 | Navigation Patterns | HIGH | `ux` | Predictable back, Bottom nav ≤5, Deep linking | Overloaded nav, Broken back behavior, No deep links |
 | 10 | Charts & Data | LOW | `chart` | Legends, Tooltips, Accessible colors | Relying on color alone to convey meaning |
 
-For the full rule list per category (all 141 UX guidelines with rationale), read [[frontend-workflow/ui-ux-pro-max/references/quick-reference|the quick reference]]. For app-specific polish rules (icons, touch feedback, dark mode contrast, safe areas) and the canonical pre-delivery checklist, read [[frontend-workflow/ui-ux-pro-max/references/pro-rules|the native app UI rules]].
+For the full rule list per category (all 141 UX guidelines with rationale), read [the quick reference](references/quick-reference.md). For app-specific polish rules (icons, touch feedback, dark mode contrast, safe areas) and the canonical pre-delivery checklist, read [the native app UI rules](references/pro-rules.md).
 
 ---
 
@@ -41,11 +41,11 @@ If `python` is not found, try `python3`, then `py -3`. Requires Python 3 with no
 
 Choose the smallest search mode that fits the request:
 
-1. Use `--design-system` when the project or page needs a new visual direction.
-2. Use one explicit `--domain` for a focused UI/UX decision or design review.
-3. Use `--stack` for a concrete implementation question, after any applicable design guidance.
+1. **New project/page or system-wide visual direction** → use `--design-system`.
+2. **Targeted concern or component bug** → use one explicit `--domain`.
+3. **Known implementation stack** → use `--stack`; add a separate domain search only for a distinct design concern.
 
-Build each query around **one dominant intent**, using **2–5 meaningful terms** and one useful constraint such as product, platform, or interaction. Verify the returned domain/category, top result identity, and fit for the user's product and platform before applying it. **Retry once** with a narrower rewrite or explicit domain/stack when output is empty or off-topic. If that retry fails, use the applicable built-in UI/UX Pro Max rules and identify them as the source. **Do not persist unverified output.**
+Build each query around **one dominant intent**, using **2–5 meaningful terms** and one useful constraint such as product, platform, or interaction. Verify the returned domain/category, top result identity, and fit for the user's product and platform before applying it. **Retry once** with a narrower rewrite or explicit domain/stack when output is empty or off-topic. If that retry fails, state that no verified match was found and label any general guidance as a fallback. **Do not persist unverified output.**
 
 For accessibility work, search one observable outcome at a time and use explicit accessibility outcome terms. Query the semantic outcome first (`"error summary validation" --domain ux`), then a component-specific domain if needed (`"decorative icon aria hidden" --domain icons` or `"icon button accessible label" --domain icons`), and only then the implementation stack. Other useful outcome queries include `"focus not obscured" --domain ux`, `"dragging movements" --domain ux`, and `"accessible authentication" --domain ux`. Do not accept a generic accessibility result for a specific interaction or WCAG criterion.
 
@@ -61,11 +61,11 @@ Extract from the user request:
 - **Product type**: SaaS, e-commerce, portfolio, dashboard, entertainment, tool, productivity, or hybrid
 - **Target audience & context**: age group, usage context (commute, leisure, work)
 - **Style keywords**: playful, vibrant, minimal, dark mode, content-first, immersive, etc.
-- **Stack**: when implementation guidance is needed, detect the stack from the project — check `package.json` deps (react/next/vue/svelte/nuxt/@angular), `pubspec.yaml` (Flutter), `*.xcodeproj`/`Package.swift` (SwiftUI), `composer.json` (Laravel), or React Native markers (`app.json` + `react-native` dep). If nothing is detectable and stack guidance matters, ask the user. **Never assume a stack** — a hardcoded default silently misroutes every recommendation.
+- **Stack**: detect from the project — check `package.json` deps (react/next/vue/svelte/nuxt/@angular), `pubspec.yaml` (Flutter), `*.xcodeproj`/`Package.swift` (SwiftUI), `composer.json` (Laravel), or React Native markers (`app.json` + `react-native` dep). If nothing is detectable and stack guidance matters, ask the user. **Never assume a stack** — a hardcoded default silently misroutes every recommendation.
 
 ### Step 2: Generate a Design System When Needed
 
-Use `--design-system` when the project or page needs a coherent new visual direction.
+Use `--design-system` when the task needs a coherent product-wide visual direction:
 
 ```bash
 python scripts/search.py "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]
@@ -90,7 +90,7 @@ This creates:
 - `design-system/<project-slug>/MASTER.md` — Global Source of Truth
 - `design-system/<project-slug>/pages/` — Folder for page-specific overrides
 
-To create a page-specific override, add `--page "dashboard"`. Use `--force` only when replacing existing outputs is part of the requested task. Inspect existing files first and carry forward decisions that remain valid.
+To create a page-specific override, add `--page "dashboard"`. Use `--force` only when the user authorizes overwriting existing files.
 
 To render the generated system as a static page, add `--preview` (only valid with `--design-system`):
 
@@ -100,9 +100,9 @@ python scripts/search.py "<query>" --design-system --persist --preview -p "Proje
 
 With `--persist`, this writes `design-system/<project-slug>/preview.html` next to Master. Without `--persist`, pass `--output-dir` to write `preview.html` there, or omit it to get a temp file whose path is printed. Existing `preview.html` files are skipped unless `--force` is set.
 
-If `design-system/<project-slug>/MASTER.md` already exists, `--persist` **skips writing and leaves it untouched** unless you also pass `--force`. Read the existing file first, then preserve its valid decisions or replace it when the requested task calls for a new system.
+If `design-system/<project-slug>/MASTER.md` already exists, `--persist` **skips writing and leaves it untouched** unless you also pass `--force` — check whether it exists first (and read it) before regenerating, so you don't silently discard prior decisions the user or a teammate made.
 
-Read an existing `MASTER.md` before deciding whether replacement is needed. Keep the default skip behavior when the requested task does not call for replacing it.
+Read an existing `MASTER.md` before deciding whether `--force` is justified. Never use `--force` without explicit user authorization.
 
 ### Step 2b-tokens: Export Design Tokens
 
@@ -216,19 +216,19 @@ Then synthesize the design system + detailed searches and implement.
 
 - Keep one dominant intent and 2–5 meaningful terms per query: `"keyboard focus modal"`, not a full audit checklist
 - Retry once with a narrower phrase or explicit domain/stack; do not cycle through unrelated keywords
-- Use `--design-system` for a new visual direction and `--domain` for a focused decision or review
+- Use `--design-system` for a new project/page and `--domain` for a focused concern
 - Pass the detected stack explicitly for implementation-specific guidance
 
 | Problem | What to Do |
 |---------|------------|
-| Style or color is unresolved | Use the relevant design-system or color rules, then refine an off-topic search once |
-| Dark mode contrast issues | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §6: `color-dark-mode` + `color-accessible-pairs` |
-| Animations feel unnatural | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §7: `spring-physics` + `easing` + `exit-faster-than-enter` |
-| Form UX is poor | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §8: `inline-validation` + `error-clarity` + `focus-management` |
-| Navigation feels confusing | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §9: `nav-hierarchy` + `bottom-nav-limit` + `back-behavior` |
-| Layout breaks on small screens | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §5: `mobile-first` + `breakpoint-consistency` |
-| Performance / jank | [[frontend-workflow/ui-ux-pro-max/references/quick-reference\|Quick reference]] §3: `virtualize-lists` + `main-thread-budget` + `debounce-throttle` |
+| Can't decide on style/color | Re-run `--design-system` with different keywords |
+| Dark mode contrast issues | `references/quick-reference.md` §6: `color-dark-mode` + `color-accessible-pairs` |
+| Animations feel unnatural | `references/quick-reference.md` §7: `spring-physics` + `easing` + `exit-faster-than-enter` |
+| Form UX is poor | `references/quick-reference.md` §8: `inline-validation` + `error-clarity` + `focus-management` |
+| Navigation feels confusing | `references/quick-reference.md` §9: `nav-hierarchy` + `bottom-nav-limit` + `back-behavior` |
+| Layout breaks on small screens | `references/quick-reference.md` §5: `mobile-first` + `breakpoint-consistency` |
+| Performance / jank | `references/quick-reference.md` §3: `virtualize-lists` + `main-thread-budget` + `debounce-throttle` |
 
-## Before Delivering Native/Mobile UI
+## Before Delivering App UI
 
-For iOS, Android, React Native, or Flutter interfaces, read [[frontend-workflow/ui-ux-pro-max/references/pro-rules|the native app UI rules]] and run through its canonical Pre-Delivery Checklist. It covers icon/visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility.
+Read [the native app UI rules](references/pro-rules.md) and run through its canonical Pre-Delivery Checklist. It covers icon/visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility — scoped to native/mobile app UI (iOS/Android/React Native/Flutter).
