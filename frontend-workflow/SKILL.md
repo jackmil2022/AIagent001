@@ -1,6 +1,6 @@
 ---
 name: frontend-workflow
-description: 实现、修复和评审网页与应用界面，涵盖组件、React 与 Next.js 性能、Playwright 和浏览器 HTML 幻灯片。UI/UX 设计与设计评审统一使用 UI/UX Pro Max。局部任务直接处理，专项工作按需读参考。纯后端和原生演示文稿走对应工作流。
+description: 用于设计、实现、修复和评审网页及应用界面，涵盖组件、响应式、无障碍、React 与 Next.js 性能、Playwright 验收和浏览器 HTML 幻灯片。视觉或交互决策按需读取 UI/UX Pro Max。纯后端和原生演示文稿走对应工作流。
 ---
 
 # 前端工作流
