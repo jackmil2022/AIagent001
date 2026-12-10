@@ -4,7 +4,7 @@ Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product p
 
 Ready-to-use guidance adapted from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e052565b23a83402a4653a86af27c4f9632dd8b1) at `e052565b23a83402a4653a86af27c4f9632dd8b1`. See [MIT license](LICENSE).
 
-This internal workflow is entered only through the UI/UX routing rule in [frontend-workflow](../SKILL.md#按需加载-uiux-设计参考). Apply recommendations within the existing project design system. For component selection and implementation contracts, follow the parent workflow’s [component library and MCP routing](../SKILL.md#组件库与-mcp).
+This is the sole source of UI/UX design guidance and design review criteria within [frontend-workflow](../SKILL.md#uiux-设计), including browser-based HTML slides. Apply the relevant rules within the user's requirements, approved designs, and existing design system. For component selection and implementation contracts, follow the parent workflow’s [component library and MCP routing](../SKILL.md#组件库与-mcp).
 
 ## Rule Categories by Priority
 
@@ -41,11 +41,11 @@ If `python` is not found, try `python3`, then `py -3`. Requires Python 3 with no
 
 Choose the smallest search mode that fits the request:
 
-1. **New project/page or system-wide visual direction** → use `--design-system`.
-2. **Targeted concern or component bug** → use one explicit `--domain`.
-3. **Known implementation stack** → use `--stack`; add a separate domain search only for a distinct design concern.
+1. Use `--design-system` when the project or page needs a new visual direction.
+2. Use one explicit `--domain` for a focused UI/UX decision or design review.
+3. Use `--stack` for a concrete implementation question, after any applicable design guidance.
 
-Build each query around **one dominant intent**, using **2–5 meaningful terms** and one useful constraint such as product, platform, or interaction. Verify the returned domain/category, top result identity, and fit for the user's product and platform before applying it. **Retry once** with a narrower rewrite or explicit domain/stack when output is empty or off-topic. If that retry fails, state that no verified match was found and label any general guidance as a fallback. **Do not persist unverified output.**
+Build each query around **one dominant intent**, using **2–5 meaningful terms** and one useful constraint such as product, platform, or interaction. Verify the returned domain/category, top result identity, and fit for the user's product and platform before applying it. **Retry once** with a narrower rewrite or explicit domain/stack when output is empty or off-topic. If that retry fails, use the applicable built-in UI/UX Pro Max rules and identify them as the source. **Do not persist unverified output.**
 
 For accessibility work, search one observable outcome at a time and use explicit accessibility outcome terms. Query the semantic outcome first (`"error summary validation" --domain ux`), then a component-specific domain if needed (`"decorative icon aria hidden" --domain icons` or `"icon button accessible label" --domain icons`), and only then the implementation stack. Other useful outcome queries include `"focus not obscured" --domain ux`, `"dragging movements" --domain ux`, and `"accessible authentication" --domain ux`. Do not accept a generic accessibility result for a specific interaction or WCAG criterion.
 
@@ -61,11 +61,11 @@ Extract from the user request:
 - **Product type**: SaaS, e-commerce, portfolio, dashboard, entertainment, tool, productivity, or hybrid
 - **Target audience & context**: age group, usage context (commute, leisure, work)
 - **Style keywords**: playful, vibrant, minimal, dark mode, content-first, immersive, etc.
-- **Stack**: detect from the project — check `package.json` deps (react/next/vue/svelte/nuxt/@angular), `pubspec.yaml` (Flutter), `*.xcodeproj`/`Package.swift` (SwiftUI), `composer.json` (Laravel), or React Native markers (`app.json` + `react-native` dep). If nothing is detectable and stack guidance matters, ask the user. **Never assume a stack** — a hardcoded default silently misroutes every recommendation.
+- **Stack**: when implementation guidance is needed, detect the stack from the project — check `package.json` deps (react/next/vue/svelte/nuxt/@angular), `pubspec.yaml` (Flutter), `*.xcodeproj`/`Package.swift` (SwiftUI), `composer.json` (Laravel), or React Native markers (`app.json` + `react-native` dep). If nothing is detectable and stack guidance matters, ask the user. **Never assume a stack** — a hardcoded default silently misroutes every recommendation.
 
 ### Step 2: Generate a Design System When Needed
 
-Use `--design-system` when the task needs a coherent product-wide visual direction:
+Use `--design-system` when the project or page needs a coherent new visual direction.
 
 ```bash
 python scripts/search.py "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]
@@ -216,12 +216,12 @@ Then synthesize the design system + detailed searches and implement.
 
 - Keep one dominant intent and 2–5 meaningful terms per query: `"keyboard focus modal"`, not a full audit checklist
 - Retry once with a narrower phrase or explicit domain/stack; do not cycle through unrelated keywords
-- Use `--design-system` for a new project/page and `--domain` for a focused concern
+- Use `--design-system` for a new visual direction and `--domain` for a focused decision or review
 - Pass the detected stack explicitly for implementation-specific guidance
 
 | Problem | What to Do |
 |---------|------------|
-| Can't decide on style/color | Re-run `--design-system` with different keywords |
+| Style or color is unresolved | Use the relevant design-system or color rules, then refine an off-topic search once |
 | Dark mode contrast issues | `references/quick-reference.md` §6: `color-dark-mode` + `color-accessible-pairs` |
 | Animations feel unnatural | `references/quick-reference.md` §7: `spring-physics` + `easing` + `exit-faster-than-enter` |
 | Form UX is poor | `references/quick-reference.md` §8: `inline-validation` + `error-clarity` + `focus-management` |
