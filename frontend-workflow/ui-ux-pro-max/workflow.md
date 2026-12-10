@@ -8,7 +8,7 @@ This is the sole source of UI/UX design guidance and design review criteria with
 
 ## Rule Categories by Priority
 
-*Follow priority 1→10 to decide which category to focus on first; use `--domain <Domain>` to query full details. The full rule text for every category lives in [the quick reference](references/quick-reference.md) — read it on demand rather than loading it every time.*
+*Follow priority 1→10 to decide which category to focus on first; use `--domain <Domain>` to query full details. The full rule text for every category lives in [[frontend-workflow/ui-ux-pro-max/references/quick-reference|the quick reference]] — read it on demand rather than loading it every time.*
 
 | Priority | Category | Impact | Domain | Key Checks (Must Have) | Anti-Patterns (Avoid) |
 |----------|----------|--------|--------|------------------------|------------------------|
@@ -222,12 +222,12 @@ Then synthesize the design system + detailed searches and implement.
 | Problem | What to Do |
 |---------|------------|
 | Style or color is unresolved | Use the relevant design-system or color rules, then refine an off-topic search once |
-| Dark mode contrast issues | `references/quick-reference.md` §6: `color-dark-mode` + `color-accessible-pairs` |
-| Animations feel unnatural | `references/quick-reference.md` §7: `spring-physics` + `easing` + `exit-faster-than-enter` |
-| Form UX is poor | `references/quick-reference.md` §8: `inline-validation` + `error-clarity` + `focus-management` |
-| Navigation feels confusing | `references/quick-reference.md` §9: `nav-hierarchy` + `bottom-nav-limit` + `back-behavior` |
-| Layout breaks on small screens | `references/quick-reference.md` §5: `mobile-first` + `breakpoint-consistency` |
-| Performance / jank | `references/quick-reference.md` §3: `virtualize-lists` + `main-thread-budget` + `debounce-throttle` |
+| Dark mode contrast issues | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §6: `color-dark-mode` + `color-accessible-pairs` |
+| Animations feel unnatural | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §7: `spring-physics` + `easing` + `exit-faster-than-enter` |
+| Form UX is poor | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §8: `inline-validation` + `error-clarity` + `focus-management` |
+| Navigation feels confusing | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §9: `nav-hierarchy` + `bottom-nav-limit` + `back-behavior` |
+| Layout breaks on small screens | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §5: `mobile-first` + `breakpoint-consistency` |
+| Performance / jank | [[frontend-workflow/ui-ux-pro-max/references/quick-reference|Quick reference]] §3: `virtualize-lists` + `main-thread-budget` + `debounce-throttle` |
 
 ## Before Delivering Native/Mobile UI
 
