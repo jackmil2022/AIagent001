@@ -4,7 +4,7 @@ Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product p
 
 Ready-to-use guidance adapted from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e052565b23a83402a4653a86af27c4f9632dd8b1) at `e052565b23a83402a4653a86af27c4f9632dd8b1`. See [MIT license](LICENSE).
 
-This is the sole source of UI/UX design guidance and design review criteria within [frontend-workflow](../SKILL.md#uiux-设计), including browser-based HTML slides. Apply the relevant rules within the user's requirements, approved designs, and existing design system. For component selection and implementation contracts, follow the parent workflow’s [component library and MCP routing](../SKILL.md#组件库与-mcp).
+This is the sole source of UI/UX design guidance and design review criteria within [[frontend-workflow/SKILL#UI/UX 设计|frontend-workflow]], including browser-based HTML slides. Apply the relevant rules within the user's requirements, approved designs, and existing design system. For component selection and implementation contracts, follow the parent workflow’s [[frontend-workflow/SKILL#组件库与 MCP|component library and MCP routing]].
 
 ## Rule Categories by Priority
 
@@ -23,7 +23,7 @@ This is the sole source of UI/UX design guidance and design review criteria with
 | 9 | Navigation Patterns | HIGH | `ux` | Predictable back, Bottom nav ≤5, Deep linking | Overloaded nav, Broken back behavior, No deep links |
 | 10 | Charts & Data | LOW | `chart` | Legends, Tooltips, Accessible colors | Relying on color alone to convey meaning |
 
-For the full rule list per category (all 141 UX guidelines with rationale), read [the quick reference](references/quick-reference.md). For app-specific polish rules (icons, touch feedback, dark mode contrast, safe areas) and the canonical pre-delivery checklist, read [the native app UI rules](references/pro-rules.md).
+For the full rule list per category (all 141 UX guidelines with rationale), read [[frontend-workflow/ui-ux-pro-max/references/quick-reference|the quick reference]]. For app-specific polish rules (icons, touch feedback, dark mode contrast, safe areas) and the canonical pre-delivery checklist, read [[frontend-workflow/ui-ux-pro-max/references/pro-rules|the native app UI rules]].
 
 ---
 
@@ -90,7 +90,7 @@ This creates:
 - `design-system/<project-slug>/MASTER.md` — Global Source of Truth
 - `design-system/<project-slug>/pages/` — Folder for page-specific overrides
 
-To create a page-specific override, add `--page "dashboard"`. Use `--force` only when the user authorizes overwriting existing files.
+To create a page-specific override, add `--page "dashboard"`. Use `--force` only when replacing existing outputs is part of the requested task. Inspect existing files first and carry forward decisions that remain valid.
 
 To render the generated system as a static page, add `--preview` (only valid with `--design-system`):
 
@@ -100,9 +100,9 @@ python scripts/search.py "<query>" --design-system --persist --preview -p "Proje
 
 With `--persist`, this writes `design-system/<project-slug>/preview.html` next to Master. Without `--persist`, pass `--output-dir` to write `preview.html` there, or omit it to get a temp file whose path is printed. Existing `preview.html` files are skipped unless `--force` is set.
 
-If `design-system/<project-slug>/MASTER.md` already exists, `--persist` **skips writing and leaves it untouched** unless you also pass `--force` — check whether it exists first (and read it) before regenerating, so you don't silently discard prior decisions the user or a teammate made.
+If `design-system/<project-slug>/MASTER.md` already exists, `--persist` **skips writing and leaves it untouched** unless you also pass `--force`. Read the existing file first, then preserve its valid decisions or replace it when the requested task calls for a new system.
 
-Read an existing `MASTER.md` before deciding whether `--force` is justified. Never use `--force` without explicit user authorization.
+Read an existing `MASTER.md` before deciding whether replacement is needed. Keep the default skip behavior when the requested task does not call for replacing it.
 
 ### Step 2b-tokens: Export Design Tokens
 
@@ -229,6 +229,6 @@ Then synthesize the design system + detailed searches and implement.
 | Layout breaks on small screens | `references/quick-reference.md` §5: `mobile-first` + `breakpoint-consistency` |
 | Performance / jank | `references/quick-reference.md` §3: `virtualize-lists` + `main-thread-budget` + `debounce-throttle` |
 
-## Before Delivering App UI
+## Before Delivering Native/Mobile UI
 
-Read [the native app UI rules](references/pro-rules.md) and run through its canonical Pre-Delivery Checklist. It covers icon/visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility — scoped to native/mobile app UI (iOS/Android/React Native/Flutter).
+For iOS, Android, React Native, or Flutter interfaces, read [[frontend-workflow/ui-ux-pro-max/references/pro-rules|the native app UI rules]] and run through its canonical Pre-Delivery Checklist. It covers icon/visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility.

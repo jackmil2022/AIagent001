@@ -11,7 +11,7 @@ description: 用于设计、实现、修复和评审网页及应用界面，涵�
 2. 文案、局部样式或明确的小缺陷，沿用项目的组件、令牌和约定，直接修改。目标与做法已有依据时，可只用本页。需求有歧义且会实质改变交付时再确认。
 3. 选择能验证用户可见结果的最小检查。优先复用现有定向测试，按需查看受影响的视口、状态或键盘操作。用户指定、仓库要求或变更影响关键跨页、权限、资金、数据完整性流程时，运行对应的端到端回归。交付时报告实际验证及实质缺口。
 
-在 PyCharm 当前打开的项目内使用 PyCharm MCP，搜索优先用专用工具，同阶段的独立只读调用按仓库规则合批。初始化目录、新增或移动模块时，按仓库的目录规范确定归属。Python 前后端分离同仓项目缺少约定时，参考 [Python Web 默认目录](../coding-skill/references/python-web.md#前后端分离项目的默认目录)。
+在 PyCharm 当前打开的项目内使用 PyCharm MCP，搜索优先用专用工具，同阶段的独立只读调用按仓库规则合批。初始化目录、新增或移动模块时，按仓库的目录规范确定归属。Python 前后端分离同仓项目缺少约定时，参考 [[coding-skill/references/python-web#前后端分离项目的默认目录|Python Web 默认目录]]。
 
 ## 按任务加载参考
 
@@ -19,20 +19,21 @@ description: 用于设计、实现、修复和评审网页及应用界面，涵�
 
 | 任务                       | 参考                                           |
 | ------------------------ | -------------------------------------------- |
-| 组件选型、界面实现或浏览器 HTML 幻灯片交付 | [界面实现与交付](references/interface-design.md)    |
-| 页面文案、素材核对或成品截图验收         | [页面内容与截图验收](references/taste.md)             |
-| 复杂状态、渲染边界、性能、构建或框架配置     | [前端实现与构建](references/implementation.md)      |
-| 浏览器测试、端到端回归或 CI 偶发失败     | [浏览器验证与端到端测试](references/browser-testing.md) |
+| 视觉、布局、响应式、交互、动效、无障碍决策或设计评审 | [[frontend-workflow/ui-ux-pro-max/workflow|UI/UX Pro Max]] |
+| 组件选型、界面实现或浏览器 HTML 幻灯片交付 | [[frontend-workflow/references/interface-design|界面实现与交付]] |
+| 页面文案、素材核对或成品截图验收         | [[frontend-workflow/references/taste|页面内容与截图验收]] |
+| 复杂状态、渲染边界、性能、构建或框架配置     | [[frontend-workflow/references/implementation|前端实现与构建]] |
+| 浏览器测试、端到端回归或 CI 偶发失败     | [[frontend-workflow/references/browser-testing|浏览器验证与端到端测试]] |
 
 评审按问题影响排序，给出证据和最小修复方向。仅收到片段或截图时，把结论限定在可见证据内。
 
 ## UI/UX 设计
 
-需要决定或评审视觉、布局、响应式、交互、动效或无障碍体验时，唯一的设计规则来源是 [UI/UX Pro Max](ui-ux-pro-max/workflow.md)。只读取与任务相关的规则，以用户要求、既有设计稿和项目设计系统为约束。明确的样式调整、照稿实现和技术修复直接按现有要求处理。
+需要决定或评审视觉、布局、响应式、交互、动效或无障碍体验时，唯一的设计规则来源是 [[frontend-workflow/ui-ux-pro-max/workflow|UI/UX Pro Max]]。只读取与任务相关的规则，以用户要求、既有设计稿和项目设计系统为约束。明确的样式调整、照稿实现和技术修复直接按现有要求处理，无需额外检索设计规则。
 
 ## 组件库与 MCP
 
-先用项目已有组件、封装和约定。新功能需要选库且项目未指定时，管理后台默认 Ant Design（`mcp__antd`），非管理后台默认 shadcn/ui（`mcp__shadcn`）。用户指定时按其选择。已有组件满足交互、状态与兼容要求时直接复用。需要寻找新组件或区块时，用所选库的专用 MCP 查询，找到合适候选即停止比较。工具用法见 [组件选型](references/interface-design.md#组件选型)。
+先用项目已有组件、封装和约定。新功能需要选库且项目未指定时，管理后台默认 Ant Design（`mcp__antd`），非管理后台默认 shadcn/ui（`mcp__shadcn`）。用户指定时按其选择。已有组件满足交互、状态与兼容要求时直接复用。需要寻找新组件或区块时，用所选库的专用 MCP 查询，找到合适候选即停止比较。工具用法见 [[frontend-workflow/references/interface-design#组件选型|组件选型]]。
 
 ## 文档查询
 
