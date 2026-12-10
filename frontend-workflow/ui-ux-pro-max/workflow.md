@@ -4,7 +4,7 @@ Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product p
 
 Ready-to-use guidance adapted from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/e052565b23a83402a4653a86af27c4f9632dd8b1) at `e052565b23a83402a4653a86af27c4f9632dd8b1`. See [MIT license](LICENSE).
 
-This internal workflow is entered only through the UI/UX routing rule in [frontend-workflow](../SKILL.md#按任务加载参考). Apply recommendations within the existing project design system. For component selection and implementation contracts, follow the parent workflow’s [component library and MCP routing](../SKILL.md#组件库与-mcp).
+This internal workflow is entered only through the UI/UX routing rule in [frontend-workflow](../SKILL.md#按任务加载参考). Apply recommendations within the existing project design system. For component selection and implementation contracts, follow the [component selection workflow](../references/interface-design.md#组件选型).
 
 ## Rule Categories by Priority
 
