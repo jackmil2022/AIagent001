@@ -1,4 +1,0 @@
-interface:
-  display_name: "前端工作流"
-  short_description: "统一网页与应用界面设计、React 与 Next.js 实现、浏览器验收和 HTML 演示"
-  default_prompt: "使用 $frontend-workflow 处理这个前端任务，按现有项目约束设计并验证交付结果。"
