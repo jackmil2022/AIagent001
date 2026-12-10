@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "51aa3659-ee99-4921-8041-afc6101cf76c",
+  "path": "comfyui-workflow-deployer-2",
+  "path_key": "comfyui-workflow-deployer-2",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

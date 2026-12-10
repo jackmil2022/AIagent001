@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "56c7f059-b191-4db3-9783-9f969c4f5cfd",
+  "path": "xiangongyun",
+  "path_key": "xiangongyun",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

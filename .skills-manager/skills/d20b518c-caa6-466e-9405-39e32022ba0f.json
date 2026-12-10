@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "d20b518c-caa6-466e-9405-39e32022ba0f",
+  "path": ".system/create-statusline",
+  "path_key": ".system/create-statusline",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "2d38f5f8-275b-4d53-96ae-c8e9f0457273",
+  "path": "skill-personalizer-2",
+  "path_key": "skill-personalizer-2",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

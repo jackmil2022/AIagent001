@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "f8f89cef-aec3-444b-b61c-47f6e54bec62",
+  "path": "skill-generalizer",
+  "path_key": "skill-generalizer",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

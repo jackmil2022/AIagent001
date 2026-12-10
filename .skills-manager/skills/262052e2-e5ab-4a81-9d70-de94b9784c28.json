@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "262052e2-e5ab-4a81-9d70-de94b9784c28",
+  "path": ".system/imagegen",
+  "path_key": ".system/imagegen",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

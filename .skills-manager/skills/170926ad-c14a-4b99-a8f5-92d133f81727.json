@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "170926ad-c14a-4b99-a8f5-92d133f81727",
+  "path": "ultracave",
+  "path_key": "ultracave",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

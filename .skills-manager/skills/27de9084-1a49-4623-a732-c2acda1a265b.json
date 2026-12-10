@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "27de9084-1a49-4623-a732-c2acda1a265b",
+  "path": ".system/openai-docs",
+  "path_key": ".system/openai-docs",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

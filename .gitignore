@@ -1,2 +1,8 @@
 .obsidian/plugins/mcp-tools-istefox/data.json
 .obsidian/plugins/mcp-tools-istefox/diagnostic.log
+.DS_Store
+Thumbs.db
+*.tmp
+.skills-manager.lock
+__pycache__/
+*.pyc
