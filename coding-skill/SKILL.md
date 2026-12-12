@@ -13,13 +13,9 @@ description: 统一编码工作流。为每个项目落实职责划分、边界�
 
 | 任务 | 参考 |
 | --- | --- |
-| 故障、测试异常、性能回退、最小修复、行为保持型重构 | [排查、修复与重构](references/changes.md) |
-| 编码减法、测试范围、Token Diet、模式切换 | [精简与验证](references/efficiency.md) |
-| 只读评审指定 diff、分支或提交，拟写提交消息 | [评审与提交文案](references/review-and-commit.md) |
 | REST 契约、服务端架构、数据库、缓存、队列、Bun 与 Node | [后端、API 与运行时](references/backend.md) |
 | Python Web 前后端目录、模块与类文件组织、初始化、文件归属、部署验收 | [Python Web 项目结构与实施](references/python-web.md) |
 | MCP 服务、Codex CLI 状态栏、OpenAI、Claude、X | [集成与产品文档](references/integrations.md) |
-| Agent 能力与回归评测、获授权的并行开发 | [评测与协作](references/evaluation-and-orchestration.md) |
 
 ## 执行顺序
 
