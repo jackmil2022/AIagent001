@@ -20,6 +20,3 @@
 - `tools/list` 通过 `_meta["openai/ui"].entrypoints` 声明每个工具唯一的 `statusline` 入口和 `resourceUri`。维持服务器名和工具名稳定。`resources/read` 从 `params._meta["com.openai/codex-statusline-state"]` 读取当前线程快照，返回所请求 URI 上唯一的 `application/json` 文本资源。可选账号或用量字段可能缺失，`null` 清空状态栏。
 - 在实际连接的 app-server 主机通过插件或 stdio 注册，使用该主机能访问的路径和解释器。用代表快照验证 `tools/list` 与 `resources/read`，再用新会话选择 `/statusline`，确认切换线程后显示更新。根据所用版本检查 TUI 功能开关、超时、错误后的恢复和重启要求。
 
-## 服务与产品
-
-按问题加载 [OpenAI API、Codex 与 ChatGPT Work](openai-docs.md)、[Claude API](claude-api.md)或 [X API](x-api.md)。实施和配置只在任务授权范围内执行。
