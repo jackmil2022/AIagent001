@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "9d1e2de7-d523-411d-b1b2-74f42389b91f",
+  "path": "python-code-style",
+  "path_key": "python-code-style",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "wshobson/agents/python-code-style",
+    "subpath": "plugins\\python-development\\skills\\python-code-style",
+    "branch": null
+  }
+}
