@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "765d0b60-aed6-4508-9a43-e02475c4df4c",
+  "path": "teach",
+  "path_key": "teach",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "mattpocock/skills/teach",
+    "subpath": "skills\\productivity\\teach",
+    "branch": null
+  }
+}
