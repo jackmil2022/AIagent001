@@ -8,12 +8,18 @@
 
 ## 组件选型
 
-1. **确定范围和组件库。** 明确主要交互、状态和运行环境，先找项目里能满足需求的布局、区块或组件。独立 HTML 幻灯片默认使用原生控件，内嵌演示沿用宿主的组件体系。需要查新组件时，优先使用用户指定或项目已有的库。仅在确需引入且环境兼容时使用默认库，管理后台用 Ant Design（`mcp__antd`），其他网页与应用用 shadcn/ui（`mcp__shadcn`）。
-2. **从当前需求的范围往下查。** 页面或流程先查布局与区块，再查承载主要交互的复合组件，最后查仍缺的基础控件。局部改动从对应组件层开始。把需求提炼成组件或区块的通用名称，例如 `dashboard`、`data table`、`command`。模糊搜索未命中时，换一个表示相同用途的短词或按当前层浏览候选，再决定是否往下拆。已知组件名时直接查详情，复用已查到且仍适用的目录、候选和示例。
+1. **确定范围和组件库。** 明确主要交互、状态、设计规范和运行环境。优先使用用户指定或项目已有的组件库。没有指定或既有库时，管理后台默认参考 Ant Design（`mcp__antd`），其他网页与应用默认参考 shadcn/ui（`mcp__shadcn`）。仅在确有需要且环境兼容时引入依赖。独立 HTML 幻灯片默认使用原生控件，内嵌演示沿用宿主的组件体系。
+2. **先检索设计方案。** 页面新建、改版、美化、重新排版和交互优化必须先查对应组件库的专用 MCP。整页先查布局和功能区块，再查承载主要交互的复合组件，最后按需查基础控件。局部交互设计从对应的组合示例开始。使用 `dashboard`、`data table`、`command` 等通用名称。未命中时换同义短词或按类型浏览。同一任务可复用已从专用 MCP 获取且仍适用的结果。仅查看本地源码、搜索基础控件或查询 Context7 均不能替代整页方案检索。
    - **Ant Design。** 名称未知时，用 `mcp__antd.antd_list` 取目录，按类别、名称和描述筛选能承担主要交互的组件。用 `mcp__antd.antd_info` 核对 API。需要看组合方式时，先用 `mcp__antd.antd_demo` 的 `component` 列示例，再传匹配的 `name` 取源码。批量操作表格可先查 `Table` 的分页和 `rowSelection`，查看 `row-selection-and-operation` 示例，再补外部操作按钮。需要确认版本差异时查 `mcp__antd.antd_changelog`。
-   - **shadcn/ui。** 先看本地组件和 `components.json`。用 `mcp__shadcn.search_items_in_registries` 按当前层搜索，整页或区块传 `types: ["block", "page"]`，复合组件和基础控件传 `types: ["ui", "component"]`，每次聚焦一个用途。查官方项传 `registries: ["@shadcn"]`，查自定义项传项目配置的 registry。若默认查询返回 `No registries are configured.`，用已知的显式 registry 补查一次。按类型浏览时用 `mcp__shadcn.list_items_in_registries`。命中后用 `mcp__shadcn.view_items_in_registries` 核对具体条目和依赖，需核对交互与组合时用 `mcp__shadcn.get_item_examples_from_registries` 查对应示例，或读取本地已有源码。
-3. **保留合适的上层组件，按缺口组合。** 候选覆盖主要交互且适配项目时，保留已满足的部分，只为剩余的交互、状态或布局需求查下一层组件。验证组合后的状态归属、键盘交互、焦点、主题和渲染兼容性。必要行为均覆盖时停止搜索。专用 MCP 缺失、失败或未覆盖所需候选、契约或版本时，按缺口使用 [文档查询流程](implementation.md#专用-mcp-与文档查询)。本地实现及自定义 registry 以项目文件为准。现有组件和组合仍无法满足需求时，按需采用原生控件或最小自定义实现，实施前说明缺口与替代方式。
+   - **shadcn/ui。** 从 `components.json` 和本地组件识别项目配置。用 `mcp__shadcn.search_items_in_registries` 搜索，整页或区块传 `types: ["block", "page"]`，复合组件和基础控件传 `types: ["ui", "component"]`。查官方项传 `registries: ["@shadcn"]`，查自定义项传项目配置的 registry。若默认查询返回 `No registries are configured.`，用已知的显式 registry 补查一次。按类型浏览时用 `mcp__shadcn.list_items_in_registries`。命中后用 `mcp__shadcn.view_items_in_registries` 查看候选结构和依赖，再用 `mcp__shadcn.get_item_examples_from_registries` 查主要交互的组合示例。没有整页示例时，查关键区块或复合组件的示例。
+3. **选定方案，再复用实现。** 根据业务流程、信息层级、空间利用率和操作效率筛选方案。优先用本地组件和封装实现，仅为缺口补充控件。专用 MCP 缺失、失败或无法覆盖需求时，简要说明具体限制，结合本地实现继续设计，仅对未核实的问题按 [文档查询流程](implementation.md#专用-mcp-与文档查询) 补查。本地实现及自定义 registry 以项目文件为准。现有组件和组合仍无法满足需求时，按需采用原生控件或最小自定义实现，实施前说明缺口与替代方式。
 4. **确认并验证。** 实现前确认所选组件的属性、事件和类型。新增 shadcn/ui 组件且项目支持时，可用 `mcp__shadcn.get_add_command_for_items` 获取命令，按项目包管理器和任务范围执行。新增后使用可用的 `mcp__shadcn.get_audit_checklist`，并运行项目检查。
+
+### 设计实施前自检
+
+- 是否已确认项目组件库及设计约束，并按任务范围通过专用 MCP 查看候选和组合示例？若检索受阻，是否已说明限制并采用可行的替代方案？
+- 方案能否清晰呈现主要信息、合理使用目标屏幕空间并简化高频操作？是否因本地已有控件而过早限定了布局？
+- 是否已明确可复用的组件、仍需补充的能力，以及状态归属、键盘操作、焦点、主题和运行环境的兼容性？
 
 ## 选择视觉与组织版式
 
