@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ultracave"
+  short_description: "显式开启极简回复，保留关键技术信息、限制条件和安全提示"
+  default_prompt: "请用 $ultracave 精简本次回答，保留关键数字和限制条件。"
+policy:
+  allow_implicit_invocation: false

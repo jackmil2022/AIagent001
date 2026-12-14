@@ -10,4 +10,4 @@ Caveman 风格，剥去语法。使用短语。够用时只用一个词。每个
 
 **不适用：**新手引导、安全评审，以及供其他人阅读的内容。遇到警告和不可逆操作时，Ultracave 会自动改用普通表达。
 
-曾以 3.1.0 技能文本进行一次测量（`evals/snapshots/results.json`：claude-opus-5-5、十条提示、单次运行、仅测输出长度、tiktoken o200k 近似值）：相较普通的 `Answer concisely.` 对照组，输出 token 数中位数减少 35%。这只衡量长度，不代表正确性。参见 [docs/HONEST-NUMBERS.md](../../docs/HONEST-NUMBERS.md)。
+历史记录：3.1.0 版在 claude-opus-5-5 上用十条提示做过一次对比。以 tiktoken o200k 估算，相较 `Answer concisely.` 对照组，输出 token 数中位数减少 35%。当前安装未附原始评测数据；该数字仅描述当时样本的输出长度，不代表本机的速度或正确性提升。

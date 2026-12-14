@@ -1,19 +1,5 @@
-# Step 3: Name
+# Select a unique name
 
-Select a unique name for the new fused skill.
+Use the user's chosen name if valid: descriptive lowercase kebab-case, at most 30 characters, and unused in the destination. Check for case-insensitive collisions, including existing files, directories and links. The name must be a single directory component, never a path.
 
-## Naming Protocol
-
-1. Propose 3 candidate names in `kebab-case` based on the combined capabilities of both source skills.
-2. Ensure each proposed name meets these criteria:
-   - Descriptive of the merged behavior.
-   - Maximum 30 characters in length.
-   - Does not already exist in the skills directory.
-3. Check for collisions by listing the active skills directory:
-   ```bash
-   ls -d <skills-dir>/*/
-   ```
-   Verify that none of the proposed candidates match an existing subdirectory name.
-4. Present the 3 candidates to the user.
-5. Accept either a user selection from the candidates or a custom name provided by the user.
-6. The final selected name becomes the subdirectory name for the fused skill.
+If no name was supplied, recommend a descriptive candidate. Offer alternatives for a conflict or on request; do not require a fixed number. Include the name in the creation preview. The selected directory name and YAML name must agree.

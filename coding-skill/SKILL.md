@@ -1,13 +1,15 @@
 ---
 name: coding-skill
-description: 统一编码工作流。为每个项目落实职责划分、边界保护、可复现交付和实测验收。用于开发方案、调查与调试、最小修复、安全重构、只读代码评审、提交消息、后端与 REST API、Python Web 前后端目录规范、开发与交付、Bun、MCP、Codex 状态栏、OpenAI 或 Claude 或 X 集成、Agent 评测和获授权的并行开发。Skill 文件本身的创建、评审和优化由 skill-creator 或 skill-optimizer 处理。
+description: >-
+  设计、修改、排查或评审代码时，处理项目工程约束、后端接口契约、Python Web 项目结构或外部服务集成。
+  不用于普通问答、纯文案或 Skill 本身的维护。
 ---
 
 # Coding Skill
 
 ## 项目工具入口
 
-需要搜索、读取或修改项目，或执行 Git、构建、测试、运行及数据库操作时，首次工具调用前读取 [项目工具使用](references/tool-use.md)，同一任务复用已加载内容。下列专题流程共用该工具流程。
+遵循项目的工具和权限约束。涉及 IDE 工具选择、项目运行、数据库操作或交付流程时，按需查阅[项目工具使用](references/tool-use.md)，同一任务复用。
 
 ## 工作流入口
 

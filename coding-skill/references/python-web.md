@@ -1,6 +1,6 @@
 # Python 项目结构与实施
 
-用于 Python Web 项目结构设计、实现、跨层改造、目录维护和部署验收。新增、拆分或移动 Python 类时，也按本参考的“一类一文件”规则组织模块。按 [Coding Skill 的工程原则](../SKILL.md#每个项目必须遵循的工程原则)确认客户端、关键用例、接口契约、数据存储和目标环境。API 契约、事务、缓存、限流和重试细节见[后端、API 与运行时](backend.md)。
+用于 Python Web 项目结构设计、实现、跨层改造、目录维护和部署验收。新增、拆分或移动 Python 类时，也按本参考的“一类一文件”规则组织模块。按本次任务核对客户端、关键用例、接口契约、数据存储和目标环境。API 契约、事务、缓存、限流和重试细节见[后端、API 与运行时](backend.md)。
 
 ## Python 类文件规则
 
@@ -200,7 +200,7 @@ Python 后端源码及 Python 测试代码中的每个自有类必须独占一�
 
 | 路径 | 职责与文件示例 |
 | --- | --- |
-| `backend/app/mcp_server/` | `server.py` 处理接入认证、协议请求和响应，把已认证身份传给工具调度器。单独启用 MCP 时，可以通过这一入口提供业务工具。传输和契约细节见 [MCP 服务](integrations.md#mcp-服务)。 |
+| `backend/app/mcp_server/` | `server.py` 处理接入认证、协议请求和响应，把已认证身份传给工具调度器。单独启用 MCP 时，可以通过这一入口提供业务工具。按实际 MCP 服务契约核对传输方式、身份认证、输入和输出。 |
 | `backend/app/agent_harness/` | `runner.py` 组装上下文、管理模型和工具循环，并处理超时、取消和步数预算。`skill_loader.py` 根据任务选择技能并按需加载引用。`providers/model_client.py` 封装模型调用、调用超时和上游错误映射。 |
 | `backend/app/tools/` | `registry.py` 登记稳定的工具名与参数契约。`dispatcher.py` 校验工具参数及调用权限，再调用对应适配器。`user_profile.py` 将 `get_user_profile(user_id)` 转成 `services/users/profile.py` 的用户服务调用，并按工具契约映射授权后的字段。 |
 
@@ -218,7 +218,7 @@ MCP 和 Agent 的 `get_user_profile(user_id)` 与 REST 的 `GET /api/users/1` �
 - 本例的 `user-profile-summary/SKILL.md` 指明何时调用 `get_user_profile`，以及如何根据工具返回的资料生成摘要。`user-profile-summary/references/output-example.md` 用虚构用户名、角色和最近登录时间展示输出格式。仓库根 `AGENTS.md` 则记录开发者与编码 Agent 参与维护时使用的工作约定。
 - Harness 先索引 `name` 和 `description`，命中后读取 `SKILL.md` 正文，需要时再读取引用文件。工具层检查调用工具的权限，领域服务检查访问目标资源的权限。
 - 技能与应用代码一起提交和发布。部署时将根目录 `skills/` 打包到后端镜像或按发布版本只读挂载，由应用配置指定路径。单次运行固定所用技能版本，日志记录运行 ID、技能名、版本和工具执行状态。
-- 改动工具名或参数契约时，在同一个 PR 更新引用它的技能。CI 检查技能元数据、引用路径和工具契约，并用代表性任务验证技能选择与调用结果。评测方法见 [Agent 评测](evaluation-and-orchestration.md#agent-评测)。
+- 改动工具名或参数契约时，在同一个 PR 更新引用它的技能。CI 检查技能元数据、引用路径和工具契约，并用应触发、不应触发和调用失败的代表性场景验证技能选择与调用结果。
 
 ## 后端核心能力
 

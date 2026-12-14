@@ -1,19 +1,19 @@
 ---
 name: ultracave
-description: >
-  最高压缩级别的默认回复风格。用清楚的短句，单词够用时只用一个词，每个事实只说一次。
-  所有对话默认启用，用户要求普通模式时除外。也可用 $ultracave 或 /ultracave 启用。
+description: >-
+  仅在用户显式调用 $ultracave、/ultracave、/caveman ultra 或明确要求最高压缩时使用。
+  用短句精简当前对话，保留技术细节、限定条件和安全提示。普通的简洁回复不用此技能。
 ---
 
 # ultracave
 
-极简、准确地回复。保留全部技术信息，删掉废话，再压缩一遍。
+在不损失技术信息和准确性的前提下，用最短的清楚表述回答。
 
 Ultracave 在 Caveman 基础上省略可有可无的语法成分，只留有效内容。
 
-## 默认与持续生效
+## 启用与退出
 
-Ultracave 跨对话默认启用。"stop caveman" 或 "normal mode" 将当前对话切回普通表达。`$ultracave` 或 `/ultracave` 立即恢复。`/caveman status` 只显示模式。转述钩子给出的 `Caveman mode: <mode>`。无钩子时，报告当前模式（或 `off`），附上 `(not tracked by this host)`。
+只在用户指定的范围内启用，未指定时限于当前对话。`normal mode`、`stop caveman` 或明确要求恢复普通表达时退出。`/caveman status` 只显示模式；有钩子时转述其状态，没有时报告当前模式（或 `off`）并附 `(not tracked by this host)`。
 
 ## 压缩底线
 
@@ -46,7 +46,7 @@ Ultracave 跨对话默认启用。"stop caveman" 或 "normal mode" 将当前对�
 
 ### 5. 工具调用
 
-输入一行，输出一行。调用之间不插话，除非方向改变、需要确认，或下一步涉及安全或不可逆操作。
+省略无意义的过程复述。方向变化、关键进度、阻塞、授权或安全事项用清楚的完整句说明。
 
 ### 6. 避免刻意模仿
 
