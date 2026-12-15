@@ -5,23 +5,30 @@ description: >-
   不用于普通问答、纯文案或 Skill 本身的维护。
 ---
 
-# Coding Skill
+# 代码开发与评审
 
-## 项目工具入口
+先确认目标项目、改动范围、工具和权限。遇到业务规则冲突，先确认适用的规则再继续。
 
-遵循项目的工具和权限约束。涉及 IDE 工具选择、项目运行、数据库操作或交付流程时，按需查阅[项目工具使用](references/tool-use.md)，同一任务复用。
+## 按任务加载参考
 
-## 工作流入口
+只读与当前任务有关的章节。同一任务复用已有结论和检索结果。
 
-| 任务 | 参考 |
+| 要做什么 | 从哪里开始 |
 | --- | --- |
-| REST 契约、服务端架构、数据库、缓存、队列、Bun 与 Node | [后端、API 与运行时](references/backend.md) |
-| Python Web 前后端目录、模块与类文件组织、初始化、文件归属、部署验收 | [Python Web 项目结构与实施](references/python-web.md) |
-| MCP 服务、Codex CLI 状态栏、OpenAI、Claude、X | [集成与产品文档](references/integrations.md) |
+| 选择 IDE 或终端、运行项目、操作数据库、验证改动 | [项目工具使用](references/tool-use.md) |
+| 设计 REST 接口，处理数据库、缓存、队列或选择运行时 | [后端与 API](references/backend.md) · [Bun 与 Node](references/backend.md#bun-与-node) |
+| 新增、拆分、移动 Python 类，或修改已有的多类模块 | [Python 类文件规则](references/python-web.md#python-类文件规则) |
+| 初始化 Python Web 项目、安排文件或验收部署 | [项目结构与实施](references/python-web.md) · [完整目录树与仓库模板](references/python-web-layout.md) |
+| 让 REST、MCP 和 Agent 共用业务服务，维护项目技能 | [MCP 与 Agent 调用链路](references/python-web-agent.md) |
+| 核对 MCP 服务、Codex CLI 状态栏、OpenAI、Claude、X 等产品的用法 | [集成与产品文档](references/integrations.md) |
 
-## 执行顺序
+## 确定 Python Web 文件位置
 
-涉及 Python Web 项目的目录设计、初始化，或新增、拆分、移动 Python 类和模块时，新建前后端分离仓库且未指定其他布局时，采用 [Python Web 默认目录](references/python-web.md#前后端分离项目的默认目录)。维护已有项目时，沿用已落地的路径，目录迁移单独安排。交付前按同一规则核对本次相关路径。
+- **已有项目**沿用仓库约定和实际路径。新增、拆分或移动模块时，先找同类文件。目录迁移单独安排。
+- **新建前后端分离同仓项目**优先采用用户或仓库指定的布局。没有约定时，按[默认目录](references/python-web.md#前后端分离项目的默认目录)使用 `backend/` 和 `frontend/`。
 
+## 交付前核对
 
-涉及性能要求或可能影响延迟、吞吐或稳定性时，按项目或用户目标设定阈值。没有明确目标时，用代表性负载测量基线并报告结果，不自行承诺通用 SLA。涉及并发、重试或后台任务时，检查超时、资源释放、死锁及失败后的状态。业务规则冲突先确认。
+- [ ] **范围与验证**　按项目约定复核改动路径、相关测试和未验证项。
+- [ ] **性能**　有性能要求或可能影响延迟、吞吐、稳定性时，按用户或项目目标设定阈值。目标未定时，用代表性负载测量并报告基线，不自行承诺通用 SLA。
+- [ ] **并发与后台任务**　涉及并发、重试或后台任务时，检查超时、取消、资源释放、死锁和失败后的状态恢复。
