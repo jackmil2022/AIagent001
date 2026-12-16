@@ -42,7 +42,7 @@
 | `tools/registry.py` | 注册稳定的工具名和参数契约。 |
 | `tools/dispatcher.py` | 只将参数符合契约且调用者有权执行的请求分派给对应适配器。 |
 | `tools/users.py` | 把已认证身份和用户 ID 传给用户服务，按工具契约映射获准返回的字段。订单工具同理归 `tools/orders.py`。 |
-| `domain/users/services/profile.py` | 执行与 REST 相同的资源授权规则，通过 `domain/users/repository/queries.py` 查询资料。 |
+| `domain/users/services/profile.py` | 执行与 REST 相同的资源授权规则，通过 `domain/users/repository/user_repository.py` 中的 `UserRepository.get_by_id()` 查询资料。 |
 
 ## 按需增加文件
 
@@ -50,7 +50,7 @@
 - **运行界面**　在 `frontend/src/domain/agent_runs/` 下，`api.ts` 封装请求，`types.ts` 定义类型，`store.ts` 管理共享状态，`composables/` 处理流式响应、重连和取消，`components/` 与 `views/` 分别放置组件和页面。
 - **管理界面**　需要管理 MCP 服务或项目技能时，前端使用 `frontend/src/domain/mcp/` 或 `frontend/src/domain/skills/`，HTTP 管理接口分别放在 `routers/mcp.py`、`routers/skills.py`。
 - **共享契约**　在仓库根目录的 `docs/api/agent-runs.md` 记录启动、查询、取消及状态转换。有跨端共享的流式事件和任务状态时，分别维护 `contracts/agent_events.json` 和 `contracts/task_status.json`，变更时同步更新前后端实现和测试。
-- **持久化**　需要保存运行记录时，在 `domain/agent_runs/` 下创建 `models/`、`schemas/` 和 `repository/`，并添加迁移。运行服务通过 `domain/agent_runs/repository/records.py` 读写记录。
+- **持久化**　需要保存运行记录时，在 `domain/agent_runs/` 下创建 `models/`、`schemas/` 和 `repository/`，并添加迁移。`agent_runs` 表的增删改查都由 `domain/agent_runs/repository/agent_run_repository.py` 中的 `AgentRunRepository` 实现，遵循[一表一个读写映射类](python-web.md#数据库读写映射类)规则。
 - **实体和记录**遵循[类文件规则](python-web.md#python-类文件规则)。`AgentRun` 映射 `agent_runs` 表，`AgentRunRecord` 描述运行 ID、发起者、状态和时间戳。
 
 ## 项目技能的维护

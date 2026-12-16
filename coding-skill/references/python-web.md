@@ -3,6 +3,7 @@
 | 当前任务 | 直接查看 |
 | --- | --- |
 | 新增类、修改多类模块或移动 Python 文件 | [Python 类文件规则](#python-类文件规则) |
+| 新增数据表、实现增删改查或重构仓储 | [数据库读写映射类](#数据库读写映射类) |
 | 设计项目、选择框架或跨层修改 | [请求链路与框架](#请求链路与框架) · [用户查询示例](#用户查询示例) |
 | 初始化项目、新增目录、扩展业务、拆分文件或重构项目 | 先读[目录规范与完整目录树](python-web-layout.md)，再按[项目目录与职责](#项目目录与职责)确定文件归属。 |
 | 将架构约定写入项目 | [仓库目录约定](#仓库目录约定) · [仓库规范模板](python-web-layout.md#仓库规范模板) |
@@ -15,11 +16,27 @@
 
 | 情况 | 处理方式 |
 | --- | --- |
-| 适用范围 | 项目自有的 Python 后端代码，包括 ORM 实体、Pydantic 或 Schema 模型、数据类、枚举、异常和服务类。 |
+| 适用范围 | 项目自有的 Python 后端代码，包括 ORM 实体、Repository 读写映射类、Pydantic 或 Schema 模型、数据类、枚举、异常和服务类。 |
 | 新增或移动类 | 按业务领域和职责选择包。文件名使用类名的 `snake_case`，例如 ORM 实体 `AgentRun` 放在 `backend/app/domain/agent_runs/models/agent_run.py`。 |
 | 修改旧的多类模块 | 拆出该模块内的**全部项目自有类**，同步更新导入和引用。只处理本次涉及的模块。 |
 | 不适用范围 | Vue 和 TypeScript 类不受此规则限制。第三方及生成代码不手工改写。 |
 | 允许例外 | 只有用户或项目规范明确允许时才可例外，并记录在根 `AGENTS.md`。 |
+
+## 数据库读写映射类
+
+**每张应用管理的表只对应一个读写映射类（Repository），每个读写映射类独占一个 `.py` 文件。** 同一张表的新增、删除、修改、查询都作为这个类的方法实现。禁止按读写方向或操作类型拆成多个类、文件或独立函数，也禁止用一个类承担多张表各自的增删改查。
+
+以 `users` 表为例，以下三个类职责独立，路径相对于 `backend/app/domain/users/`。
+
+| 职责 | 类名 | 唯一文件 |
+| --- | --- | --- |
+| 映射数据库表结构 | `User` | `models/user.py` |
+| 定义内部持久化记录 | `UserRecord` | `schemas/user_record.py` |
+| 集中实现用户表的全部读写 | `UserRepository` | `repository/user_repository.py` |
+
+- **命名**　以 ORM 实体名加 `Repository` 命名读写映射类，文件名使用类名的 `snake_case`。每个仓储文件只定义对应的一个类。
+- **扩展和重构**　先按表查找已有仓储。新增查询、分页、批量更新等方法都归入该类。重构既有读写分离的实现时，合并同表方法并同步更新调用方和测试。只实现业务需要的方法，不生成占位操作。
+- **多表业务**　例如 `orders` 和 `order_items` 分别由 `OrderRepository` 和 `OrderItemRepository` 负责。订单服务在同一事务中协调两个仓储，统一提交或回滚。关联查询可以联表或批量读取，避免逐行查询。
 
 ## 请求链路与框架
 
@@ -60,14 +77,14 @@
 | `config.py`、`session.py` | 前者校验配置，密钥由环境提供。后者管理连接池和会话工厂，按请求或任务创建并释放会话。 |
 | `routers/` | 定义 HTTP 路由和请求、响应契约，检查输入与入口权限，调用领域服务。 |
 | `domain/<领域>/services/` | 执行业务规则、资源授权和用例编排，决定事务提交与回滚。 |
-| `domain/<领域>/repository/` | 封装本领域的数据库读写，使用服务指定的事务，不自行提交。 |
+| `domain/<领域>/repository/` | 每张表的增删改查集中在一个独立文件中的一个 Repository 类。仓储参与服务指定的事务，不自行提交。 |
 | `domain/<领域>/models/` | ORM 实体定义表、列、约束和关系。 |
 | `domain/<领域>/schemas/` | 定义服务与仓储交换的内部持久化记录。对外字段由服务授权和接口契约决定。 |
 | `middleware/`、`integrations/`、`tasks/` | 分别处理 HTTP 公共逻辑、第三方服务适配和后台任务入口。任务复用领域服务。 |
 | `utils/` | 仅放通用辅助函数。资料可见性、状态转换等业务规则留在领域服务中。 |
 
 - **跨领域协作**　调用目标领域公开的服务，禁止直接操作其他领域的仓储或 ORM 实体，避免循环依赖。
-- **使用数据库时**　每张应用管理的表对应一个 ORM 实体类和一个内部持久化 Schema 类，分别独占本领域的文件。例如 `domain/users/models/user.py` 和 `domain/users/schemas/user_record.py`。迁移归 `backend/migrations/`，版本格式遵循项目迁移工具的约定。
+- **使用数据库时**　按[数据库读写映射类](#数据库读写映射类)分别定义 ORM 实体、内部持久化 Schema 和仓储类。迁移归 `backend/migrations/`，版本格式遵循项目迁移工具的约定。
 - **启用 Agent 或 MCP 时**　`agent_harness/` 和 `mcp/` 通过 `tools/` 调用本地领域服务。外部工具由 MCP 客户端接入。详见[工具调用与项目技能](python-web-agent.md)。
 
 ### 前端领域与共享代码
@@ -100,7 +117,7 @@
 | --- | --- |
 | 1. 发起请求 | 用户在 `UserTable.vue` 选中记录。`domain/users/views/UserList.vue` 调用 `domain/users/api.ts` 查询详情。 |
 | 2. 路由与授权 | `routers/users.py` 把已认证身份和有效的用户 ID 传给 `domain/users/services/profile.py`。用户服务决定资料访问范围。 |
-| 3. 读取记录 | `domain/users/repository/queries.py` 用 `User` 查询 `users` 表，以 `UserRecord` 将记录返回给服务。 |
+| 3. 读取记录 | 用户服务调用 `domain/users/repository/user_repository.py` 中的 `UserRepository.get_by_id()`。该方法用 `User` 查询 `users` 表，向服务返回 `UserRecord`。 |
 | 4. 返回结果 | 服务仅提供授权字段。路由按 HTTP 契约返回 `username`、`role`、`last_login` 等字段。 |
 | 5. 展示结果 | 页面显示名称和角色，用 `utils/formatDate.ts` 格式化登录时间。用户不存在或无权访问时，按接口契约显示相应提示。 |
 

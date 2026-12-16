@@ -8,6 +8,7 @@
 | --- | --- |
 | 初始化项目、搭建脚手架 | 确定应用根目录和首个用例。按树创建能运行、能验证该用例的最小分支。前后端同仓共用一个项目根目录。 |
 | 新增目录、页面、接口、工具或业务模块 | 先定位所属领域，只复用符合本树的路径。已有布局不符时，新增代码按目标路径归位，旧代码仅迁移本次任务涉及的部分。 |
+| 新增数据表、扩展增删改查或重构仓储 | 遵循[数据库读写映射类](python-web.md#数据库读写映射类)规则。每张表只对应一个 Repository 类，读写方法全部放在这个类中，每个类独占一个文件。 |
 | 拆分、移动、重命名文件或重构项目 | 先列出旧路径、目标路径和调用方，按树迁移本次范围内的代码。同步修改导入、路由注册、依赖注入、测试、构建引用与文档，避免同一职责长期存在两套实现。 |
 | 验收 | 对照目录树检查文件归属、跨领域引用和旧路径残留。验证受影响的功能、公开契约和构建产物，保留项目要求的全量测试和强制检查。 |
 
@@ -38,8 +39,7 @@ project/                                      # 项目根目录
 │   │   │   │   ├── schemas/                  # 用户持久化数据结构
 │   │   │   │   │   └── user_record.py        # 用户记录 UserRecord
 │   │   │   │   ├── repository/               # 用户数据访问
-│   │   │   │   │   ├── queries.py            # 查询用户记录
-│   │   │   │   │   └── mutations.py          # 新增、修改和删除用户记录
+│   │   │   │   │   └── user_repository.py    # UserRepository 负责 users 表的增删改查
 │   │   │   │   └── services/                 # 用户业务规则、授权和事务
 │   │   │   │       ├── login.py              # 用户登录
 │   │   │   │       ├── register.py           # 用户注册
@@ -48,16 +48,20 @@ project/                                      # 项目根目录
 │   │   │   │   ├── models/                   # 订单数据库实体
 │   │   │   │   ├── schemas/                  # 订单持久化数据结构
 │   │   │   │   ├── repository/               # 订单数据访问
+│   │   │   │   │   ├── order_repository.py   # OrderRepository 负责 orders 表的增删改查
+│   │   │   │   │   └── order_item_repository.py# OrderItemRepository 负责 order_items 表的增删改查
 │   │   │   │   └── services/                 # 订单创建、查询和取消
 │   │   │   ├── agents/                       # Agent 管理领域
 │   │   │   │   ├── models/                   # Agent 配置实体
 │   │   │   │   ├── schemas/                  # Agent 配置记录
 │   │   │   │   ├── repository/               # 读写 Agent 配置
+│   │   │   │   │   └── agent_repository.py   # AgentRepository 负责 agents 表的增删改查
 │   │   │   │   └── services/                 # 创建、配置 Agent 及管理权限
 │   │   │   └── agent_runs/                   # Agent 任务领域
 │   │   │       ├── models/                   # 任务运行记录实体
 │   │   │       ├── schemas/                  # 任务运行数据结构
 │   │   │       ├── repository/               # 读写任务状态和执行结果
+│   │   │       │   └── agent_run_repository.py# AgentRunRepository 负责 agent_runs 表的增删改查
 │   │   │       └── services/                 # 任务启动、查询、取消及状态管理
 │   │   ├── agent_harness/                    # Agent 运行框架
 │   │   │   ├── runner.py                     # 执行模型与工具循环，控制超时、取消和步数
@@ -198,7 +202,8 @@ project/                                      # 项目根目录
 | --- | --- |
 | 订单列表页面和请求 | `frontend/src/domain/orders/views/OrderList.vue` 调用 `frontend/src/domain/orders/api.ts`，复用 `frontend/src/api/client.ts`。 |
 | 接口与权限 | `backend/app/routers/orders.py` 校验输入并调用 `backend/app/domain/orders/services/query.py`。服务决定可见范围。 |
-| 读取订单 | `backend/app/domain/orders/repository/queries.py` 使用本领域的 `models/` 和 `schemas/`。需要用户资格时，由订单服务调用用户领域公开的服务。 |
+| 读取订单 | `backend/app/domain/orders/repository/order_repository.py` 中的 `OrderRepository` 负责订单表的查询和写入。需要用户资格时，由订单服务调用用户领域公开的服务。 |
+| 保存订单和明细 | 订单服务在同一事务内调用 `OrderRepository` 和 `OrderItemRepository`。后者独占 `backend/app/domain/orders/repository/order_item_repository.py`，负责订单明细表的全部读写。 |
 | 扩展为工具 | 需要提供工具时，在 `backend/app/tools/orders.py` 适配同一个查询服务，并注册工具。无需复制查询与授权逻辑。 |
 
 详见[后端与前端职责](python-web.md#项目目录与职责)、[Python 类文件规则](python-web.md#python-类文件规则)和[Agent、MCP 与项目技能](python-web-agent.md)。
@@ -216,14 +221,16 @@ project/                                      # 项目根目录
 
 - 项目自有的每个 Python 后端类独占一个 `.py` 文件，文件名使用类名的 `snake_case`。
 - 每个文件最多声明一个类，禁止嵌套类。`__init__.py` 可重导出类，不定义类。
-- 适用于 ORM 实体、Pydantic 或 Schema 模型、数据类、枚举、异常和服务类。Vue 和 TypeScript 类不适用。第三方及生成代码不手工改写。
+- 适用于 ORM 实体、Repository 读写映射类、Pydantic 或 Schema 模型、数据类、枚举、异常和服务类。Vue 和 TypeScript 类不适用。第三方及生成代码不手工改写。
 - 修改旧的多类文件时，拆出其中全部项目自有类，同步更新导入和引用。例外须由用户或项目规范明确允许，并记录在本节。
 
 ### 后端与数据访问
 
 - `backend/main.py` 组装应用，`backend/app/config.py` 加载配置，`backend/app/routers/` 定义 HTTP 路由和请求、响应契约。
 - 业务放在 `backend/app/domain/<领域>/`。其中 `services/` 负责业务规则、资源授权、用例编排和事务边界，`repository/` 封装本领域的数据库读写。跨领域调用公开服务。
-- 每张应用管理的表对应一个 ORM 实体类和一个内部持久化 Schema 类，分别独占本领域 `models/` 和 `schemas/` 下的文件。`backend/app/session.py` 管理连接池和会话，迁移放在 `backend/migrations/`。
+- 每张应用管理的表分别对应一个 ORM 实体类、一个内部持久化 Schema 类和一个读写映射类，分别独占本领域 `models/`、`schemas/`、`repository/` 下的文件。
+- **一表一个 Repository，一类一个文件。** 同表增删改查全部写成该类的方法，禁止拆分读写类或混用多张表的仓储。例如 `users` 表的读写方法全部归 `backend/app/domain/users/repository/user_repository.py` 中的 `UserRepository`。
+- `backend/app/session.py` 管理连接池和会话。涉及多张表时，服务层协调各表仓储并统一管理事务。迁移放在 `backend/migrations/`。
 - 后端测试放在 `backend/tests/`，按领域或入口组织。
 
 ### 前端
