@@ -53,7 +53,7 @@
 - **配置与运行**　`routers/agents.py` 和 `domain/agents/` 管理 Agent 配置及权限，`routers/agent_runs.py` 和 `domain/agent_runs/` 管理每次运行。对应的前端目录分别为 `frontend/src/domain/agents/` 和 `frontend/src/domain/agent_runs/`。
 - **运行界面**　在 `frontend/src/domain/agent_runs/` 下，`routes.ts` 定义[页面路由](python-web.md#前端页面路由)，`api.ts` 封装请求，`types.ts` 定义类型，`store.ts` 管理共享状态，`composables/` 处理流式响应、重连和取消，`components/` 与 `views/` 分别放置组件和页面。
 - **管理界面**　需要管理 MCP 服务或项目技能时，前端使用 `frontend/src/domain/mcp/` 或 `frontend/src/domain/skills/`，HTTP 管理接口分别放在 `routers/mcp.py`、`routers/skills.py`。
-- **共享契约**　在仓库根目录的 `docs/api/agent-runs.md` 记录启动、查询、取消及状态转换。有跨端共享的流式事件和任务状态时，分别维护 `contracts/agent_events.json` 和 `contracts/task_status.json`，变更时同步更新前后端实现和测试。
+- **共享契约**　在仓库根目录的 `docs/api/agent-runs.md` 记录启动、查询、取消及状态转换。有跨端共享的流式事件和任务状态时，分别维护 `contracts/agent_events.json` 和 `contracts/task_status.json`，变更时同步更新前后端实现。
 - **运行记录**　在 `domain/agent_runs/` 下遵循[领域四层与类文件](python-web.md#领域四层与类文件)规则。`models/agent_run.py` 中的 `AgentRun` 定义前端可见字段，`schemas/agent_run_record.py` 中的 `AgentRunRecord` 映射 `agent_runs` 表结构。
 - **运行服务与读写**　`domain/agent_runs/services/agent_run_service.py` 中的 `AgentRunService` 处理启动、查询、取消和状态转换。它通过 `domain/agent_runs/repository/agent_run_repository.py` 中的 `AgentRunRepository` 完成该表全部增删改查。四个类各自独占一个文件，表结构变更同步添加迁移。
 

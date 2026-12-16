@@ -5,7 +5,7 @@
 | 新增类、修改多类模块或移动 Python 文件 | [Python 类文件规则](#python-类文件规则) |
 | 新增数据表、定义响应实体、实现增删改查或重构业务逻辑 | [领域四层与类文件](#领域四层与类文件) · [数据库读写映射类](#数据库读写映射类) · [业务逻辑处理层](#业务逻辑处理层) |
 | 设计项目、选择框架或跨层修改 | [请求链路与框架](#请求链路与框架) · [前后端交互流程](#前后端交互流程) |
-| 新建页面、配置路由、修改导航守卫或联调详情页 | [前端页面路由](#前端页面路由) · [用户查询示例](#用户查询示例) · [路由验收](#路由验收) |
+| 新建页面、配置路由、修改导航守卫或对接详情接口 | [前端页面路由](#前端页面路由) · [用户查询示例](#用户查询示例) |
 | 设计全局异常处理、统一错误码或排查请求失败 | [统一错误响应](python-web-errors.md#统一错误响应) · [错误分类与展示](python-web-errors.md#错误分类与展示) · [用户查询失败示例](python-web-errors.md#用户查询失败示例) |
 | 初始化项目、新增目录、扩展业务、拆分文件或重构项目 | 先读[目录规范与完整目录树](python-web-layout.md)，再按[项目目录与职责](#项目目录与职责)确定文件归属。 |
 | 将架构约定写入项目 | [仓库目录约定](#仓库目录约定) · [仓库规范模板](python-web-layout.md#仓库规范模板) |
@@ -43,7 +43,7 @@
 
 **一张表只有一个 Repository 类。** 新增、删除、修改、查询都是这个类的方法。以 `UserRepository` 为例，`create()`、`delete()`、`update()`、`get_by_id()` 以及分页和批量读写全部放在同一个类中。只实现实际需要的方法，不生成占位操作。
 
-同表 SQL 不得按读写方向或操作类型拆成多个类、文件或独立函数。重构时合并同表读写方法，同步更新调用方和测试。关联查询可联表或批量读取，避免逐行查询。
+同表 SQL 不得按读写方向或操作类型拆成多个类、文件或独立函数。重构时合并同表读写方法，同步更新调用方。关联查询可联表或批量读取，避免逐行查询。
 
 ### 业务逻辑处理层
 
@@ -78,7 +78,7 @@
 | --- | --- |
 | `README.md`、`AGENTS.md` | 前者说明安装、启动和使用方式，后者记录开发约定、实际路径和例外。 |
 | `docs/architecture.md`、`docs/api/` | 记录模块职责、依赖方向和接口语义。已有生成式文档时，链接接口并补充业务规则。 |
-| `contracts/` | 存放两端都要读取或验证的错误码、任务状态和流式事件定义。变更时同步检查生产方和消费方。 |
+| `contracts/` | 存放前后端共享的错误码、任务状态和流式事件定义。 |
 | `skills/` | 存放随应用发布、由运行框架加载的[项目技能](python-web-agent.md#项目技能的维护)。 |
 | `docker-compose.yml` | 使用 Compose 时定义多服务编排、构建上下文、网络与就绪条件。 |
 
@@ -99,7 +99,7 @@
 | `utils/` | 仅放通用辅助函数。资料可见性、状态转换等业务规则留在领域服务中。 |
 
 - **跨领域协作**　调用目标领域公开的服务，禁止直接操作其他领域的仓储或 ORM 实体，避免循环依赖。
-- **使用数据库时**　按[领域四层与类文件](#领域四层与类文件)逐表检查类与文件的对应关系。迁移归 `backend/migrations/`，版本格式遵循项目迁移工具的约定。
+- **使用数据库时**　按[领域四层与类文件](#领域四层与类文件)逐表组织代码。迁移归 `backend/migrations/`，版本格式遵循项目迁移工具的约定。
 - **启用 Agent 或 MCP 时**　`agent_harness/` 和 `mcp/` 通过 `tools/` 调用本地领域服务。外部工具由 MCP 客户端接入。详见[工具调用与项目技能](python-web-agent.md)。
 
 ### 前端领域与共享代码
@@ -108,7 +108,7 @@
 
 | 位置 | 职责 |
 | --- | --- |
-| `router/index.ts`、`router/guards.ts` | 前者创建路由实例、汇总各领域路由并注册全局守卫，后者定义登录检查和访问提示。 |
+| `router/index.ts`、`router/guards.ts` | 前者创建路由实例、汇总各领域路由并注册全局守卫，后者处理登录跳转和访问提示。 |
 | `layouts/MainLayout.vue` | 放置侧边栏、顶部导航和子路由出口。切换同一布局下的页面时保留公共导航。 |
 | `domain/<领域>/routes.ts` | 在本领域集中维护[页面路由](#前端页面路由)，定义路径、参数、路由名和对应的页面组件。 |
 | `domain/<领域>/views/`、`domain/<领域>/components/` | 领域内的页面组织交互，专用组件接收数据并发出事件。例如 `domain/users/views/UserList.vue` 使用 `domain/users/components/UserTable.vue`。 |
@@ -119,12 +119,12 @@
 | `components/`、`composables/`、`stores/` | 只放跨领域复用的组件、交互逻辑和全局状态。 |
 | `utils/`、`assets/`、`styles/` | 分别存放通用辅助逻辑、静态资源和全局样式。 |
 
-`frontend/package.json` 声明依赖和执行脚本，`frontend/tsconfig.json` 配置类型检查，`frontend/vite.config.ts` 配置开发服务器与构建。
+`frontend/package.json` 声明依赖和执行脚本，`frontend/tsconfig.json` 配置 TypeScript 编译选项，`frontend/vite.config.ts` 配置开发服务器与构建。
 
 ### 仓库目录约定
 
 - 实际目录、职责和例外写入根 `AGENTS.md` 或其引用的 `docs/architecture.md`。可采用[仓库规范模板](python-web-layout.md#仓库规范模板)。
-- 目录重构时，按[执行步骤](python-web-layout.md#如何应用目录规范)迁移受影响的实现与引用，保持调用方契约。后端验证领域和入口测试，前端验证相关单元测试、类型检查和构建，跨端变更还需验证接口与关键流程。
+- 目录重构时，按[执行步骤](python-web-layout.md#如何应用目录规范)迁移受影响的实现与引用，保持调用方契约。
 - 项目结构方案包含目录树、主要目录的代表性文件、调用关系、实际请求示例和本地启动方式。
 
 ## 前端页面路由
@@ -143,6 +143,8 @@
 | `/users/:id` | `/users/1001` | `domain/users/views/UserDetail.vue` | 根据 ID 查询并展示用户资料。 |
 | `/users/:id/edit` | `/users/1001/edit` | `domain/users/views/UserEdit.vue` | 加载可编辑字段，通过本领域 `api.ts` 提交修改。 |
 
+详情页根据地址中的 ID 加载数据，支持直接打开和刷新。从 `/users/1001` 切换到 `/users/1002` 时，按新 ID 重新取数，取消旧请求或忽略过期响应。使用浏览器历史模式的单页应用仅将页面地址回退到应用入口，接口和静态资源按各自路径处理。
+
 ## 前后端交互流程
 
 **页面地址决定显示哪个页面，HTTP 方法和接口路径决定后端执行哪个操作。** 例如，浏览器打开 `/users/1001`，详情页随后发起 `GET /api/users/1001`。前端路径从 `frontend/src/` 开始，后端路径从 `backend/app/` 开始。已有接口沿用项目契约，使用 GraphQL 时按对应操作映射相同职责。
@@ -154,19 +156,12 @@
 | 1. 选择用户 | 在 `/users` 页面点击“查看详情”，`domain/users/components/UserTable.vue` 发出携带 ID 的事件，`domain/users/views/UserList.vue` 发起到 `/users/1001` 的导航。 |
 | 2. 打开详情 | 路由器匹配 `domain/users/routes.ts` 中的 `/users/:id`。守卫放行后，公共布局显示 `domain/users/views/UserDetail.vue`。直接打开详情地址时从这一步开始。 |
 | 3. 请求数据 | 详情页从 `route.params.id` 读取 `1001`，调用 `domain/users/api.ts`。该模块通过 `api/client.ts` 发送 `GET /api/users/1001`，页面显示加载状态。 |
-| 4. 校验与授权 | `routers/users.py` 校验请求参数和入口权限，把已认证身份及用户 ID 传给 `domain/users/services/user_service.py` 中的 `UserService.get_profile()`，由服务检查资源权限。 |
+| 4. 校验与授权 | `routers/users.py` 校验请求参数和入口权限，把已认证身份及用户 ID 传给 `domain/users/services/user_service.py` 中的 `UserService.get_profile()`，由服务决定资源访问范围。 |
 | 5. 读取记录 | 服务调用 `domain/users/repository/user_repository.py` 中的 `UserRepository.get_by_id()`，查询 `users` 表，取得 `domain/users/schemas/user_record.py` 定义的 `UserRecord`。 |
 | 6. 返回响应 | `UserService` 按权限选取 `username`、`role`、`last_login` 等字段，组装 `domain/users/models/user.py` 定义的 `User`。后端路由按契约返回 JSON。 |
 | 7. 更新页面 | `api/client.ts` 解析响应，`domain/users/api.ts` 将结果交给 `UserDetail.vue`。页面结束加载并显示当前用户资料。 |
 
 **失败时**　若第 5 步未查到用户，服务抛出业务异常，HTTP 入口返回 `404` 和 `USER_NOT_FOUND`。前端只在详情页展示一次错误。完整的前后端交互见[用户查询失败示例](python-web-errors.md#用户查询失败示例)。
-
-### 路由验收
-
-- **跳转、直达与刷新**　从列表进入详情、复制详情地址直接打开、刷新和浏览器返回都应显示正确页面。详情页只凭地址和当前身份即可重新加载。使用浏览器历史模式的单页应用须让页面地址回退到应用入口，避免将接口或静态资源请求也回退到 HTML。
-- **参数变化与请求竞态**　从 `/users/1001` 切换到 `/users/1002` 时，即使复用同一组件也要按新 ID 重新取数。取消旧请求或忽略过期响应，避免旧数据覆盖当前页面。
-- **权限与异常**　检查未登录跳转、无权访问、记录不存在和请求失败。避免守卫反复重定向，失败时清除旧用户资料并结束加载。验证直接调用后端接口仍会执行授权。
-- **新增与重构**　核对路由名和路径冲突、布局出口、菜单链接、参数和接口契约。更新受影响的测试并执行项目规定的类型检查、构建和关键导航流程。
 
 ## 后端核心能力
 
@@ -175,7 +170,7 @@
 ### 接口与权限
 
 - **HTTP 契约**　沿用现有调用方契约，用 OpenAPI 或项目文档描述请求、响应和错误。按操作区分成功与失败状态，例如 `200`、`201`、`400`、`401`、`403`、`404`。
-- **输入与异常**　在 HTTP 边界声明输入约束，可用 FastAPI 的 Pydantic 模型或 Flask 项目中的 Marshmallow。按[全局异常处理规范](python-web-errors.md)映射校验错误、业务异常和未知异常，按[验收场景](python-web-errors.md#异常处理验收)验证错误响应和恢复行为。
+- **输入与异常**　在 HTTP 边界声明输入约束，可用 FastAPI 的 Pydantic 模型或 Flask 项目中的 Marshmallow。按[全局异常处理规范](python-web-errors.md)映射校验错误、业务异常和未知异常。
 - **认证与授权**　按契约选择会话、JWT 或外部身份提供方。按需用 OAuth 2.0 管理委托授权、RBAC 表达角色规则。注册时使用适合密码存储的哈希方案。
 - **数据保护**　数据库查询使用参数绑定，输出按上下文转义。Cookie 会话按需启用 CSRF 防护，敏感数据通过 HTTPS 传输。
 
