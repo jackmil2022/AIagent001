@@ -6,7 +6,7 @@
 
 ## 入口与职责
 
-以用户资料摘要为例，REST 的 `GET /api/users/1` 和工具 `get_user_profile(user_id)` 共用 `domain/users/services/profile.py`。
+以用户资料摘要为例，REST 的 `GET /api/users/1` 和工具 `get_user_profile(user_id)` 共用 `domain/users/services/user_service.py` 中的 `UserService.get_profile()`。
 
 | 入口 | 调用顺序 |
 | --- | --- |
@@ -28,7 +28,7 @@
 ### Agent 调用
 
 1. **发起任务**　运行页面通过 `frontend/src/domain/agent_runs/api.ts` 发送 `POST /api/agent-runs`。
-2. **分配运行 ID**　`routers/agent_runs.py` 将请求交给 `domain/agent_runs/services/lifecycle.py`，运行服务仅为有权限的调用者创建任务并分配运行 ID。
+2. **分配运行 ID**　`routers/agent_runs.py` 将请求交给 `domain/agent_runs/services/agent_run_service.py` 中的 `AgentRunService`，仅为有权限的调用者创建任务并分配运行 ID。
 3. **加载上下文**　`agent_harness/runner.py` 持有后端传入的已认证身份。在 `agent_harness/` 内，`context.py` 组织运行上下文，`memory.py` 按需读取记忆，`skill_loader.py` 选择并加载 `user-profile-summary`，`prompt.py` 组装提示词。
 4. **运行模型**　按实际模型选用 `agent_harness/providers/openai_client.py` 或 `agent_harness/providers/anthropic_client.py` 等适配器，处理模型调用、超时和上游错误。`runner.py` 将模型提出的工具调用交给同进程的[调度器](#共用执行)，再把结果返回给模型。
 5. **跟踪进度**　页面通过运行 ID 查询状态和结果，或按契约请求取消。运行服务限制调用者只能访问获准的运行记录。前端展示状态并发出取消请求，取消结果以服务端确认的运行状态为准。
@@ -42,7 +42,7 @@
 | `tools/registry.py` | 注册稳定的工具名和参数契约。 |
 | `tools/dispatcher.py` | 只将参数符合契约且调用者有权执行的请求分派给对应适配器。 |
 | `tools/users.py` | 把已认证身份和用户 ID 传给用户服务，按工具契约映射获准返回的字段。订单工具同理归 `tools/orders.py`。 |
-| `domain/users/services/profile.py` | 执行与 REST 相同的资源授权规则，通过 `domain/users/repository/user_repository.py` 中的 `UserRepository.get_by_id()` 查询资料。 |
+| `domain/users/services/user_service.py` | `UserService` 执行与 REST 相同的资源授权规则，通过 `domain/users/repository/user_repository.py` 中的 `UserRepository.get_by_id()` 查询资料。 |
 
 ## 按需增加文件
 
@@ -50,8 +50,8 @@
 - **运行界面**　在 `frontend/src/domain/agent_runs/` 下，`api.ts` 封装请求，`types.ts` 定义类型，`store.ts` 管理共享状态，`composables/` 处理流式响应、重连和取消，`components/` 与 `views/` 分别放置组件和页面。
 - **管理界面**　需要管理 MCP 服务或项目技能时，前端使用 `frontend/src/domain/mcp/` 或 `frontend/src/domain/skills/`，HTTP 管理接口分别放在 `routers/mcp.py`、`routers/skills.py`。
 - **共享契约**　在仓库根目录的 `docs/api/agent-runs.md` 记录启动、查询、取消及状态转换。有跨端共享的流式事件和任务状态时，分别维护 `contracts/agent_events.json` 和 `contracts/task_status.json`，变更时同步更新前后端实现和测试。
-- **持久化**　需要保存运行记录时，在 `domain/agent_runs/` 下创建 `models/`、`schemas/` 和 `repository/`，并添加迁移。`agent_runs` 表的增删改查都由 `domain/agent_runs/repository/agent_run_repository.py` 中的 `AgentRunRepository` 实现，遵循[一表一个读写映射类](python-web.md#数据库读写映射类)规则。
-- **实体和记录**遵循[类文件规则](python-web.md#python-类文件规则)。`AgentRun` 映射 `agent_runs` 表，`AgentRunRecord` 描述运行 ID、发起者、状态和时间戳。
+- **运行记录**　在 `domain/agent_runs/` 下遵循[领域四层与类文件](python-web.md#领域四层与类文件)规则。`models/agent_run.py` 中的 `AgentRun` 定义前端可见字段，`schemas/agent_run_record.py` 中的 `AgentRunRecord` 映射 `agent_runs` 表结构。
+- **运行服务与读写**　`domain/agent_runs/services/agent_run_service.py` 中的 `AgentRunService` 处理启动、查询、取消和状态转换。它通过 `domain/agent_runs/repository/agent_run_repository.py` 中的 `AgentRunRepository` 完成该表全部增删改查。四个类各自独占一个文件，表结构变更同步添加迁移。
 
 ## 项目技能的维护
 

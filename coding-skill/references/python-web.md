@@ -3,7 +3,7 @@
 | 当前任务 | 直接查看 |
 | --- | --- |
 | 新增类、修改多类模块或移动 Python 文件 | [Python 类文件规则](#python-类文件规则) |
-| 新增数据表、实现增删改查或重构仓储 | [数据库读写映射类](#数据库读写映射类) |
+| 新增数据表、定义响应实体、实现增删改查或重构业务逻辑 | [领域四层与类文件](#领域四层与类文件) · [数据库读写映射类](#数据库读写映射类) · [业务逻辑处理层](#业务逻辑处理层) |
 | 设计项目、选择框架或跨层修改 | [请求链路与框架](#请求链路与框架) · [用户查询示例](#用户查询示例) |
 | 初始化项目、新增目录、扩展业务、拆分文件或重构项目 | 先读[目录规范与完整目录树](python-web-layout.md)，再按[项目目录与职责](#项目目录与职责)确定文件归属。 |
 | 将架构约定写入项目 | [仓库目录约定](#仓库目录约定) · [仓库规范模板](python-web-layout.md#仓库规范模板) |
@@ -16,27 +16,39 @@
 
 | 情况 | 处理方式 |
 | --- | --- |
-| 适用范围 | 项目自有的 Python 后端代码，包括 ORM 实体、Repository 读写映射类、Pydantic 或 Schema 模型、数据类、枚举、异常和服务类。 |
-| 新增或移动类 | 按业务领域和职责选择包。文件名使用类名的 `snake_case`，例如 ORM 实体 `AgentRun` 放在 `backend/app/domain/agent_runs/models/agent_run.py`。 |
+| 适用范围 | 项目自有的 Python 后端代码，包括响应实体、表结构映射类、读写映射类、业务服务类、数据类、枚举和异常。 |
+| 新增或移动类 | 按业务领域和职责选择包。文件名使用类名的 `snake_case`，例如业务服务类 `AgentRunService` 放在 `backend/app/domain/agent_runs/services/agent_run_service.py`。 |
 | 修改旧的多类模块 | 拆出该模块内的**全部项目自有类**，同步更新导入和引用。只处理本次涉及的模块。 |
 | 不适用范围 | Vue 和 TypeScript 类不受此规则限制。第三方及生成代码不手工改写。 |
 | 允许例外 | 只有用户或项目规范明确允许时才可例外，并记录在根 `AGENTS.md`。 |
 
-## 数据库读写映射类
+## 领域四层与类文件
 
-**每张应用管理的表只对应一个读写映射类（Repository），每个读写映射类独占一个 `.py` 文件。** 同一张表的新增、删除、修改、查询都作为这个类的方法实现。禁止按读写方向或操作类型拆成多个类、文件或独立函数，也禁止用一个类承担多张表各自的增删改查。
+**一张业务表在 `models/`、`schemas/`、`repository/`、`services/` 各对应一个类。四个类分别放在四个文件中，每个文件只定义一个类。** 同一领域有多张表时，按表分别组织。新增方法前先查找本层已有的类，不按操作重复建类或拆文件。
 
-以 `users` 表为例，以下三个类职责独立，路径相对于 `backend/app/domain/users/`。
+以 `users` 表为例，以下路径相对于 `backend/app/domain/users/`。
 
-| 职责 | 类名 | 唯一文件 |
-| --- | --- | --- |
-| 映射数据库表结构 | `User` | `models/user.py` |
-| 定义内部持久化记录 | `UserRecord` | `schemas/user_record.py` |
-| 集中实现用户表的全部读写 | `UserRepository` | `repository/user_repository.py` |
+| 层 | 文件 | 类名 | 职责 |
+| --- | --- | --- | --- |
+| 前端响应实体 | `models/user.py` | `User` | 定义返回前端的字段及类型，只包含接口允许展示的数据。 |
+| 持久化表结构 | `schemas/user_record.py` | `UserRecord` | 对应 `users` 表的列、类型、主键和约束。使用 ORM 时由该类映射表结构。 |
+| 数据库读写 | `repository/user_repository.py` | `UserRepository` | 集中实现 `users` 表的增删改查，封装参数化 SQL 或 ORM 操作。 |
+| 业务逻辑处理 | `services/user_service.py` | `UserService` | 处理注册、登录、资料查询和修改，负责业务校验、资源授权及事务。 |
 
-- **命名**　以 ORM 实体名加 `Repository` 命名读写映射类，文件名使用类名的 `snake_case`。每个仓储文件只定义对应的一个类。
-- **扩展和重构**　先按表查找已有仓储。新增查询、分页、批量更新等方法都归入该类。重构既有读写分离的实现时，合并同表方法并同步更新调用方和测试。只实现业务需要的方法，不生成占位操作。
-- **多表业务**　例如 `orders` 和 `order_items` 分别由 `OrderRepository` 和 `OrderItemRepository` 负责。订单服务在同一事务中协调两个仓储，统一提交或回滚。关联查询可以联表或批量读取，避免逐行查询。
+类名以单数业务名为基础，依次使用 `User`、`UserRecord`、`UserRepository`、`UserService` 这样的命名。文件名取类名的 `snake_case`。服务按权限提取返回字段，组装响应实体，禁止直接将数据库记录序列化给前端。
+
+### 数据库读写映射类
+
+**一张表只有一个 Repository 类。** 新增、删除、修改、查询都是这个类的方法。以 `UserRepository` 为例，`create()`、`delete()`、`update()`、`get_by_id()` 以及分页和批量读写全部放在同一个类中。只实现实际需要的方法，不生成占位操作。
+
+同表 SQL 不得按读写方向或操作类型拆成多个类、文件或独立函数。重构时合并同表读写方法，同步更新调用方和测试。关联查询可联表或批量读取，避免逐行查询。
+
+### 业务逻辑处理层
+
+**`services/` 是业务逻辑处理层，每张业务表只对应一个 Service 类。** 路由、工具和后台任务调用业务服务，由服务通过 Repository 读写数据库。Service 不直接编写 SQL 或执行 ORM 读写。
+
+- **扩展业务**　登录、注册、查询和修改资料分别由 `UserService` 的 `login()`、`register()`、`get_profile()`、`update_profile()` 处理。新增用户业务时在该类中增加方法，不按操作拆分类或文件。
+- **多表业务**　`orders` 与 `order_items` 各有独立的四个类。创建订单时，`OrderService` 管理事务，调用 `OrderItemService` 校验明细并计算行金额。两个服务分别通过 `OrderRepository` 和 `OrderItemRepository` 写入对应的表，由 `OrderService` 统一提交或回滚。
 
 ## 请求链路与框架
 
@@ -75,16 +87,16 @@
 | 位置 | 职责 |
 | --- | --- |
 | `config.py`、`session.py` | 前者校验配置，密钥由环境提供。后者管理连接池和会话工厂，按请求或任务创建并释放会话。 |
-| `routers/` | 定义 HTTP 路由和请求、响应契约，检查输入与入口权限，调用领域服务。 |
-| `domain/<领域>/services/` | 执行业务规则、资源授权和用例编排，决定事务提交与回滚。 |
-| `domain/<领域>/repository/` | 每张表的增删改查集中在一个独立文件中的一个 Repository 类。仓储参与服务指定的事务，不自行提交。 |
-| `domain/<领域>/models/` | ORM 实体定义表、列、约束和关系。 |
-| `domain/<领域>/schemas/` | 定义服务与仓储交换的内部持久化记录。对外字段由服务授权和接口契约决定。 |
+| `routers/` | 定义 HTTP 路由，校验输入和入口权限，调用领域服务，按接口契约返回响应实体。 |
+| `domain/<领域>/models/` | 定义返回前端的响应实体和可见字段。 |
+| `domain/<领域>/schemas/` | 定义与数据库表结构对应的持久化记录和 ORM 映射。 |
+| `domain/<领域>/repository/` | 集中封装每张表的增删改查 SQL 或 ORM 操作，参与服务指定的事务，不自行提交。 |
+| `domain/<领域>/services/` | 业务逻辑处理层，负责业务规则、资源授权、用例编排和事务提交与回滚。 |
 | `middleware/`、`integrations/`、`tasks/` | 分别处理 HTTP 公共逻辑、第三方服务适配和后台任务入口。任务复用领域服务。 |
 | `utils/` | 仅放通用辅助函数。资料可见性、状态转换等业务规则留在领域服务中。 |
 
 - **跨领域协作**　调用目标领域公开的服务，禁止直接操作其他领域的仓储或 ORM 实体，避免循环依赖。
-- **使用数据库时**　按[数据库读写映射类](#数据库读写映射类)分别定义 ORM 实体、内部持久化 Schema 和仓储类。迁移归 `backend/migrations/`，版本格式遵循项目迁移工具的约定。
+- **使用数据库时**　按[领域四层与类文件](#领域四层与类文件)逐表检查类与文件的对应关系。迁移归 `backend/migrations/`，版本格式遵循项目迁移工具的约定。
 - **启用 Agent 或 MCP 时**　`agent_harness/` 和 `mcp/` 通过 `tools/` 调用本地领域服务。外部工具由 MCP 客户端接入。详见[工具调用与项目技能](python-web-agent.md)。
 
 ### 前端领域与共享代码
@@ -116,9 +128,9 @@
 | 步骤 | 谁在做什么 |
 | --- | --- |
 | 1. 发起请求 | 用户在 `UserTable.vue` 选中记录。`domain/users/views/UserList.vue` 调用 `domain/users/api.ts` 查询详情。 |
-| 2. 路由与授权 | `routers/users.py` 把已认证身份和有效的用户 ID 传给 `domain/users/services/profile.py`。用户服务决定资料访问范围。 |
-| 3. 读取记录 | 用户服务调用 `domain/users/repository/user_repository.py` 中的 `UserRepository.get_by_id()`。该方法用 `User` 查询 `users` 表，向服务返回 `UserRecord`。 |
-| 4. 返回结果 | 服务仅提供授权字段。路由按 HTTP 契约返回 `username`、`role`、`last_login` 等字段。 |
+| 2. 路由与授权 | `routers/users.py` 把已认证身份和有效的用户 ID 传给 `domain/users/services/user_service.py` 中的 `UserService.get_profile()`，由服务检查访问权限。 |
+| 3. 读取记录 | 服务调用 `domain/users/repository/user_repository.py` 中的 `UserRepository.get_by_id()`，查询 `users` 表并返回 `domain/users/schemas/user_record.py` 定义的 `UserRecord`。 |
+| 4. 返回结果 | `UserService` 按权限选取 `username`、`role`、`last_login` 等字段，组装 `domain/users/models/user.py` 定义的 `User`，由路由返回前端。 |
 | 5. 展示结果 | 页面显示名称和角色，用 `utils/formatDate.ts` 格式化登录时间。用户不存在或无权访问时，按接口契约显示相应提示。 |
 
 ## 后端核心能力
