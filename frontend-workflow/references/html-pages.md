@@ -9,7 +9,7 @@
 | 页面形态 | 入口与资源 | 组件与交互 |
 | --- | --- | --- |
 | 独立 HTML 页面 | 以 HTML 文件为入口，图片等资源可放在 `assets/`。要求单文件时内联 CSS 和 JavaScript。 | 优先使用语义化 HTML 和原生控件，链接指向实际页面或区块。 |
-| 应用内页面 | 按[完整目录树](../../coding-skill/references/python-web-layout.md#完整目录树)将页面归入 `frontend/src/domain/<领域>/views/`，接入项目路由、布局和构建流程。 | 沿用应用导航、主题和组件库，复用已有的请求层与状态管理方式。 |
+| 应用内页面 | 按[完整目录树](../../coding-skill/references/python-web-layout.md#完整目录树)将页面归入 `frontend/src/domain/<领域>/views/`。有独立地址的页面按[前端页面路由](../../coding-skill/references/python-web.md#前端页面路由)接入本领域 `routes.ts` 和公共布局。 | 沿用应用导航、主题和组件库，复用请求层与状态管理方式。详情页按[用户查询示例](../../coding-skill/references/python-web.md#用户查询示例)处理地址参数和请求。 |
 
 - **离线使用**　独立页面须能从本地直接打开。所需依赖和素材随页面提供，字体使用本地资源或系统回退。
 - **内容迁移**　保留正文含义、必要的阅读顺序和获准使用的素材。图注跟随图片，字段说明靠近输入框，操作限制放在对应操作附近。调整布局时保持这些关联。

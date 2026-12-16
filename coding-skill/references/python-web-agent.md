@@ -6,7 +6,7 @@
 
 ## 入口与职责
 
-以用户资料摘要为例，REST 的 `GET /api/users/1` 和工具 `get_user_profile(user_id)` 共用 `domain/users/services/user_service.py` 中的 `UserService.get_profile()`。
+以用户资料摘要为例，REST 的 `GET /api/users/1001` 和工具 `get_user_profile(user_id)` 共用 `domain/users/services/user_service.py` 中的 `UserService.get_profile()`。
 
 | 入口 | 调用顺序 |
 | --- | --- |
@@ -27,13 +27,17 @@
 
 ### Agent 调用
 
-1. **发起任务**　运行页面通过 `frontend/src/domain/agent_runs/api.ts` 发送 `POST /api/agent-runs`。
+1. **发起任务**　`frontend/src/domain/agent_runs/routes.ts` 将页面地址 `/agent-runs` 映射到 `frontend/src/domain/agent_runs/views/AgentRun.vue`。用户提交任务时，页面通过 `frontend/src/domain/agent_runs/api.ts` 和 `frontend/src/api/client.ts` 发送 `POST /api/agent-runs`。
 2. **分配运行 ID**　`routers/agent_runs.py` 将请求交给 `domain/agent_runs/services/agent_run_service.py` 中的 `AgentRunService`，仅为有权限的调用者创建任务并分配运行 ID。
 3. **加载上下文**　`agent_harness/runner.py` 持有后端传入的已认证身份。在 `agent_harness/` 内，`context.py` 组织运行上下文，`memory.py` 按需读取记忆，`skill_loader.py` 选择并加载 `user-profile-summary`，`prompt.py` 组装提示词。
 4. **运行模型**　按实际模型选用 `agent_harness/providers/openai_client.py` 或 `agent_harness/providers/anthropic_client.py` 等适配器，处理模型调用、超时和上游错误。`runner.py` 将模型提出的工具调用交给同进程的[调度器](#共用执行)，再把结果返回给模型。
 5. **跟踪进度**　页面通过运行 ID 查询状态和结果，或按契约请求取消。运行服务限制调用者只能访问获准的运行记录。前端展示状态并发出取消请求，取消结果以服务端确认的运行状态为准。
 
 模型与工具循环在**数据库写事务之外**运行。`runner.py` 负责超时、取消和步数预算。执行结束、失败或取消时释放本次运行占用的资源，并由运行服务记录最终状态。
+
+### 异常与恢复
+
+遵循[流式请求与任务异常](python-web-errors.md#流式请求与任务异常)。`mcp/server.py` 按协议区分请求错误与工具执行失败。`AgentRunService` 按运行 ID 记录失败或取消的终态。页面断流时由 `frontend/src/api/stream.ts` 清理连接，运行页面用原运行 ID 查询状态，避免再次提交任务。
 
 ### 共用执行
 
@@ -47,7 +51,7 @@
 ## 按需增加文件
 
 - **配置与运行**　`routers/agents.py` 和 `domain/agents/` 管理 Agent 配置及权限，`routers/agent_runs.py` 和 `domain/agent_runs/` 管理每次运行。对应的前端目录分别为 `frontend/src/domain/agents/` 和 `frontend/src/domain/agent_runs/`。
-- **运行界面**　在 `frontend/src/domain/agent_runs/` 下，`api.ts` 封装请求，`types.ts` 定义类型，`store.ts` 管理共享状态，`composables/` 处理流式响应、重连和取消，`components/` 与 `views/` 分别放置组件和页面。
+- **运行界面**　在 `frontend/src/domain/agent_runs/` 下，`routes.ts` 定义[页面路由](python-web.md#前端页面路由)，`api.ts` 封装请求，`types.ts` 定义类型，`store.ts` 管理共享状态，`composables/` 处理流式响应、重连和取消，`components/` 与 `views/` 分别放置组件和页面。
 - **管理界面**　需要管理 MCP 服务或项目技能时，前端使用 `frontend/src/domain/mcp/` 或 `frontend/src/domain/skills/`，HTTP 管理接口分别放在 `routers/mcp.py`、`routers/skills.py`。
 - **共享契约**　在仓库根目录的 `docs/api/agent-runs.md` 记录启动、查询、取消及状态转换。有跨端共享的流式事件和任务状态时，分别维护 `contracts/agent_events.json` 和 `contracts/task_status.json`，变更时同步更新前后端实现和测试。
 - **运行记录**　在 `domain/agent_runs/` 下遵循[领域四层与类文件](python-web.md#领域四层与类文件)规则。`models/agent_run.py` 中的 `AgentRun` 定义前端可见字段，`schemas/agent_run_record.py` 中的 `AgentRunRecord` 映射 `agent_runs` 表结构。

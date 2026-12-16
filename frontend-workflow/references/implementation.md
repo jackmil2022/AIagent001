@@ -2,6 +2,18 @@
 
 初始化前端、新增目录或重构项目时，先按[项目目录规范](../../coding-skill/references/python-web-layout.md)确定领域和共享代码的位置。页面、组件和状态的归属见[前端文件归属](../SKILL.md#先确定前端文件归属)。
 
+## 页面路由与接口联调
+
+- 新增或调整页面时，按[前端页面路由](../../coding-skill/references/python-web.md#前端页面路由)核对领域 `routes.ts`、全局注册、导航守卫和布局出口。在已有领域增加页面时复用该领域的路由表。
+- 从列表进入详情时，列表负责导航，详情页读取地址参数并通过本领域 `api.ts` 和公共客户端请求数据。按[前后端交互流程](../../coding-skill/references/python-web.md#前后端交互流程)核对请求、授权、响应字段和错误状态。
+- 按[路由验收](../../coding-skill/references/python-web.md#路由验收)检查跳转、直达、刷新、返回、参数切换和权限异常。
+
+## 异常处理与恢复
+
+- **接口联调**　对照[统一错误响应](../../coding-skill/references/python-web-errors.md#统一错误响应)和[错误分类与展示](../../coding-skill/references/python-web-errors.md#错误分类与展示)。按 `code` 处理业务错误，保留 `request_id`。页面处理字段错误和缺失记录时，公共客户端与全局处理器不再弹窗。
+- **应用异常**　按[前端全局异常处理](../../coding-skill/references/python-web-errors.md#前端全局异常处理)接入登录恢复、路由加载失败、组件错误边界和脱敏上报。请求取消或过期时避免覆盖当前数据。
+- **流式通信**　按[流式请求与任务异常](../../coding-skill/references/python-web-errors.md#流式请求与任务异常)区分连接中断与任务终态。恢复后按原任务标识查询进度。按[异常处理验收](../../coding-skill/references/python-web-errors.md#异常处理验收)验证相关场景。
+
 <a name="context7-mcp-文档查询"></a>
 
 ## 专用 MCP 与文档查询

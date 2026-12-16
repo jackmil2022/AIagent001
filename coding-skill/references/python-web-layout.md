@@ -8,6 +8,8 @@
 | --- | --- |
 | 初始化项目、搭建脚手架 | 确定应用根目录和首个用例。按树创建能运行、能验证该用例的最小分支。前后端同仓共用一个项目根目录。 |
 | 新增目录、页面、接口、工具或业务模块 | 先定位所属领域，只复用符合本树的路径。已有布局不符时，新增代码按目标路径归位，旧代码仅迁移本次任务涉及的部分。 |
+| 新建页面、配置跳转或重构前端路由 | 先读[前端页面路由](python-web.md#前端页面路由)。每个有独立页面的领域在自己的 `routes.ts` 维护路由，由 `frontend/src/router/index.ts` 统一注册。按[前后端交互流程](python-web.md#前后端交互流程)核对页面地址、请求和响应。 |
+| 新增接口、定义错误码或重构全局异常处理 | 按[前后端全局异常处理](python-web-errors.md)明确业务失败原因、入口转换、页面恢复方式和日志关联，按[验收场景](python-web-errors.md#异常处理验收)验证受影响的链路。 |
 | 新增数据表、扩展增删改查或重构业务逻辑 | 遵循[领域四层与类文件](python-web.md#领域四层与类文件)规则。每张业务表在 `models/`、`schemas/`、`repository/`、`services/` 各对应一个类，每个类独占一个文件。 |
 | 拆分、移动、重命名文件或重构项目 | 先列出旧路径、目标路径和调用方，按树迁移本次范围内的代码。同步修改导入、路由注册、依赖注入、测试、构建引用与文档，避免同一职责长期存在两套实现。 |
 | 验收 | 对照目录树检查文件归属、跨领域引用和旧路径残留。验证受影响的功能、公开契约和构建产物，保留项目要求的全量测试和强制检查。 |
@@ -92,10 +94,17 @@ project/                                          # 项目根目录
 │   │   │   ├── dispatcher.py                     # 校验参数、检查调用权限并分派工具
 │   │   │   ├── users.py                          # 将用户工具调用适配到用户领域服务
 │   │   │   └── orders.py                         # 将订单工具调用适配到订单领域服务
+│   │   ├── exceptions/                           # 全局应用异常定义，每个类独占一个文件
+│   │   │   ├── app_error.py                      # AppError 应用异常基类，携带错误码和安全详情
+│   │   │   ├── business_error.py                 # BusinessError 业务规则异常
+│   │   │   ├── validation_error.py               # ValidationError 参数和字段校验异常
+│   │   │   ├── authentication_error.py           # AuthenticationError 身份认证异常
+│   │   │   ├── permission_error.py               # PermissionError 业务访问权限异常
+│   │   │   └── external_service_error.py         # ExternalServiceError 外部服务调用异常
 │   │   ├── middleware/                           # HTTP 公共中间件
 │   │   │   ├── auth.py                           # 请求身份认证
-│   │   │   ├── logging.py                        # 请求日志和链路追踪
-│   │   │   └── exceptions.py                     # 统一映射 HTTP 异常
+│   │   │   ├── logging.py                        # 通过 request_id 关联请求日志与脱敏异常日志
+│   │   │   └── exceptions.py                     # 全局 HTTP 异常处理，统一状态码和错误响应
 │   │   ├── integrations/                         # 接入第三方服务
 │   │   │   ├── payment.py                        # 支付平台适配
 │   │   │   └── notification.py                   # 消息通知服务适配
@@ -114,13 +123,21 @@ project/                                          # 项目根目录
 │   │   ├── agent_harness/                        # Agent 运行框架测试
 │   │   ├── mcp/                                  # MCP 协议及连接测试
 │   │   └── tools/                                # 工具调用及权限测试
-│   ├── main.py                                   # 启动应用、组装依赖和注册入口
+│   ├── main.py                                   # 启动应用、组装依赖、注册入口和全局异常处理器
 │   ├── pyproject.toml                            # Python 依赖及工程配置
 │   └── Dockerfile                                # 后端容器构建配置
 ├── frontend/                                     # 前端项目
 │   ├── src/                                      # 前端应用源码
+│   │   ├── main.ts                               # 安装路由和插件，注册运行时及 Promise 异常处理
+│   │   ├── App.vue                               # 根组件，通过 RouterView 渲染布局或独立页面
+│   │   ├── router/                               # 全局页面路由管理
+│   │   │   ├── index.ts                          # 汇总领域路由，创建路由实例、注册守卫并处理加载失败
+│   │   │   └── guards.ts                         # 全局导航守卫，检查登录状态并处理访问提示
+│   │   ├── layouts/                              # 跨领域共用的页面布局
+│   │   │   └── MainLayout.vue                    # 侧边栏、顶部导航和业务页面的路由出口
 │   │   ├── domain/                               # 按业务领域组织页面、交互和数据
 │   │   │   ├── users/                            # 用户领域
+│   │   │   │   ├── routes.ts                     # 用户列表、详情和编辑页面的路由及参数
 │   │   │   │   ├── api.ts                        # 封装用户接口请求
 │   │   │   │   ├── types.ts                      # 用户数据类型
 │   │   │   │   ├── store.ts                      # 用户领域内跨页面共享的状态
@@ -128,40 +145,56 @@ project/                                          # 项目根目录
 │   │   │   │   ├── components/                   # 用户专用组件
 │   │   │   │   │   └── UserTable.vue             # 用户列表表格
 │   │   │   │   └── views/                        # 用户业务页面
-│   │   │   │       ├── UserList.vue              # 用户列表页面
-│   │   │   │       └── UserDetail.vue            # 用户详情页面
+│   │   │   │       ├── UserList.vue              # /users 用户列表，点击记录进入详情
+│   │   │   │       ├── UserDetail.vue            # /users/:id 按用户 ID 加载详情
+│   │   │   │       └── UserEdit.vue              # /users/:id/edit 编辑用户资料
 │   │   │   ├── orders/                           # 订单领域
+│   │   │   │   ├── routes.ts                     # 订单页面路由
 │   │   │   │   ├── api.ts                        # 封装订单接口请求
 │   │   │   │   ├── types.ts                      # 订单数据类型
 │   │   │   │   ├── components/                   # 订单专用组件
 │   │   │   │   └── views/                        # 订单管理页面
+│   │   │   │       └── OrderList.vue             # /orders 订单列表
 │   │   │   ├── agents/                           # Agent 管理领域
+│   │   │   │   ├── routes.ts                     # Agent 管理页面路由
 │   │   │   │   ├── api.ts                        # Agent 管理接口请求
 │   │   │   │   ├── types.ts                      # Agent 配置类型
 │   │   │   │   ├── components/                   # Agent 配置组件
 │   │   │   │   └── views/                        # Agent 创建和管理页面
+│   │   │   │       └── AgentList.vue             # /agents 查看和管理 Agent
 │   │   │   ├── agent_runs/                       # Agent 执行领域
+│   │   │   │   ├── routes.ts                     # Agent 任务运行页面路由
 │   │   │   │   ├── api.ts                        # 启动、查询及取消任务
 │   │   │   │   ├── types.ts                      # 任务状态和消息类型
 │   │   │   │   ├── store.ts                      # 会话及任务共享状态
 │   │   │   │   ├── composables/                  # 流式响应、重连和取消逻辑
 │   │   │   │   ├── components/                   # 消息、工具调用和进度组件
 │   │   │   │   └── views/                        # Agent 对话及执行页面
+│   │   │   │       └── AgentRun.vue              # /agent-runs 发起任务并展示执行进度
 │   │   │   ├── mcp/                              # MCP 服务配置及管理界面
+│   │   │   │   ├── routes.ts                     # MCP 管理页面路由
+│   │   │   │   ├── api.ts                        # 通过后端管理接口查询和配置 MCP 服务
+│   │   │   │   └── views/                        # MCP 管理页面
+│   │   │   │       └── McpServerList.vue         # /mcp 查看和管理 MCP 服务
 │   │   │   └── skills/                           # 项目技能列表及管理界面
+│   │   │       ├── routes.ts                     # 项目技能管理页面路由
+│   │   │       ├── api.ts                        # 通过后端管理接口查询和管理项目技能
+│   │   │       └── views/                        # 项目技能管理页面
+│   │   │           └── SkillList.vue             # /skills 查看和管理项目技能
 │   │   ├── api/                                  # 跨领域共用的网络请求能力
-│   │   │   ├── client.ts                         # 请求封装、超时、取消和错误处理
-│   │   │   └── stream.ts                         # 公共流式通信处理
+│   │   │   ├── client.ts                         # 封装请求，区分 HTTP 错误、网络中断、超时与取消
+│   │   │   └── stream.ts                         # 处理流式事件、断流、超时、取消和连接释放
+│   │   ├── errors/                               # 前端全局异常处理
+│   │   │   ├── handler.ts                        # 分发异常，协调登录恢复和提示去重
+│   │   │   ├── types.ts                          # 定义统一错误类型，区分服务端与本地错误
+│   │   │   └── reporter.ts                       # 异常脱敏、去重和监控上报
 │   │   ├── components/                           # 跨领域复用的通用组件
+│   │   │   └── ErrorBoundary.vue                 # 隔离子组件渲染异常，提供重试或返回入口
 │   │   ├── composables/                          # 跨领域复用的交互逻辑
 │   │   ├── stores/                               # 全局登录状态和应用设置
-│   │   ├── router/                               # 路由注册、导航和访问提示
-│   │   ├── layouts/                              # 公共页面布局
 │   │   ├── assets/                               # 图片、字体和图标资源
 │   │   ├── styles/                               # 全局样式、主题和样式变量
-│   │   ├── utils/                                # 通用辅助函数
-│   │   ├── App.vue                               # 应用根组件
-│   │   └── main.ts                               # 初始化应用和注册插件
+│   │   └── utils/                                # 通用辅助函数
 │   ├── tests/                                    # 前端自动化测试
 │   │   ├── unit/                                 # 业务逻辑和组件测试
 │   │   └── e2e/                                  # 浏览器端到端测试
@@ -180,7 +213,7 @@ project/                                          # 项目根目录
 │       ├── SKILL.md                              # 订单分析流程
 │       └── references/                           # 订单分析规则及指标定义
 ├── contracts/                                    # 前后端共享的机器可读契约
-│   ├── errors.json                               # 业务错误码
+│   ├── errors.json                               # 共享错误码、错误语义、HTTP 状态和可公开的详情结构
 │   ├── agent_events.json                         # Agent 流式事件定义
 │   └── task_status.json                          # 任务状态和枚举定义
 ├── docs/                                         # 项目技术文档
@@ -210,13 +243,15 @@ project/                                          # 项目根目录
 
 | 需要实现的功能 | 文件位置 |
 | --- | --- |
-| 订单列表页面和请求 | `frontend/src/domain/orders/views/OrderList.vue` 调用 `frontend/src/domain/orders/api.ts`，复用 `frontend/src/api/client.ts`。 |
+| 注册订单页面 | `frontend/src/domain/orders/routes.ts` 将 `/orders` 映射到 `frontend/src/domain/orders/views/OrderList.vue`。接入新领域时，在 `frontend/src/router/index.ts` 汇总该路由表。 |
+| 发起订单请求 | `OrderList.vue` 调用 `frontend/src/domain/orders/api.ts`，后者通过 `frontend/src/api/client.ts` 发起 `GET /api/orders`。 |
 | 接口与权限 | `backend/app/routers/orders.py` 校验输入，调用 `backend/app/domain/orders/services/order_service.py` 中的 `OrderService`。该服务决定可见范围。 |
 | 读取订单 | `backend/app/domain/orders/repository/order_repository.py` 中的 `OrderRepository` 读取 `OrderRecord`。服务仅将获准展示的字段组装到 `Order` 返回前端。 |
 | 保存订单和明细 | `OrderService` 管理事务，`OrderItemService` 校验明细。两个服务分别通过 `OrderRepository`、`OrderItemRepository` 写入对应的表，共用同一事务。 |
+| 处理保存失败 | 明细写入失败时，`OrderService` 回滚整笔未提交的事务。HTTP 入口按[统一错误响应](python-web-errors.md#统一错误响应)返回错误。前端保留输入，写入结果未知时先核对订单状态。 |
 | 扩展为工具 | 需要提供工具时，在 `backend/app/tools/orders.py` 适配同一个查询服务，并注册工具。无需复制查询与授权逻辑。 |
 
-详见[后端与前端职责](python-web.md#项目目录与职责)、[Python 类文件规则](python-web.md#python-类文件规则)和[Agent、MCP 与项目技能](python-web-agent.md)。
+从列表跳转详情、查询数据到渲染响应的完整步骤见[用户查询示例](python-web.md#用户查询示例)。另见[后端与前端职责](python-web.md#项目目录与职责)、[Python 类文件规则](python-web.md#python-类文件规则)和[Agent、MCP 与项目技能](python-web-agent.md)。
 
 ## 仓库规范模板
 
@@ -247,9 +282,19 @@ project/                                          # 项目根目录
 
 ### 前端
 
+- 每个有独立页面的领域用一个 `frontend/src/domain/<领域>/routes.ts` 定义页面地址、参数和对应视图。`frontend/src/router/index.ts` 统一注册各领域路由，`frontend/src/router/guards.ts` 处理登录检查和访问提示。框架强制使用文件路由时保留规定入口，避免重复注册。
+- `frontend/src/main.ts` 安装路由，`frontend/src/App.vue` 提供顶层路由出口。使用公共布局时，业务页面在 `frontend/src/layouts/MainLayout.vue` 的子路由出口渲染。
 - 业务页面、专用组件和交互逻辑分别放在 `frontend/src/domain/<领域>/` 下的 `views/`、`components/`、`composables/`。本领域请求、类型和共享状态分别放在 `api.ts`、`types.ts`、`store.ts`。
+- 详情页从地址读取资源 ID，通过本领域 `api.ts` 和 `frontend/src/api/client.ts` 请求数据。后端接口校验输入，服务核验资源权限。验证页面跳转、直接访问、刷新、切换 ID 和无权访问。
 - `frontend/src/api/` 只封装通用网络能力。跨领域组件、交互逻辑和全局状态分别归 `frontend/src/components/`、`frontend/src/composables/`、`frontend/src/stores/`。局部状态留在使用处。
 - 前端测试放在 `frontend/tests/`。前后端共享的机器可读契约放在根目录 `contracts/`，变更时同步验证两端。
+
+### 全局异常处理
+
+- 在 `contracts/errors.json` 维护共享错误码和语义。新 HTTP JSON 接口使用真实的失败状态码，正文包含 `code`、`message`、`details`、`request_id`。已有接口保留公开契约。禁止返回内部异常、SQL、堆栈或敏感数据。
+- `backend/app/exceptions/` 按异常类型定义类。业务服务判断失败原因并处理事务回滚。`backend/main.py` 注册 `backend/app/middleware/exceptions.py` 中的处理器，`backend/app/middleware/logging.py` 通过 `request_id` 关联日志。MCP、流式请求和后台任务按各自的协议或状态契约处理失败。
+- `frontend/src/api/client.ts` 统一识别请求错误，`frontend/src/errors/handler.ts` 协调全局处理与页面恢复。同一失败只提示一次，主动取消保持静默。并发登录失效只恢复一次，禁止盲目重放写请求。
+- `frontend/src/main.ts` 注册运行时异常处理，`frontend/src/components/ErrorBoundary.vue` 隔离渲染失败，`frontend/src/errors/reporter.ts` 负责脱敏上报。验证错误响应、并发登录失效、超时取消、资源释放及页面恢复。
 
 ### Agent、MCP 与项目技能
 
