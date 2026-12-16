@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "8fff627e-e330-46bd-a4f5-2ec530e1df92",
+  "path": "sqlite",
+  "path_key": "sqlite",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

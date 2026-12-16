@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "d3ec75ec-088e-4a2e-ac70-9c2be253236d",
+  "path": "relational-database-design",
+  "path_key": "relational-database-design",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
