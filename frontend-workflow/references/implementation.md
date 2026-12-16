@@ -1,5 +1,7 @@
 # 前端实现与构建
 
+初始化前端、新增目录或重构项目时，先按[项目目录规范](../../coding-skill/references/python-web-layout.md)确定领域和共享代码的位置。页面、组件和状态的归属见[前端文件归属](../SKILL.md#先确定前端文件归属)。
+
 <a name="context7-mcp-文档查询"></a>
 
 ## 专用 MCP 与文档查询

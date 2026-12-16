@@ -1,12 +1,22 @@
 ---
 name: frontend-workflow
 description: >-
-  设计、实现、排查或修复网页和应用内页面。适用于独立 HTML 页面、页面新建与改版、UI/UX 设计稿与原型、视觉风格与排版、交互优化、组件选型、响应式布局、无障碍、React 与 Next.js 渲染和性能优化。
+  前端开发与目录架构。初始化项目、搭建前端脚手架、新增目录、新建页面或业务模块、拆分组件、移动文件、重构项目和迁移前端代码时使用。
+  适用于 Vue、React、Next.js 及前后端同仓项目的文件归属、接口请求和状态管理。
+  也用于独立 HTML、网页和应用界面的设计、实现、排错、改版、UI/UX 设计稿与原型、视觉排版、交互优化、组件选型、响应式布局、无障碍和渲染性能优化。
 ---
 
 # 网页与应用界面规范
 
 界面设计须符合目标设备、项目设计系统和组件库的约束。
+
+## 先确定前端文件归属
+
+**初始化项目、新增目录、开发新功能、拆分组件或重构项目时，必须先读 coding-skill 的[目录规范与完整目录树](../coding-skill/references/python-web-layout.md)，按同一套架构安排文件。** 纯前端项目取前端分支。框架要求的路由入口保留在指定位置，业务实现归入对应领域。独立 HTML 单文件交付保持单文件。
+
+- 页面、专用组件、请求、类型、状态和交互逻辑放在 `frontend/src/domain/<领域>/`。例如订单页面放在 `frontend/src/domain/orders/views/`，订单请求写入 `frontend/src/domain/orders/api.ts`。
+- 公共客户端放在 `frontend/src/api/client.ts`。跨领域组件、交互逻辑和全局状态分别归 `frontend/src/components/`、`frontend/src/composables/`、`frontend/src/stores/`。优先复用已有组件和封装。
+- 移动文件时同步更新导入、路由、测试及构建引用。只调整文件归属时无需检索界面设计方案。涉及页面或交互设计时，继续执行下方检索要求。
 
 ## 何时必须检索设计方案
 
@@ -22,15 +32,10 @@ shadcn/ui 项目使用 `mcp__shadcn`，Ant Design 项目使用 `mcp__antd`。**�
 
 | 任务 | 相关规范 |
 | --- | --- |
+| 初始化前端、决定文件位置、新增目录或重构业务模块 | [完整目录树](../coding-skill/references/python-web-layout.md#完整目录树) · [前端领域与共享代码](../coding-skill/references/python-web.md#前端领域与共享代码) |
 | 从内容、设计稿或原型搭建页面，改版已有页面 | [页面结构与布局](references/html-pages.md) |
 | 选择视觉风格、安排首屏与内容区、适配不同屏幕 | [视觉风格](references/html-pages.md#页面视觉风格) · [响应式布局](references/html-pages.md#响应式布局) |
 | 选择组件、应用设计系统、设计交互与无障碍行为 | [界面设计与设计系统](references/interface-design.md) |
 | 查询库、框架、CLI 或 Web API 的版本与用法 | [专用 MCP 与文档查询](references/implementation.md#专用-mcp-与文档查询) |
 | 处理组件状态、表单、焦点、动效或渲染边界 | [组件、状态与交互](references/implementation.md#组件状态与交互) |
 | 配置框架，优化渲染或构建性能 | [性能](references/implementation.md#性能) · [Next.js 与 Turbopack](references/implementation.md#nextjs-与-turbopack) |
-
-## 组件与文件归属
-
-- **组件复用**　优先使用项目已有组件和封装，只为缺失的能力补充控件。
-- **目录约定**　新增或移动文件时，遵循用户指定的布局、仓库约定和同类文件的组织方式。
-- **默认目录**　新建 Python Web 前后端分离同仓项目且无布局约定时，按[默认目录](../coding-skill/references/python-web.md#前后端分离项目的默认目录)使用 `frontend/` 和 `backend/`。

@@ -4,8 +4,8 @@
 | --- | --- |
 | 新增类、修改多类模块或移动 Python 文件 | [Python 类文件规则](#python-类文件规则) |
 | 设计项目、选择框架或跨层修改 | [请求链路与框架](#请求链路与框架) · [用户查询示例](#用户查询示例) |
-| 判断文件放在哪里 | [默认目录](#前后端分离项目的默认目录) · [Python 后端](#python-后端) · [Vue 3 + Vite 前端](#vue-3--vite-前端) |
-| 初始化仓库或引入目录规范 | [完整目录树与模板](python-web-layout.md) · [仓库目录约定](#仓库目录约定) |
+| 初始化项目、新增目录、扩展业务、拆分文件或重构项目 | 先读[目录规范与完整目录树](python-web-layout.md)，再按[项目目录与职责](#项目目录与职责)确定文件归属。 |
+| 将架构约定写入项目 | [仓库目录约定](#仓库目录约定) · [仓库规范模板](python-web-layout.md#仓库规范模板) |
 | 接入 MCP、Agent 或项目技能 | [工具调用与项目技能](python-web-agent.md) |
 | 开发或部署后端 | [后端核心能力](#后端核心能力) · [部署与运行规范](#部署与运行规范) |
 
@@ -16,7 +16,7 @@
 | 情况 | 处理方式 |
 | --- | --- |
 | 适用范围 | 项目自有的 Python 后端代码，包括 ORM 实体、Pydantic 或 Schema 模型、数据类、枚举、异常和服务类。 |
-| 新增或移动类 | 按职责和业务领域选择包。文件名使用类名的 `snake_case`，例如 `AgentRun` 放在 `agent_runs/agent_run.py`。 |
+| 新增或移动类 | 按业务领域和职责选择包。文件名使用类名的 `snake_case`，例如 ORM 实体 `AgentRun` 放在 `backend/app/domain/agent_runs/models/agent_run.py`。 |
 | 修改旧的多类模块 | 拆出该模块内的**全部项目自有类**，同步更新导入和引用。只处理本次涉及的模块。 |
 | 不适用范围 | Vue 和 TypeScript 类不受此规则限制。第三方及生成代码不手工改写。 |
 | 允许例外 | 只有用户或项目规范明确允许时才可例外，并记录在根 `AGENTS.md`。 |
@@ -28,7 +28,7 @@
 | 请求契约 | 明确 HTTP 方法、路径、请求头、参数和正文。 |
 | 接口层 | 路由负责协议、输入约束和入口权限。无效输入不得进入业务逻辑。 |
 | 服务层 | 负责业务规则、资源授权、用例编排和事务边界，协调数据库、缓存与外部服务。 |
-| 持久化层 | 数据库负责长期保存，缓存用于降低热点数据的访问成本。 |
+| 持久化层 | 仓储封装本领域的数据库读写，参与服务层划定的事务。缓存用于降低热点数据的访问成本。 |
 | 响应契约 | 明确状态码、响应头和响应体。按客户端需要选择服务端返回 HTML 或客户端渲染 JSON。 |
 
 已有项目沿用现有框架、依赖和团队惯例，具体用法以[项目版本对应的文档](integrations.md)为准。新项目按核心用例、数据模型、部署与维护成本选型。
@@ -37,76 +37,72 @@
 - 以类型驱动的 API 和 OpenAPI 文档为主时可选 FastAPI。
 - 需要内置 ORM、迁移和管理后台时可选 Django。
 
-## 前后端分离项目的默认目录
+## 项目目录与职责
 
-**新建 Python Web 前后端分离同仓项目**时，若用户和仓库均未指定布局，以 `backend/` 和 `frontend/` 为应用根目录。
-
-- **已有项目**沿用现有路径。同一职责只用一个约定位置，历史差异可写入目录规范，迁移单独安排。
-- **纯后端、纯前端或分仓项目**只取适用部分。采用其他框架时，在仓库记录实际路径与职责的对应关系。
-- **按需创建目录**　以首个真实用例为准。下文以用户管理为例，完整文件名和可选模块见[目录树](python-web-layout.md#完整目录树)。
+初始化、新增目录和重构都按[完整目录树](python-web-layout.md#完整目录树)组织。前后端按同一业务名划分 `domain/<领域>/`。以订单为例，查询和取消都归 `orders/`，新增一个用例无需新建领域。新领域从第一个实际用例开始，只建所需分支。
 
 ### 仓库根目录与文档
 
 | 路径 | 内容 |
 | --- | --- |
-| `README.md` | 前置服务、前后端安装与启动命令、用户查询示例。 |
-| `AGENTS.md` | 仓库工作约定、实际目录、职责和例外。较长时链接 `docs/architecture.md`。 |
-| `docs/architecture.md` | 目录职责、依赖方向、例外，以及 REST、MCP 和 Agent 如何复用用户查询。 |
-| `docs/api/` | `users.md` 记录列表和详情的参数、响应与错误。有生成式文档时，补充业务语义并链接接口。 |
-| `docker-compose.yml` | 使用 Compose 时，定义前端、后端和数据库的构建上下文、网络与服务就绪条件。 |
-| `skills/` | 启用 Agent 时，存放由 Harness 加载、随应用发布的[项目技能](python-web-agent.md#项目技能的维护)。 |
+| `README.md`、`AGENTS.md` | 前者说明安装、启动和使用方式，后者记录开发约定、实际路径和例外。 |
+| `docs/architecture.md`、`docs/api/` | 记录模块职责、依赖方向和接口语义。已有生成式文档时，链接接口并补充业务规则。 |
+| `contracts/` | 存放两端都要读取或验证的错误码、任务状态和流式事件定义。变更时同步检查生产方和消费方。 |
+| `skills/` | 存放随应用发布、由运行框架加载的[项目技能](python-web-agent.md#项目技能的维护)。 |
+| `docker-compose.yml` | 使用 Compose 时定义多服务编排、构建上下文、网络与就绪条件。 |
 
 ### Python 后端
 
-`backend/main.py` 读取配置、组装依赖、注册入口。示例用 `backend/requirements.txt` 声明本地和容器依赖。以下路径相对于 `backend/app/`。
+`backend/main.py` 读取配置、组装依赖并注册入口。`backend/pyproject.toml` 声明依赖与工程配置。以下路径相对于 `backend/app/`。
 
-| 位置 | 职责 | 示例 |
-| --- | --- | --- |
-| `config.py` | 加载服务端配置，拒绝无效配置。密钥由环境提供。 | 数据库连接、技能目录、模型超时 |
-| `routers/` | 定义 HTTP 请求与响应，仅将符合输入约束且有入口权限的请求交给领域服务。 | `users.py` |
-| `services/<领域>/` | 集中处理业务规则、资源授权、用例编排、事务提交与回滚。 | `users/profile.py` |
-| `models/<领域>/` | ORM 实体定义表、列、约束和关系。 | `users/user.py` |
-| `schemas/<领域>/` | 内部持久化 Schema 描述服务与数据访问层交换的记录。 | `users/user_record.py` |
-| `db/` | `session.py` 管理连接与会话的获取和释放。各领域模块用 ORM 读写，参与服务划定的事务。 | `users/queries.py` |
-| `utils/` | 仅放通用辅助函数。资料可见性、状态转换等规则留在服务中。 | `datetime_helpers.py` |
-
-**使用数据库时**，`models/`、`schemas/` 和 `db/` 按相同领域并列组织。每张应用管理的表对应一个 ORM 实体类和一个内部持久化 Schema 类，分别独占文件。对外字段由接口契约和服务授权共同决定。
-
-- **数据库变更**放在 `backend/migrations/`，例如 `0001_create_users.sql`。项目已有迁移工具时沿用其配置、路径和版本格式。
-- **启用 MCP 或 Agent** 时，`mcp_server/` 和 `agent_harness/` 通过 `tools/` 复用领域服务。详见[工具调用与项目技能](python-web-agent.md)。
-
-### Vue 3 + Vite 前端
-
-`frontend/index.html` 加载 `src/main.js`，后者创建并挂载应用。`App.vue` 提供全局布局和页面出口。以下路径相对于 `frontend/src/`。
-
-| 位置 | 职责与示例 |
+| 位置 | 职责 |
 | --- | --- |
-| `router/` | 使用客户端路由时，`index.js` 把 URL 映射到页面。前端可提示权限，由后端决定是否允许访问。 |
-| `views/` | 按功能分目录。`users/UserListView.vue` 管理筛选、选中、加载和错误，把组件事件转换为 API 调用。 |
-| `components/` | `users/UserTable.vue` 接收列表并发出选中事件。 |
-| `api/` | `client.js` 统一请求配置、取消和错误映射。`users.js` 封装列表与详情请求。 |
-| `stores/` | `session.js` 保存跨页面共享的登录用户信息。筛选等局部状态留在页面。 |
-| `utils/` | `formatDate.js` 等纯辅助逻辑。 |
+| `config.py`、`session.py` | 前者校验配置，密钥由环境提供。后者管理连接池和会话工厂，按请求或任务创建并释放会话。 |
+| `routers/` | 定义 HTTP 路由和请求、响应契约，检查输入与入口权限，调用领域服务。 |
+| `domain/<领域>/services/` | 执行业务规则、资源授权和用例编排，决定事务提交与回滚。 |
+| `domain/<领域>/repository/` | 封装本领域的数据库读写，使用服务指定的事务，不自行提交。 |
+| `domain/<领域>/models/` | ORM 实体定义表、列、约束和关系。 |
+| `domain/<领域>/schemas/` | 定义服务与仓储交换的内部持久化记录。对外字段由服务授权和接口契约决定。 |
+| `middleware/`、`integrations/`、`tasks/` | 分别处理 HTTP 公共逻辑、第三方服务适配和后台任务入口。任务复用领域服务。 |
+| `utils/` | 仅放通用辅助函数。资料可见性、状态转换等业务规则留在领域服务中。 |
 
-`frontend/package.json` 声明依赖和开发、构建脚本，`frontend/vite.config.js` 配置开发代理与构建。
+- **跨领域协作**　调用目标领域公开的服务，禁止直接操作其他领域的仓储或 ORM 实体，避免循环依赖。
+- **使用数据库时**　每张应用管理的表对应一个 ORM 实体类和一个内部持久化 Schema 类，分别独占本领域的文件。例如 `domain/users/models/user.py` 和 `domain/users/schemas/user_record.py`。迁移归 `backend/migrations/`，版本格式遵循项目迁移工具的约定。
+- **启用 Agent 或 MCP 时**　`agent_harness/` 和 `mcp/` 通过 `tools/` 调用本地领域服务。外部工具由 MCP 客户端接入。详见[工具调用与项目技能](python-web-agent.md)。
+
+### 前端领域与共享代码
+
+以 Vue 3、TypeScript 和 Vite 为例，`frontend/index.html` 加载 `src/main.ts`，`App.vue` 提供应用根组件和页面出口。以下路径相对于 `frontend/src/`。
+
+| 位置 | 职责 |
+| --- | --- |
+| `domain/<领域>/views/`、`domain/<领域>/components/` | 领域内的页面组织交互，专用组件接收数据并发出事件。例如 `domain/users/views/UserList.vue` 使用 `domain/users/components/UserTable.vue`。 |
+| `domain/<领域>/api.ts`、`domain/<领域>/types.ts` | 封装本领域的请求和数据类型。通过公共客户端访问后端。 |
+| `domain/<领域>/composables/`、`domain/<领域>/store.ts` | 复用本领域的交互逻辑，保存领域内跨页面共享的状态。筛选等局部状态留在使用处。 |
+| `api/client.ts`、`api/stream.ts` | 统一处理请求配置、取消、错误映射和流式通信。 |
+| `components/`、`composables/`、`stores/` | 只放跨领域复用的组件、交互逻辑和全局状态。 |
+| `router/`、`layouts/` | 管理路由、导航和公共布局。最终访问权限由后端校验。 |
+| `utils/`、`assets/`、`styles/` | 分别存放通用辅助逻辑、静态资源和全局样式。 |
+
+`frontend/package.json` 声明依赖和执行脚本，`frontend/tsconfig.json` 配置类型检查，`frontend/vite.config.ts` 配置开发服务器与构建。
 
 ### 仓库目录约定
 
 - 实际目录、职责和例外写入根 `AGENTS.md` 或其引用的 `docs/architecture.md`。可采用[仓库规范模板](python-web-layout.md#仓库规范模板)。
-- 同类文件沿用现有路径，不并设职责重复的目录。目录规则变化时，文档与代码同步更新。
+- 目录重构时，按[执行步骤](python-web-layout.md#如何应用目录规范)迁移受影响的实现与引用，保持调用方契约。后端验证领域和入口测试，前端验证相关单元测试、类型检查和构建，跨端变更还需验证接口与关键流程。
 - 项目结构方案包含目录树、主要目录的代表性文件、调用关系、实际请求示例和本地启动方式。
 
 ## 用户查询示例
 
-以 `GET /api/users/1` 为例。使用 GraphQL 时按实际契约映射同样的职责。
+以 `GET /api/users/1` 为例。前端路径从 `frontend/src/` 开始，后端路径从 `backend/app/` 开始。使用 GraphQL 时按实际契约映射同样的职责。
 
 | 步骤 | 谁在做什么 |
 | --- | --- |
-| 1. 发起请求 | 用户在 `UserTable.vue` 选中记录。`UserListView.vue` 调用 `api/users.js` 查询详情。 |
-| 2. 路由与授权 | `routers/users.py` 把已认证身份和有效的用户 ID 传给 `services/users/profile.py`。用户服务决定资料访问范围。 |
-| 3. 读取记录 | `db/users/queries.py` 用 `User` 查询 `users` 表，以 `UserRecord` 将记录返回给服务。 |
+| 1. 发起请求 | 用户在 `UserTable.vue` 选中记录。`domain/users/views/UserList.vue` 调用 `domain/users/api.ts` 查询详情。 |
+| 2. 路由与授权 | `routers/users.py` 把已认证身份和有效的用户 ID 传给 `domain/users/services/profile.py`。用户服务决定资料访问范围。 |
+| 3. 读取记录 | `domain/users/repository/queries.py` 用 `User` 查询 `users` 表，以 `UserRecord` 将记录返回给服务。 |
 | 4. 返回结果 | 服务仅提供授权字段。路由按 HTTP 契约返回 `username`、`role`、`last_login` 等字段。 |
-| 5. 展示结果 | 页面显示名称和角色，用 `formatDate.js` 格式化登录时间。用户不存在或无权访问时，按接口契约显示相应提示。 |
+| 5. 展示结果 | 页面显示名称和角色，用 `utils/formatDate.ts` 格式化登录时间。用户不存在或无权访问时，按接口契约显示相应提示。 |
 
 ## 后端核心能力
 
