@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "493b604c-291f-4765-b905-ef62f11d1c69",
+  "path": "schema-design-guidance",
+  "path_key": "schema-design-guidance",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "microsoft/microsoft-sql/schema-design-guidance",
+    "subpath": "plugins\\microsoft-sql-admin\\skills\\schema-design-guidance",
+    "branch": null
+  }
+}
