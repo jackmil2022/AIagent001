@@ -4,7 +4,7 @@
 | --- | --- |
 | 新增类、修改多类模块或移动 Python 文件 | [Python 类文件规则](#python-类文件规则) |
 | 设计项目、选择框架或跨层修改 | [请求链路与框架](#请求链路与框架) · [用户查询示例](#用户查询示例) |
-| 判断文件放在哪里 | [默认目录](#前后端分离项目的默认目录) · [Python 后端](#python-后端) · [Vue 3 + Vite 前端](#vue-3--vite-前端) |
+| 判断文件放在哪里 | [默认目录](#前后端分离项目的默认目录) · [Python 后端](#python-后端) · [新增业务领域](#新增业务领域) · [Vue 3 + Vite 前端](#vue-3--vite-前端) |
 | 初始化仓库或引入目录规范 | [完整目录树与模板](python-web-layout.md) · [仓库目录约定](#仓库目录约定) |
 | 接入 MCP、Agent 或项目技能 | [工具调用与项目技能](python-web-agent.md) |
 | 开发或部署后端 | [后端核心能力](#后端核心能力) · [部署与运行规范](#部署与运行规范) |
@@ -16,7 +16,7 @@
 | 情况 | 处理方式 |
 | --- | --- |
 | 适用范围 | 项目自有的 Python 后端代码，包括 ORM 实体、Pydantic 或 Schema 模型、数据类、枚举、异常和服务类。 |
-| 新增或移动类 | 按职责和业务领域选择包。文件名使用类名的 `snake_case`，例如 `AgentRun` 放在 `agent_runs/agent_run.py`。 |
+| 新增或移动类 | 按业务领域和职责选择包。文件名使用类名的 `snake_case`，例如 ORM 实体 `AgentRun` 放在 `backend/app/domain/agent_runs/models/agent_run.py`。 |
 | 修改旧的多类模块 | 拆出该模块内的**全部项目自有类**，同步更新导入和引用。只处理本次涉及的模块。 |
 | 不适用范围 | Vue 和 TypeScript 类不受此规则限制。第三方及生成代码不手工改写。 |
 | 允许例外 | 只有用户或项目规范明确允许时才可例外，并记录在根 `AGENTS.md`。 |
@@ -28,7 +28,7 @@
 | 请求契约 | 明确 HTTP 方法、路径、请求头、参数和正文。 |
 | 接口层 | 路由负责协议、输入约束和入口权限。无效输入不得进入业务逻辑。 |
 | 服务层 | 负责业务规则、资源授权、用例编排和事务边界，协调数据库、缓存与外部服务。 |
-| 持久化层 | 数据库负责长期保存，缓存用于降低热点数据的访问成本。 |
+| 持久化层 | 仓储封装数据库查询和写入，参与服务层划定的事务。缓存用于降低热点数据的访问成本。 |
 | 响应契约 | 明确状态码、响应头和响应体。按客户端需要选择服务端返回 HTML 或客户端渲染 JSON。 |
 
 已有项目沿用现有框架、依赖和团队惯例，具体用法以[项目版本对应的文档](integrations.md)为准。新项目按核心用例、数据模型、部署与维护成本选型。
@@ -64,16 +64,25 @@
 | --- | --- | --- |
 | `config.py` | 加载服务端配置，拒绝无效配置。密钥由环境提供。 | 数据库连接、技能目录、模型超时 |
 | `routers/` | 定义 HTTP 请求与响应，仅将符合输入约束且有入口权限的请求交给领域服务。 | `users.py` |
-| `services/<领域>/` | 集中处理业务规则、资源授权、用例编排、事务提交与回滚。 | `users/profile.py` |
-| `models/<领域>/` | ORM 实体定义表、列、约束和关系。 | `users/user.py` |
-| `schemas/<领域>/` | 内部持久化 Schema 描述服务与数据访问层交换的记录。 | `users/user_record.py` |
-| `db/` | `session.py` 管理连接与会话的获取和释放。各领域模块用 ORM 读写，参与服务划定的事务。 | `users/queries.py` |
+| `domain/<领域>/services/` | 执行业务规则、资源授权和用例编排，决定事务提交与回滚。 | `domain/users/services/profile.py` |
+| `domain/<领域>/repository/` | 封装本领域的数据库读写，使用调用方传入的会话，不自行提交事务。 | `domain/users/repository/queries.py` |
+| `domain/<领域>/models/` | ORM 实体定义表、列、约束和关系。 | `domain/users/models/user.py` |
+| `domain/<领域>/schemas/` | 内部持久化 Schema 描述服务与仓储交换的记录。 | `domain/users/schemas/user_record.py` |
+| `session.py` | 各领域共用连接池和会话工厂，按请求或任务创建并释放会话。 | 数据库连接配置、会话生命周期 |
 | `utils/` | 仅放通用辅助函数。资料可见性、状态转换等规则留在服务中。 | `datetime_helpers.py` |
 
-**使用数据库时**，`models/`、`schemas/` 和 `db/` 按相同领域并列组织。每张应用管理的表对应一个 ORM 实体类和一个内部持久化 Schema 类，分别独占文件。对外字段由接口契约和服务授权共同决定。
+**使用数据库时**，在所属领域内并列放置 `repository/`、`models/` 和 `schemas/`。每张应用管理的表对应一个 ORM 实体类和一个内部持久化 Schema 类，分别独占文件。对外字段由接口契约和服务授权共同决定。
 
 - **数据库变更**放在 `backend/migrations/`，例如 `0001_create_users.sql`。项目已有迁移工具时沿用其配置、路径和版本格式。
 - **启用 MCP 或 Agent** 时，`mcp_server/` 和 `agent_harness/` 通过 `tools/` 复用领域服务。详见[工具调用与项目技能](python-web-agent.md)。
+
+#### 新增业务领域
+
+按业务职责划分 `domain/` 下的目录，目录名使用 `snake_case`。同一领域的不同用例共用一个目录。例如，订单查询和取消都归 `orders/`。
+
+1. **增加用例**　在 `domain/orders/services/` 下按需添加 `query.py`、`cancel.py`。需要 HTTP 接口时，在 `routers/orders.py` 定义路由和请求、响应契约。
+2. **接入数据库**　需要读写订单时，在 `domain/orders/repository/` 中封装读写，并在本领域的 `models/`、`schemas/` 中定义实体和记录。纯计算用例只创建服务文件。
+3. **调用其他领域**　例如订单服务需要用户资格信息时，调用用户领域公开的服务，由用户领域判断资格。禁止直接读写其他领域的仓储或 ORM 实体，避免服务相互循环调用。
 
 ### Vue 3 + Vite 前端
 
@@ -103,8 +112,8 @@
 | 步骤 | 谁在做什么 |
 | --- | --- |
 | 1. 发起请求 | 用户在 `UserTable.vue` 选中记录。`UserListView.vue` 调用 `api/users.js` 查询详情。 |
-| 2. 路由与授权 | `routers/users.py` 把已认证身份和有效的用户 ID 传给 `services/users/profile.py`。用户服务决定资料访问范围。 |
-| 3. 读取记录 | `db/users/queries.py` 用 `User` 查询 `users` 表，以 `UserRecord` 将记录返回给服务。 |
+| 2. 路由与授权 | `routers/users.py` 把已认证身份和有效的用户 ID 传给 `domain/users/services/profile.py`。用户服务决定资料访问范围。 |
+| 3. 读取记录 | `domain/users/repository/queries.py` 用 `User` 查询 `users` 表，以 `UserRecord` 将记录返回给服务。 |
 | 4. 返回结果 | 服务仅提供授权字段。路由按 HTTP 契约返回 `username`、`role`、`last_login` 等字段。 |
 | 5. 展示结果 | 页面显示名称和角色，用 `formatDate.js` 格式化登录时间。用户不存在或无权访问时，按接口契约显示相应提示。 |
 
