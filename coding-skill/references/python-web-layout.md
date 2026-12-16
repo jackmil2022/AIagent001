@@ -195,8 +195,7 @@ project/                                          # 项目根目录
 │   │   ├── styles/                               # 全局样式、主题和样式变量
 │   │   └── utils/                                # 通用辅助函数
 │   ├── tests/                                    # 前端自动化测试
-│   │   ├── unit/                                 # 业务逻辑和组件测试
-│   │   └── e2e/                                  # 浏览器端到端测试
+│   │   └── unit/                                 # 业务逻辑和组件测试
 │   ├── index.html                                # HTML 入口
 │   ├── package.json                              # 前端依赖和执行脚本
 │   ├── tsconfig.json                             # TypeScript 配置
@@ -222,8 +221,7 @@ project/                                          # 项目根目录
 │   ├── mcp.md                                    # MCP 接入及工具开发规范
 │   └── skills.md                                 # 技能编写和维护规范
 ├── scripts/                                      # 项目级工程自动化脚本
-│   ├── setup.py                                  # 开发环境初始化
-│   └── check.py                                  # 项目规范工具
+│   └── setup.py                                  # 开发环境初始化
 ├── .github/                                      # GitHub 工程管理配置
 │   └── workflows/                                # 自动化构建及发布流程
 │       ├── backend.yml                           # 后端工作流
