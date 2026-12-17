@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "62f54219-cf52-465c-b3c0-062ea457737d",
+  "path": "python-background-jobs",
+  "path_key": "python-background-jobs",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "wshobson/agents/python-background-jobs",
+    "subpath": "plugins\\python-development\\skills\\python-background-jobs",
+    "branch": null
+  }
+}

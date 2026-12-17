@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "3a6db42c-8721-4267-b800-3b9647a1e9c3",
+  "path": "python-configuration",
+  "path_key": "python-configuration",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "wshobson/agents/python-configuration",
+    "subpath": "plugins\\python-development\\skills\\python-configuration",
+    "branch": null
+  }
+}

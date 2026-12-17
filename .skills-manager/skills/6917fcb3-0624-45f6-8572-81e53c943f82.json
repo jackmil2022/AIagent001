@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "6917fcb3-0624-45f6-8572-81e53c943f82",
+  "path": "python-error-handling",
+  "path_key": "python-error-handling",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "wshobson/agents/python-error-handling",
+    "subpath": "plugins\\python-development\\skills\\python-error-handling",
+    "branch": null
+  }
+}

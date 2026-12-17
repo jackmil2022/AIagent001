@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "0968c216-3f43-41a9-950e-7c2b0fc54c78",
+  "path": "async-python-patterns",
+  "path_key": "async-python-patterns",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "wshobson/agents/async-python-patterns",
+    "subpath": "plugins\\python-development\\skills\\async-python-patterns",
+    "branch": null
+  }
+}
