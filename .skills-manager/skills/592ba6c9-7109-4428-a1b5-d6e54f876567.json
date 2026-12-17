@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "592ba6c9-7109-4428-a1b5-d6e54f876567",
+  "path": "python-design-patterns",
+  "path_key": "python-design-patterns",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "skillssh",
+    "ref": "wshobson/agents/python-design-patterns",
+    "subpath": "plugins\\python-development\\skills\\python-design-patterns",
+    "branch": null
+  }
+}
