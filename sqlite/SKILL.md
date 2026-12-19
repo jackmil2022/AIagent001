@@ -55,7 +55,7 @@ PRAGMA temp_store = MEMORY;      -- Temp tables in RAM
 PRAGMA mmap_size = 268435456;    -- 256 MB memory-mapped I/O
 ```
 
-> ⚠️ `WAL` is a file-level setting — it persists across connections. Set once, check after.
+> ⚠️ `WAL` is a file-level setting — it persists across connections. Set it once per database.
 
 ---
 

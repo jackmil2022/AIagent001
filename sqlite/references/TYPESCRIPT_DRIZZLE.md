@@ -151,9 +151,6 @@ bunx drizzle-kit push
 
 # Pull schema from existing DB
 bunx drizzle-kit pull
-
-# Check migration status
-bunx drizzle-kit check
 ```
 
 ### Programmatic Migration (Production)
