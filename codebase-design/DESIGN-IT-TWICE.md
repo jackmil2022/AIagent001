@@ -6,4 +6,4 @@ Describe the caller's constraints, required behavior and [dependency category](D
 
 Look for different approaches: simplify the most common call, minimize entry points, accommodate known variation, or isolate a changing dependency with an adapter. Compare locally by default. If delegation is authorized and useful, give each independent brief only the relevant constraints and a distinct design question.
 
-For each serious option, show a call example, the essential contract (including ordering, errors and invariants), hidden implementation, dependency handling and testing consequences. Compare depth, change locality and seam placement. Recommend the best design or a justified hybrid, explaining the decisive trade-off.
+For each serious option, show a call example, the essential contract (including ordering, errors and invariants), hidden implementation and dependency handling. Compare depth, change locality and seam placement. Recommend the best design or a justified hybrid, explaining the decisive trade-off.

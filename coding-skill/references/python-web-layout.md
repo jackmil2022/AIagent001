@@ -116,12 +116,6 @@ project/                                          # 项目根目录
 │   │   ├── config.py                             # 加载并校验环境变量和应用配置
 │   │   └── session.py                            # 管理数据库连接池，按请求或任务创建并释放会话
 │   ├── migrations/                               # 数据库结构版本迁移
-│   ├── tests/                                    # 后端自动化测试
-│   │   ├── domain/                               # 各业务领域的服务和仓储测试
-│   │   ├── routers/                              # HTTP 接口测试
-│   │   ├── agent_harness/                        # Agent 运行框架测试
-│   │   ├── mcp/                                  # MCP 协议及连接测试
-│   │   └── tools/                                # 工具调用及权限测试
 │   ├── main.py                                   # 启动应用、组装依赖、注册入口和全局异常处理器
 │   ├── pyproject.toml                            # Python 依赖及工程配置
 │   └── Dockerfile                                # 后端容器构建配置
@@ -194,8 +188,6 @@ project/                                          # 项目根目录
 │   │   ├── assets/                               # 图片、字体和图标资源
 │   │   ├── styles/                               # 全局样式、主题和样式变量
 │   │   └── utils/                                # 通用辅助函数
-│   ├── tests/                                    # 前端自动化测试
-│   │   └── unit/                                 # 业务逻辑和组件测试
 │   ├── index.html                                # HTML 入口
 │   ├── package.json                              # 前端依赖和执行脚本
 │   ├── tsconfig.json                             # TypeScript 配置
