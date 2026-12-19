@@ -1025,6 +1025,14 @@ def _split_word_to_width(word: str, max_width: int) -> list:
     return chunks
 
 
+_UI_DEFAULTS = (
+    "Use consistent SVG icons instead of emoji, pointer cursors on clickable elements, "
+    "and visible keyboard focus. Keep light-mode text contrast at least 4.5:1. "
+    "Use smooth hover transitions (150-300ms) and respect prefers-reduced-motion. "
+    "Responsive breakpoints: 375px, 768px, 1024px, 1440px."
+)
+
+
 def format_ascii_box(design_system: dict) -> str:
     """Format design system as Unicode box with ANSI color swatches."""
     project = design_system.get("project_name", "PROJECT")
@@ -1165,19 +1173,8 @@ def format_ascii_box(design_system: dict) -> str:
         lines.append(section_header("AVOID", BOX_WIDTH))
         add_wrapped(anti_patterns)
 
-    # Pre-Delivery Checklist section
-    lines.append(section_header("PRE-DELIVERY CHECKLIST", BOX_WIDTH))
-    checklist_items = [
-        "[ ] No emojis as icons (use SVG: Heroicons/Lucide)",
-        "[ ] cursor-pointer on all clickable elements",
-        "[ ] Hover states with smooth transitions (150-300ms)",
-        "[ ] Light mode: text contrast 4.5:1 minimum",
-        "[ ] Focus states visible for keyboard nav",
-        "[ ] prefers-reduced-motion respected",
-        "[ ] Responsive: 375px, 768px, 1024px, 1440px"
-    ]
-    for item in checklist_items:
-        lines.append(ansi_ljust(f"│     {item}", BOX_WIDTH) + "│")
+    lines.append(section_header("UI DEFAULTS", BOX_WIDTH))
+    add_wrapped(_UI_DEFAULTS)
 
     lines.append("└" + "─" * w + "┘")
 
@@ -1298,16 +1295,7 @@ def format_markdown(design_system: dict) -> str:
         lines.append(f"- {anti_patterns.replace(' + ', newline_bullet)}")
         lines.append("")
 
-    # Pre-Delivery Checklist section
-    lines.append("### Pre-Delivery Checklist")
-    lines.append("- [ ] No emojis as icons (use SVG: Heroicons/Lucide)")
-    lines.append("- [ ] cursor-pointer on all clickable elements")
-    lines.append("- [ ] Hover states with smooth transitions (150-300ms)")
-    lines.append("- [ ] Light mode: text contrast 4.5:1 minimum")
-    lines.append("- [ ] Focus states visible for keyboard nav")
-    lines.append("- [ ] prefers-reduced-motion respected")
-    lines.append("- [ ] Responsive: 375px, 768px, 1024px, 1440px")
-    lines.append("")
+    lines.extend(["### UI Defaults", "", _UI_DEFAULTS, ""])
 
     return "\n".join(lines)
 
@@ -1981,27 +1969,10 @@ def format_master_md(design_system: dict, token_format: str = None) -> str:
     lines.append("- ❌ **Low contrast text** — Maintain 4.5:1 minimum contrast ratio")
     lines.append("- ❌ **Instant state changes** — Always use transitions (150-300ms)")
     lines.append("- ❌ **Invisible focus states** — Focus states must be visible for a11y")
+    lines.append("- ❌ **Motion without an alternative** — Respect `prefers-reduced-motion`")
+    lines.append("- ❌ **Obscured or overflowing content** — Reserve space for fixed navigation and avoid horizontal scroll on mobile")
     lines.append("")
-    
-    # Pre-Delivery Checklist
-    lines.append("---")
-    lines.append("")
-    lines.append("## Pre-Delivery Checklist")
-    lines.append("")
-    lines.append("Before delivering any UI code, verify:")
-    lines.append("")
-    lines.append("- [ ] No emojis used as icons (use SVG instead)")
-    lines.append("- [ ] All icons from consistent icon set (Heroicons/Lucide)")
-    lines.append("- [ ] `cursor-pointer` on all clickable elements")
-    lines.append("- [ ] Hover states with smooth transitions (150-300ms)")
-    lines.append("- [ ] Light mode: text contrast 4.5:1 minimum")
-    lines.append("- [ ] Focus states visible for keyboard navigation")
-    lines.append("- [ ] `prefers-reduced-motion` respected")
-    lines.append("- [ ] Responsive: 375px, 768px, 1024px, 1440px")
-    lines.append("- [ ] No content hidden behind fixed navbars")
-    lines.append("- [ ] No horizontal scroll on mobile")
-    lines.append("")
-    
+
     return "\n".join(lines)
 
 

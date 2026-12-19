@@ -1,6 +1,6 @@
-# Common Rules for Professional UI + Pre-Delivery Checklist
+# Common Rules for Professional UI
 
-Load this file before final delivery of native/mobile app UI (iOS/Android/React Native/Flutter), or when the user reports the UI "doesn't look professional" and the cause isn't obvious from the priority table in SKILL.md.
+Use this file when designing native/mobile app UI (iOS/Android/React Native/Flutter), or when the user reports the UI "doesn't look professional" and the cause isn't obvious from the priority table in SKILL.md.
 
 **Scope notice:** everything below targets native/mobile app UI. For web/desktop interaction patterns, use the stack-agnostic Quick Reference linked directly from `SKILL.md` instead — these tables assume touch targets, safe areas, and platform gesture conventions that don't apply 1:1 to desktop web.
 
@@ -12,7 +12,7 @@ These are frequently overlooked issues that make UI look unprofessional.
 - [Interaction (App)](#interaction-app)
 - [Light/Dark Mode Contrast](#lightdark-mode-contrast)
 - [Layout & Spacing](#layout--spacing)
-- [Pre-Delivery Checklist (canonical — the only one)](#pre-delivery-checklist-canonical--the-only-one)
+- [Accessibility](#accessibility)
 
 ## Icons & Visual Elements
 
@@ -52,7 +52,7 @@ These are frequently overlooked issues that make UI look unprofessional.
 | **Border and divider visibility** | Ensure separators are visible in both themes (not just light mode) | Theme-specific borders disappearing in one mode |
 | **State contrast parity** | Keep pressed/focused/disabled states equally distinguishable in light and dark themes | Defining interaction states for one theme only |
 | **Token-driven theming** | Use semantic color tokens mapped per theme across app surfaces/text/icons | Hardcoded per-screen hex values |
-| **Scrim and modal legibility** | Measure the composed result and use a scrim strong enough to isolate foreground content | Reusing one opacity without checking the actual background |
+| **Scrim and modal legibility** | Use a scrim strong enough to isolate foreground content on the actual background | Reusing one opacity on every surface |
 
 ## Layout & Spacing
 
@@ -67,59 +67,9 @@ These are frequently overlooked issues that make UI look unprofessional.
 | **Adaptive gutters by breakpoint** | Increase horizontal insets on larger widths and in landscape | Same narrow gutter on all device sizes/orientations |
 | **Scroll and fixed element coexistence** | Add bottom/top content insets so lists are not hidden behind fixed bars | Scroll content obscured by sticky headers/footers |
 
----
-
-## Pre-Delivery Checklist (canonical — the only one)
-
-Before delivering app UI code, verify every item below. Start with the process steps, then the per-area checkboxes.
-
-### Process
-- [ ] Ran only searches relevant to the interface, such as `"keyboard focus modal" --domain ux` for modal keyboard behavior
-- [ ] Reviewed Quick Reference §1–§3 (CRITICAL + HIGH, linked in `SKILL.md`) as a final pass
-- [ ] Tested on 375px (small phone) and in landscape orientation
-- [ ] Verified behavior with **reduced-motion** enabled and **Dynamic Type**/largest system text size
-- [ ] Checked dark mode contrast independently (never assume light-mode values carry over)
-- [ ] Confirmed all touch targets ≥44pt and no content hidden behind safe areas
-
-### Visual Quality
-- [ ] No emojis used as icons (use SVG instead)
-- [ ] All icons come from a consistent icon family and style
-- [ ] Official brand assets are used with correct proportions and clear space
-- [ ] Pressed-state visuals do not shift layout bounds or cause jitter
-- [ ] Semantic theme tokens are used consistently (no ad-hoc per-screen hardcoded colors)
-
-### Interaction
-- [ ] All tappable elements provide clear pressed feedback (ripple/opacity/elevation)
-- [ ] Touch targets meet minimum size (>=44x44pt iOS, >=48x48dp Android)
-- [ ] Micro-interaction timing uses shared, platform-appropriate tokens and remains responsive in context
-- [ ] Disabled states are visually clear and non-interactive
-- [ ] Screen reader focus order matches visual order, and interactive labels are descriptive
-- [ ] Gesture regions avoid nested/conflicting interactions (tap/drag/back-swipe conflicts)
-
-### Light/Dark Mode
-- [ ] Primary text contrast >=4.5:1 in both light and dark mode
-- [ ] Normal primary and secondary text contrast >=4.5:1 in both light and dark mode
-- [ ] Dividers/borders and interaction states are distinguishable in both modes
-- [ ] Modal/drawer scrim is measured against the real background and preserves foreground legibility
-- [ ] Both themes are tested before delivery (not inferred from a single theme)
-
-### Layout
-- [ ] Safe areas are respected for headers, tab bars, and bottom CTA bars
-- [ ] Scroll content is not hidden behind fixed/sticky bars
-- [ ] Verified on small phone, large phone, and tablet (portrait + landscape)
-- [ ] Horizontal insets/gutters adapt correctly by device size and orientation
-- [ ] 4/8dp spacing rhythm is maintained across component, section, and page levels
-- [ ] Long-form text measure remains readable on larger devices (no edge-to-edge paragraphs)
-
-### Accessibility
-- [ ] Decorative icons beside visible text are hidden from the accessibility tree (`aria-hidden="true"` on web or the native equivalent)
-- [ ] Meaningful images/icons without equivalent visible text have a text alternative
-- [ ] Icon controls have an accessible name and announce applicable selected/pressed/expanded state
-- [ ] Form fields have labels, hints, and clear error messages
-- [ ] Color is not the only indicator
-- [ ] Reduced motion and dynamic text size are supported without layout breakage
-- [ ] Sticky UI and overlays do not obscure keyboard focus
-- [ ] Dragging and swipe-only interactions have button/keyboard alternatives
-- [ ] Authentication allows password managers and paste, with a non-cognitive alternative
-- [ ] Auto-rotating content has pause/stop controls and stops on focus or reduced motion
-- [ ] Failed forms retain inline field errors; multi-error forms also focus a linked error summary after submit
+## Accessibility
+- Hide decorative icons beside text from the accessibility tree. Give standalone images and controls accessible names, and expose selected or expanded state where relevant.
+- Give form fields labels, hints and inline errors. For multiple errors, move focus to a linked summary after submission.
+- Use cues besides color. Keep keyboard focus visible above sticky elements and overlays.
+- Provide button or keyboard alternatives to dragging and swiping. Allow password managers, paste and non-cognitive authentication options.
+- Support reduced motion and dynamic text sizes. Allow users to pause auto-rotation and stop it on focus or reduced motion.

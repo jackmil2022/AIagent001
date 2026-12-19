@@ -1,6 +1,6 @@
 # Quick Reference — Full Rule Set (all 10 categories)
 
-Load this file when doing a UI review/audit pass, or when you need the full checklist for a category beyond the priority table in SKILL.md. Each rule is also present verbatim in `data/ux-guidelines.csv` / `data/app-interface.csv` and is reachable via `--domain ux` / `--domain web` search — this file is a static index for quick scanning without a search round-trip.
+Use this reference for detailed design rules beyond the priority table in SKILL.md. Each rule is also present verbatim in `data/ux-guidelines.csv` / `data/app-interface.csv` and is reachable via `--domain ux` / `--domain web` search — this file is a static index for quick scanning without a search round-trip.
 
 ## Contents
 
@@ -36,7 +36,7 @@ Load this file when doing a UI review/audit pass, or when you need the full chec
 - `keyboard-shortcuts` - Preserve system and a11y shortcuts; offer keyboard alternatives for drag-and-drop (Apple HIG)
 - `focus-not-obscured` - Sticky UI, overlays, and banners must not hide the keyboard-focused control (WCAG 2.2 AA)
 - `focus-not-obscured-enhanced` - Keep the entire focused component visible (WCAG 2.2 AAA)
-- `focus-appearance` - Verify focus indicator area and 3:1 state contrast; visible focus alone is not enough (WCAG 2.2 AAA)
+- `focus-appearance` - Provide sufficient focus indicator area and 3:1 state contrast; visible focus alone is not enough (WCAG 2.2 AAA)
 - `dragging-alternative` - Every author-controlled drag action needs a single-pointer and keyboard alternative (WCAG 2.2 AA)
 - `web-target-size` - Web pointer targets need 24×24 CSS px or a documented exception; do not substitute native units (WCAG 2.2 AA)
 - `consistent-help` - Repeated help mechanisms stay in the same relative order across a page set (WCAG 2.2 A)
@@ -74,7 +74,7 @@ Load this file when doing a UI review/audit pass, or when you need the full chec
 - `critical-css` - Prioritize above-the-fold CSS (inline critical CSS or early-loaded stylesheet)
 - `lazy-loading` - Lazy load non-hero components via dynamic import / route-level splitting
 - `bundle-splitting` - Split code by route/feature (React Suspense / Next.js dynamic) to reduce initial load and TTI
-- `third-party-scripts` - Load third-party scripts async/defer; audit and remove unnecessary ones (MD)
+- `third-party-scripts` - Load third-party scripts async/defer; omit unnecessary ones (MD)
 - `reduce-reflows` - Avoid frequent layout reads/writes; batch DOM reads then writes
 - `content-jumping` - Reserve space for async content to avoid layout jumps (Core Web Vitals: CLS)
 - `lazy-load-below-fold` - Use loading="lazy" for below-the-fold images and heavy media
@@ -134,8 +134,8 @@ Load this file when doing a UI review/audit pass, or when you need the full chec
 - `text-styles-system` - Use platform type system: iOS 11 Dynamic Type styles / Material 5 type roles (display, headline, title, body, label) (HIG, MD)
 - `weight-hierarchy` - Use font-weight to reinforce hierarchy: Bold headings (600–700), Regular body (400), Medium labels (500) (MD)
 - `color-semantic` - Define semantic color tokens (primary, secondary, error, surface, on-surface) not raw hex in components (Material color system)
-- `color-dark-mode` - Dark mode uses desaturated / lighter tonal variants, not inverted colors; test contrast separately (HIG, MD)
-- `color-accessible-pairs` - Foreground/background pairs must meet 4.5:1 (AA) or 7:1 (AAA); use tools to verify (WCAG, MD)
+- `color-dark-mode` - Dark mode uses desaturated / lighter tonal variants, not inverted colors; maintain contrast in each theme (HIG, MD)
+- `color-accessible-pairs` - Foreground/background pairs must meet 4.5:1 (AA) or 7:1 (AAA) (WCAG, MD)
 - `color-not-decorative-only` - Functional color (error red, success green) must include icon/text; avoid color-only meaning (HIG, MD)
 - `truncation-strategy` - Prefer wrapping over truncation; when truncating use ellipsis and provide full text via tooltip/expand (Apple HIG)
 - `letter-spacing` - Respect default letter-spacing per platform; avoid tight tracking on body text (HIG, MD)
@@ -146,7 +146,7 @@ Load this file when doing a UI review/audit pass, or when you need the full chec
 
 ### 7. Animation (MEDIUM)
 
-- `duration-timing` - Choose shared motion tokens by distance, complexity, platform, and user context; test that feedback remains responsive instead of treating one duration range as universal
+- `duration-timing` - Choose shared motion tokens by distance, complexity, platform, and user context; keep feedback responsive rather than treating one duration range as universal
 - `transform-performance` - Use transform/opacity only; avoid animating width/height/top/left
 - `loading-states` - Match feedback to the expected wait and platform/component guidance; avoid both flashing indicators for near-instant work and unexplained long waits
 - `excessive-motion` - Animate 1-2 key elements per view max
