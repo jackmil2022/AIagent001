@@ -211,12 +211,6 @@ PRAGMA incremental_vacuum(100);  -- Free 100 pages
 
 -- Update query planner statistics
 ANALYZE;
-
--- Integrity check
-PRAGMA integrity_check;
-
--- Quick check (faster, less thorough)
-PRAGMA quick_check;
 ```
 
 ### Backup

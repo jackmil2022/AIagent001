@@ -5,7 +5,7 @@ tags: proc, normalization, integrity
 
 ## Normalization is built into the method, not a separate phase
 
-The wrong default — inherited from the traditional teaching order — is to design tables however, then run a distinct "normalization" pass at the end, testing each table against 1NF, 2NF, 3NF, and so on. That back-loaded, iterative pass is where most people stall. This method reaches the same destination by construction: apply the ideal-field, ideal-table, and key guidelines as you build, and the tables come out fully normalized without a separate normal-form step.
+The wrong default — inherited from the traditional teaching order — is to design tables however, then run a distinct "normalization" pass at the end, addressing 1NF, 2NF, 3NF, and so on. That back-loaded, iterative pass is where most people stall. This method reaches the same destination by construction: apply the ideal-field, ideal-table, and key guidelines as you build, and the tables come out fully normalized without a separate normal-form step.
 
 The mapping is direct — each design guideline resolves the issue a normal form addresses:
 

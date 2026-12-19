@@ -24,4 +24,4 @@ Application-oriented rule — cannot be expressed in the logical design; it need
           express the 'Preferred' condition structurally; enforce it in the app.
 ```
 
-Two categories cut across this: *field-specific* rules modify a field spec; *relationship-specific* rules modify a relationship characteristic. Define field-specific rules first, then relationship-specific, and record each rule (statement, constraint, what it affects, which insert/update/delete tests it) so it can be maintained.
+Two categories cut across this: *field-specific* rules modify a field spec; *relationship-specific* rules modify a relationship characteristic. Define field-specific rules first, then relationship-specific, and record each rule (statement, constraint, what it affects, which insert/update/delete operations it governs) so it can be maintained.

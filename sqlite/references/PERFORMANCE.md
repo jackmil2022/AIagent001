@@ -7,7 +7,6 @@
 4. [Write Performance](#write-performance)
 5. [Read Performance](#read-performance)
 6. [WAL Mode Deep Dive](#wal-mode-deep-dive)
-7. [Benchmarking Script](#benchmarking-script)
 
 ---
 
@@ -135,7 +134,7 @@ const db2 = drizzle(sqlite, { logger: true });
 
 ## Write Performance
 
-### Batch Insert Benchmark
+### Batch Inserts
 
 ```typescript
 // SLOW: 10k individual inserts (~10 seconds)
@@ -251,53 +250,3 @@ PRAGMA wal_checkpoint(PASSIVE);
 - Database on a network filesystem (NFS/SMB) — don't use SQLite here
 - Only one connection ever — DELETE mode is fine
 - Very write-heavy with no reads — consider `locking_mode = EXCLUSIVE`
-
----
-
-## Benchmarking Script
-
-```python
-#!/usr/bin/env python3
-"""Quick SQLite benchmark — run to check your PRAGMA settings."""
-import sqlite3
-import time
-import tempfile
-import os
-
-def benchmark(journal_mode="WAL", synchronous="NORMAL", n=50_000):
-    with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
-        db_path = f.name
-
-    conn = sqlite3.connect(db_path)
-    conn.execute(f"PRAGMA journal_mode = {journal_mode}")
-    conn.execute(f"PRAGMA synchronous = {synchronous}")
-    conn.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT)")
-
-    data = [(f"value_{i}",) for i in range(n)]
-
-    start = time.perf_counter()
-    with conn:
-        conn.executemany("INSERT INTO t (v) VALUES (?)", data)
-    elapsed = time.perf_counter() - start
-
-    conn.close()
-    os.unlink(db_path)
-
-    print(f"journal={journal_mode} sync={synchronous}: "
-          f"{n} inserts in {elapsed:.3f}s "
-          f"({n/elapsed:.0f}/sec)")
-
-if __name__ == "__main__":
-    benchmark("DELETE", "FULL")    # Worst case
-    benchmark("WAL",    "NORMAL")  # Recommended
-    benchmark("WAL",    "OFF")     # Maximum speed, some risk
-    benchmark("MEMORY", "OFF")     # Pure RAM (no persistence)
-```
-
-Example output:
-```
-journal=DELETE sync=FULL:   50000 inserts in 48.2s  (1037/sec)
-journal=WAL    sync=NORMAL: 50000 inserts in 0.31s  (161290/sec)
-journal=WAL    sync=OFF:    50000 inserts in 0.09s  (555556/sec)
-journal=MEMORY sync=OFF:    50000 inserts in 0.07s  (714286/sec)
-```

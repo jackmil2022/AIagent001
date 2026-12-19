@@ -1,11 +1,11 @@
 ---
-title: Qualify a candidate key against every element before trusting it
+title: Properties of a candidate key
 tags: key, candidate-key, uniqueness
 ---
 
-## Qualify a candidate key against every element before trusting it
+## Properties of a candidate key
 
-The wrong default is to grab the first field that "looks unique" — a name, an email, a phone — as the table's identifier. A candidate key has to satisfy a full set of elements, and a field that fails even one (a name that repeats, a phone that changes, an email that can be blank) will let duplicate or unidentifiable records into the table. Enumerate the candidate keys first, testing each field or minimal field-set against all elements; the primary key is then chosen from among the qualifiers.
+The wrong default is to grab the first field that "looks unique" — a name, an email, a phone — as the table's identifier. A candidate key has to satisfy a full set of elements, and a field that fails even one (a name that repeats, a phone that changes, an email that can be blank) will let duplicate or unidentifiable records into the table. Choose the primary key from the fields or minimal field sets that meet these criteria.
 
 ```text
 A candidate key must satisfy ALL of these:

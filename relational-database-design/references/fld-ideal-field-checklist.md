@@ -1,11 +1,11 @@
 ---
-title: Test every field against the ideal-field checklist
+title: Properties of a well-formed field
 tags: fld, field, checklist
 ---
 
-## Test every field against the ideal-field checklist
+## Properties of a well-formed field
 
-A field's name rarely reveals whether it is well-formed; the defects show up only in the values. Run each field through the elements of the ideal field to catch the three field-level defects — multivalued, multipart, and calculated fields — before they force a table rework.
+A field's structure depends on what its values represent, not just its name.
 
 ```text
 Elements of the ideal field — every field must satisfy all of these:
@@ -19,4 +19,4 @@ Elements of the ideal field — every field must satisfy all of these:
     (i.e. a foreign key matches its primary key's specification).
 ```
 
-When a name alone is ambiguous, load a few rows of realistic sample data: a value with embedded commas signals multivalued, a value carrying two distinct items signals multipart, a value that must be recomputed when another field changes signals calculated.
+A list of values is multivalued, a value carrying two distinct items is multipart, and a value recomputed from another field is calculated.

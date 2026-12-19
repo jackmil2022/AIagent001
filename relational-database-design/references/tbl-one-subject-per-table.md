@@ -7,7 +7,7 @@ tags: tbl, table, single-subject
 
 The wrong default is to organize a table around a document or a screen — an "orders" table that also carries the customer's name and address and each line item. When a table represents more than one subject (an object like a customer or product, or an event like a sale), the subjects that appear as satellites get duplicated across every row, and updating one fact means updating many rows. This is the root cause of redundant data, inconsistent data, and modification anomalies.
 
-Test each table by asking what single subject it is about; every field must be a characteristic of *that* subject. If fields describe a second subject, that subject is its own table, joined by a key.
+Every field must describe the single subject of its table. If fields describe a second subject, that subject is its own table, joined by a key.
 
 **Incorrect (one table, three subjects — customer and product facts repeat per row):**
 

@@ -1,6 +1,6 @@
 ---
 name: schema-design-guidance
-description: "Use when the user asks to design or review tables or a proposed schema: keys, constraints, normalization, computed columns, full-text, DDL validation. For heaps or disabled indexes, use `table-health-check`."
+description: "Use when the user asks to design or review tables or a proposed schema: keys, constraints, normalization, computed columns, full-text, DDL. For heaps or disabled indexes, use `table-health-check`."
 user-invocable: true
 ---
 
@@ -10,22 +10,7 @@ Use this skill when the user asks about schema design patterns, computed columns
 
 ## Required tools
 
-- A SQL query tool connected to the target server and database. Prefer, in order: the SQL Tools MCP server that ships with the `microsoft-sql-admin` plugin (`mssql_list_database_connections`, `mssql_connect_database`, then `mssql_execute_query`); any other SQL tool the agent host provides for running T-SQL and reading result sets; [`sqlcmd`](https://learn.microsoft.com/sql/tools/sqlcmd/sqlcmd-utility) from a terminal. It is used to run catalog queries and validate generated DDL, and to execute DDL only when the user orders the task. If the SQL Tools MCP server is not connected or lists no connections, follow the `sql-tools-mcp-setup` skill, which asks before installing or configuring anything. If no SQL tool can be made available, give the user the T-SQL to run and ask for the results.
-
-## Validating DDL
-
-Validate generated DDL without executing it by sending the `SET` statements and the script in **one** request, each `SET` in its own batch:
-
-```sql
-SET NOEXEC ON;
-GO
-<DDL script>
-GO
-SET NOEXEC OFF;
-GO
-```
-
-`SET NOEXEC ON` compiles and resolves names but executes nothing (use `SET PARSEONLY ON` / `OFF` for a syntax-only check). Objects created earlier in the same script do not exist yet under `NOEXEC`, so later references to them report errors. **Never** send the script in a separate request on the assumption that `NOEXEC` is still on: if the tool does not keep the session, the DDL would execute.
+- A SQL query tool connected to the target server and database. Prefer, in order: the SQL Tools MCP server that ships with the `microsoft-sql-admin` plugin (`mssql_list_database_connections`, `mssql_connect_database`, then `mssql_execute_query`); any other SQL tool the agent host provides for running T-SQL and reading result sets; [`sqlcmd`](https://learn.microsoft.com/sql/tools/sqlcmd/sqlcmd-utility) from a terminal. Use it for catalog queries. Execute DDL only when the user explicitly requests execution. If the SQL Tools MCP server is not connected or lists no connections, follow the `sql-tools-mcp-setup` skill, which asks before installing or configuring anything. If no SQL tool can be made available, give the user the T-SQL to run and ask for the results.
 
 ## Computed Columns
 
@@ -128,4 +113,3 @@ When creating ALTER scripts:
 1. Find the correct schema for objects (users often omit it)
 2. Preserve existing constraints unless asked to modify them
 3. Understand dependent object relationships
-4. Validate as described in Validating DDL — do it automatically, don't ask

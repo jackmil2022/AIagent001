@@ -19,7 +19,7 @@ The sequence for the logical design:
 7. Relationships                             (type, FK placement, deletion rule, participation)
 8. Business rules                            (field-specific, then relationship-specific)
 9. Views                                      (data / aggregate / validation)
-10. Data-integrity review                     (table, field, relationship, business-rule)
+10. Data-integrity rules                      (table, field, relationship, business-rule)
 ```
 
 Work a step to completion before moving on; when a later step exposes a defect (for example a field that turns out to be multivalued), take the affected table back through the earlier steps rather than patching in place.

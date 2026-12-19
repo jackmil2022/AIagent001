@@ -55,14 +55,4 @@ GET /object_info/CLIPLoader
 }
 ```
 
-快速批量生成使用 15-20 步，质量优先的批次使用 25-30 步；只有经过质量测试后才使用更高步数。默认速度配置优先选用 `dpmpp_2m`。duration 控制音频长度，steps 控制去噪迭代次数。启用 `dpmpp_2m_sde` 前先做基准测试：即使工作流图其余部分完全相同，它在 Stable Audio 上也可能慢很多。
-
-## 验证步骤
-
-1. 使用 `/prompt` 提交一个 3-6 秒的音效。
-2. 确认响应中 `node_errors: {}`。
-3. 运行期间轮询 `/queue`。
-4. 持续轮询 `/history/{prompt_id}`，直到 `status.completed` 为 true。
-5. 确认 `SaveAudio` 输出及配置的 ComfyUI 输出目录下实际生成的 WAV 路径。
-
-不能仅凭 prompt ID 就报告成功。
+快速批量生成使用 15-20 步，质量优先的批次使用 25-30 步。默认速度配置优先选用 `dpmpp_2m`。duration 控制音频长度，steps 控制去噪迭代次数。相同工作流图下，`dpmpp_2m_sde` 在 Stable Audio 上可能慢很多。

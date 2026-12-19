@@ -1,11 +1,11 @@
 ---
-title: Data integrity is the sum of four levels — review all four
-tags: intg, data-integrity, review
+title: Four levels of data integrity
+tags: intg, data-integrity
 ---
 
-## Data integrity is the sum of four levels — review all four
+## Four levels of data integrity
 
-The wrong default is to treat "data integrity" as one thing (usually just constraints on a couple of columns) and assume it is handled. Overall integrity is the sum of four distinct levels, each established at a different point in the design and each with its own failure mode. The final design step is a deliberate review that every level holds — a gap in any one lets bad data in.
+The wrong default is to treat "data integrity" as one thing (usually just constraints on a couple of columns) and assume it is handled. Overall integrity is the sum of four distinct levels, each established at a different point in the design and each with its own failure mode.
 
 ```text
 Table-level integrity        — no duplicate records; the primary key uniquely
@@ -20,4 +20,4 @@ Business-rule integrity      — the constraints that reflect how the organizati
                                uses its data are defined and enforced.
 ```
 
-Do not consider the design done until all four have been reviewed and the documentation assembled; this review is the last step before implementation.
+Document the integrity rules at all four levels.

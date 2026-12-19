@@ -1,4 +1,4 @@
 interface:
   display_name: "ComfyUI Workflow Deployer"
   short_description: "Build reliable ComfyUI workflows and API graphs"
-  default_prompt: "Use $comfyui-workflow-deployer to build, validate, and deploy a ComfyUI workflow with dynamic API inputs."
+  default_prompt: "Use $comfyui-workflow-deployer to build and deploy a ComfyUI workflow with dynamic API inputs."

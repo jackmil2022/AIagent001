@@ -49,13 +49,6 @@ quote-style = "double"
 indent-style = "space"
 ```
 
-Run with:
-
-```bash
-ruff check --fix .  # Lint and auto-fix
-ruff format .       # Format code
-```
-
 ### Pattern 2: Type Checking Configuration
 
 Configure strict type checking for production code.
@@ -69,10 +62,6 @@ warn_return_any = true
 warn_unused_ignores = true
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
-
-[[tool.mypy.overrides]]
-module = "tests.*"
-disallow_untyped_defs = false
 ```
 
 Alternative: Use `pyright` for faster checking.
@@ -295,7 +284,6 @@ Document environment variables and configuration options.
 
 \`\`\`bash
 pip install -e ".[dev]"
-pytest
 \`\`\`
 ```
 

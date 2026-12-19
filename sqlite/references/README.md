@@ -22,7 +22,7 @@ What do you need?
 |-------|------|-------------------|
 | `TYPESCRIPT_DRIZZLE.md` | Bun + Drizzle ORM | Type-safe SQLite, migrations, relations for TypeScript projects |
 | `PYTHON.md` | Python sqlite3/asyncio | FastAPI, asyncio, connection pooling, raw SQL migrations |
-| `PERFORMANCE.md` | PRAGMA tuning, profiling | Slow queries, WAL mode optimization, benchmarking |
+| `PERFORMANCE.md` | PRAGMA tuning, profiling | Slow queries, WAL mode optimization |
 | `FTS5_VECTOR.md` | FTS5 + sqlite-vec | Full-text search, AI embeddings, vector similarity search |
 | `CLOUD.md` | Turso, Cloudflare D1 | Edge deployment, multi-region, serverless SQLite |
 | `CLI_SKILL_PATTERN.md` | CLI Skill pattern | Stateful CLI tools, System Skill development |

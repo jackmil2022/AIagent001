@@ -191,11 +191,6 @@ Options:
 ```bash
 # Compile as a single binary with Bun (no dependencies)
 bun build cli.ts --compile --outfile tasks
-
-# Test
-./tasks task create --title "Write SQLite skill" --priority high
-./tasks task list --json
-./tasks stats --days 7
 ```
 
 ---
